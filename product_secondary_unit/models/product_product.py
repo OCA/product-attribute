@@ -33,3 +33,21 @@ class ProductProduct(models.Model):
                 )
                 + variant.secondary_uom_ids
             )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # New variants (e.g. after adding an attribute value) get the secondary
+        # units of their template
+        fnames = self.env["product.template"]._get_template_secondary_uom_fields()
+        for vals in vals_list:
+            if not vals.get("product_tmpl_id"):
+                continue
+            template = self.env["product.template"].browse(vals["product_tmpl_id"])
+            for fname in fnames:
+                if fname in vals:
+                    continue
+                secondary_uom = template[fname]
+                # A unit of a specific variant does not apply to the other ones
+                if secondary_uom and not secondary_uom.product_id:
+                    vals[fname] = secondary_uom.id
+        return super().create(vals_list)
