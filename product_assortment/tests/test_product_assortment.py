@@ -1,5 +1,6 @@
 # Copyright 2021 ACSONE SA/NV
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+from freezegun import freeze_time
 from psycopg2 import IntegrityError
 
 from odoo.tests.common import TransactionCase
@@ -138,6 +139,23 @@ class TestProductAssortment(TransactionCase):
             }
         )
         self.assertEqual(assortment.all_partner_ids, self.partner + self.partner2)
+
+    def test_partner_domain_eval_context_user_timezone(self):
+        assortment = self.filter_obj.with_context(product_assortment=True).create(
+            {
+                "name": "Test Assortment date domain",
+                "partner_domain": "[('ref', '=', current_date), "
+                "('comment', '=', context_today().strftime('%Y-%m-%d'))]",
+            }
+        )
+        # 23:30 UTC is already the next day in Amsterdam
+        with freeze_time("2026-01-01 23:30:00"):
+            domain = assortment.with_context(
+                tz="Europe/Amsterdam"
+            )._get_eval_partner_domain()
+        self.assertEqual(
+            domain, [("ref", "=", "2026-01-02"), ("comment", "=", "2026-01-02")]
+        )
 
     def test_assortment_update_with_multiple_partner(self):
         assortment = self.filter_obj.with_context(product_assortment=True).create(
