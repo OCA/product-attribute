@@ -1,7 +1,7 @@
 # Copyright 2018 ACSONE SA/NV
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.fields import first
 from odoo.osv import expression
 
@@ -171,10 +171,10 @@ class ProductCountryRestriction(models.Model):
             if strategy == "authorize":
                 for restriction in restrictions:
                     messages.append(
-                        _(
-                            "The product {name} has country restriction for {restriction}."
-                            "(Rule : {rule})"
-                        ).format(
+                        self.env._(
+                            "The product %(name)s has country restriction "
+                            "for %(restriction)s."
+                            "(Rule : %(rule)s)",
                             name=product.name,
                             restriction=restriction[0].name,
                             rule=restriction[1].name,
@@ -182,7 +182,9 @@ class ProductCountryRestriction(models.Model):
                     )
             elif strategy == "restrict":
                 messages.append(
-                    _("The product %s has no rule that authorize it.") % product.name
+                    self.env._(
+                        "The product %s has no rule that authorize it.", product.name
+                    )
                 )
         res = "\n".join(messages)
         return res

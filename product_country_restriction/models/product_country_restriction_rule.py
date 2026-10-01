@@ -39,7 +39,7 @@ class ProductCountryRestrictionRule(models.Model):
         """
         self.ensure_one()
         res = {}
-        method = "_apply_rule_%s" % self.code
+        method = f"_apply_rule_{self.code}"
         if hasattr(self, method):
             res = getattr(self, method)(products, item)
         return res
