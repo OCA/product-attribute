@@ -6,8 +6,9 @@ from odoo import api, fields, models
 
 class ProductBattery(models.Model):
     _name = "product.battery"
+    _description = "Product Battery"
 
-    product_tmpl_id = fields.Many2one("product.template")
+    product_tmpl_id = fields.Many2one("product.template", ondelete="cascade")
     battery_type = fields.Selection(
         [
             ("primary", "Primary (non-rechargeable)"),
@@ -47,7 +48,7 @@ class ProductBattery(models.Model):
     battery_weight = fields.Float(string="Battery Weight in Grams")
     battery_charge_capacity = fields.Float(string="Battery Charge Capacity (mAh)")
     battery_capacity = fields.Float(
-        string="Battery Capacity mWh",
+        string="Battery Capacity (Wh)",
         compute="_compute_battery_capacity",
         store="True",
         digits=(16, 2),
