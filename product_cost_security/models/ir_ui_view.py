@@ -7,11 +7,11 @@ class IrUiView(models.Model):
     _inherit = "ir.ui.view"
 
     def _add_missing_fields(self, node, name_manager):
-        # Odoo 19 injects hidden <field> nodes for expressions that reference
-        # fields not present in the view. When the users allowed to see that
-        # expression are not a subset of the users allowed to read the field,
-        # Odoo leaves the node without a __groups_key__, making it visible to
-        # everyone. Tag it with the field's own access groups so that
+        # Since Odoo 19, the view injects hidden <field> nodes for expressions
+        # that reference fields not present in the view. When the users allowed
+        # to see that expression are not a subset of the users allowed to read
+        # the field, Odoo leaves the node without a __groups_key__, making it
+        # visible to everyone. Tag it with the field's own access groups so that
         # _postprocess_access_rights removes it for users without permission.
         missing_fields = super()._add_missing_fields(node, name_manager)
         for field_name, (missing_groups, _reasons) in missing_fields.items():
