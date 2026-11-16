@@ -8,7 +8,8 @@ class ProductAttribute(models.Model):
     display_attribute_value = fields.Boolean(
         "Display Attribute Value on Product Variant",
         default=True,
-        help="If checked, it will display the variant attribute value in the product name.",
+        help="If checked, it will display the variant attribute value in the product "
+        "name.",
     )
     display_attribute_name = fields.Boolean(
         "Display Attribute Name/Short Name on Product Variant",
@@ -43,16 +44,19 @@ class ProductTemplateAttributeValue(models.Model):
         for ptav in sorted(self, key=lambda seq: seq.attribute_line_id.sequence):
             if not ptav.attribute_id.display_attribute_value:
                 continue
-            if not ptav.attribute_id.display_single_variant_attribute:
-                if not ptav._filter_single_value_lines():
-                    continue
-            if not ptav.attribute_id.display_no_variant_attribute:
-                if not ptav._without_no_variant_attributes():
-                    continue
+            if (
+                not ptav.attribute_id.display_single_variant_attribute
+                and not ptav._filter_single_value_lines()
+            ):
+                continue
+            if (
+                not ptav.attribute_id.display_no_variant_attribute
+                and not ptav._without_no_variant_attributes()
+            ):
+                continue
             if ptav.attribute_id.display_attribute_name:
-                display_ptav_list.append(
-                    f"{ptav.attribute_id.short_name or ptav.attribute_id.name}: {ptav.name}"
-                )
+                attribute_name = ptav.attribute_id.short_name or ptav.attribute_id.name
+                display_ptav_list.append(f"{attribute_name}: {ptav.name}")
             else:
                 display_ptav_list.append(ptav.name)
         return ", ".join(display_ptav_list)
