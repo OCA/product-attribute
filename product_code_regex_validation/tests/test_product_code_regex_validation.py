@@ -59,3 +59,8 @@ class TestProductCodeRegExValidation(TransactionCase):
         self.product.default_code = "A1"
         with self.assertRaises(ValidationError):
             self.product.categ_id = self.category_2
+
+    def test_06_invalid_regex(self):
+        """A clear error is raised when the regular expression is not valid"""
+        with self.assertRaisesRegex(ValidationError, "is not valid"):
+            self.category.product_code_regex_validation = "A[0-9"

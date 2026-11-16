@@ -3,7 +3,7 @@
 
 import re
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -21,7 +21,10 @@ class ProductCategory(models.Model):
                 pattern = re.compile(rec.product_code_regex_validation)
             except re.error as err:
                 raise ValidationError(
-                    _("The following regular expression is not valid: %s") % pattern
+                    self.env._(
+                        "The following regular expression is not valid: %s",
+                        rec.product_code_regex_validation,
+                    )
                 ) from err
             products = self.env["product.product"].search([("categ_id", "=", rec.id)])
             for prod in products:
@@ -29,6 +32,9 @@ class ProductCategory(models.Model):
                     continue
                 if not re.fullmatch(pattern, prod.default_code):
                     raise ValidationError(
-                        _("Product Code %s does not match the Product Category format.")
-                        % prod.default_code
+                        self.env._(
+                            "Product Code %s does not match the Product Category "
+                            "format.",
+                            prod.default_code,
+                        )
                     )

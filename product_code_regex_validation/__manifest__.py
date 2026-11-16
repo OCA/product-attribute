@@ -4,7 +4,7 @@
 {
     "name": "Product Code RegEx Validation",
     "summary": "Configure regEx validation for product codes.",
-    "version": "16.0.1.0.0",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "ForgeFlow, Odoo Community Association (OCA)",
     "category": "Product",

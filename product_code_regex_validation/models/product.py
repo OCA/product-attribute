@@ -4,7 +4,7 @@
 import re
 from collections import defaultdict
 
-from odoo import _, api, models
+from odoo import api, models
 from odoo.exceptions import ValidationError
 
 
@@ -25,8 +25,11 @@ class ProductProduct(models.Model):
             for prod in products:
                 if not re.fullmatch(pattern, prod.default_code):
                     raise ValidationError(
-                        _("Product Code %s does not match the Product Category format.")
-                        % prod.default_code
+                        self.env._(
+                            "Product Code %s does not match the Product Category "
+                            "format.",
+                            prod.default_code,
+                        )
                     )
 
 
