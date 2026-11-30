@@ -11,7 +11,12 @@ from odoo.fields import Domain
 class ProductProduct(models.Model):
     _inherit = "product.product"
 
+    @api.depends_context("display_customer_code")
     def _compute_display_name(self):
+        # OVERRIDE: also use the customer product codes, unless the
+        # ``display_customer_code`` context key is set to False
+        if not self.env.context.get("display_customer_code", True):
+            return super()._compute_display_name()
         return super(
             ProductProduct, self.with_context(customerinfo=True)
         )._compute_display_name()
