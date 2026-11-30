@@ -29,6 +29,7 @@ addon | version | maintainers | summary
 [product_code_unique](product_code_unique/) | 20.0.1.0.0 |  | Set Product Internal Reference as Unique
 [product_manufacturer](product_manufacturer/) | 20.0.1.0.0 |  | Adds manufacturers and attributes on the product view.
 [product_set](product_set/) | 20.0.1.0.0 |  | Product set
+[uom_alias](uom_alias/) | 20.0.1.0.0 | <a href='https://github.com/renatonlima'><img src='https://github.com/renatonlima.png' width='32' height='32' style='border-radius:50%;' alt='renatonlima'/></a> | Adds alias for UOM
 
 [//]: # (end addons)
 
