@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-product-attribute"
-version = "18.0.20261110.0"
+version = "18.0.20261130.0"
 dependencies = [
     "odoo-addon-nutritional_info==18.0.*",
     "odoo-addon-nutritional_info_stock_lot==18.0.*",
@@ -101,6 +101,7 @@ dependencies = [
     "odoo-addon-product_tags_code==18.0.*",
     "odoo-addon-product_tier_validation==18.0.*",
     "odoo-addon-product_total_weight_from_packaging==18.0.*",
+    "odoo-addon-product_uom_reference==18.0.*",
     "odoo-addon-product_uom_updatable==18.0.*",
     "odoo-addon-product_usability==18.0.*",
     "odoo-addon-product_variant_route_mto==18.0.*",
