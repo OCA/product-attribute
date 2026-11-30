@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class ProductProduct(models.Model):
@@ -14,6 +15,13 @@ class ProductProduct(models.Model):
     dimensional_uom_id = fields.Many2one(
         "uom.uom",
         "Dimensional UoM",
+        domain=lambda self: [
+            (
+                "id",
+                "child_of",
+                int(self.env.ref("uom.product_uom_meter").parent_path.split("/")[0]),
+            )
+        ],
         help="UoM for length, height, width",
     )
     volume = fields.Float(
@@ -21,6 +29,18 @@ class ProductProduct(models.Model):
         readonly=False,
         store=True,
     )
+
+    @api.constrains("dimensional_uom_id")
+    def _check_dimensional_uom_id(self):
+        uom_meter = self.env.ref("uom.product_uom_meter")
+        for product in self:
+            if (
+                product.dimensional_uom_id
+                and not product.dimensional_uom_id._has_common_reference(uom_meter)
+            ):
+                raise ValidationError(
+                    self.env._("Dimensional UoM must be a length unit of measure.")
+                )
 
     @api.depends(
         "product_length", "product_height", "product_width", "dimensional_uom_id"
