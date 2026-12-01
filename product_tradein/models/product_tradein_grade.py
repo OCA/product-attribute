@@ -1,7 +1,7 @@
 # Copyright 2026 Coder4web
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -13,7 +13,6 @@ class ProductTradeinGradePrice(models.Model):
 
     product_id = fields.Many2one(
         comodel_name="product.product",
-        string="Product",
         required=True,
         domain="[('product_tmpl_id.product_tradein', '=', True)]",
         index=True,
@@ -25,7 +24,6 @@ class ProductTradeinGradePrice(models.Model):
             ("c", "Grade C"),
             ("d", "Grade D"),
         ],
-        string="Grade",
         required=True,
         index=True,
     )
@@ -43,7 +41,8 @@ class ProductTradeinGradePrice(models.Model):
         string="Margin (%)",
         default=13.0,
         digits=(5, 2),
-        help="Commission percentage deducted from the base price to calculate customer offer.",
+        help="Commission percentage deducted from the base price to "
+        "calculate customer offer.",
     )
     offer_price = fields.Monetary(
         string="Customer Offer Price",
@@ -70,11 +69,13 @@ class ProductTradeinGradePrice(models.Model):
     def _check_margin(self):
         for rec in self:
             if rec.margin < 0.0 or rec.margin >= 100.0:
-                raise ValidationError("Margin must be between 0% and 99.99%.")
+                raise ValidationError(_("Margin must be between 0% and 99.99%."))
 
     @api.model
     def _get_offer_price_domain(self, product, grade):
-        """Hook method so downstream modules can extend the search domain (e.g., company_id)."""
+        """Hook method so downstream modules can extend the search domain
+        (e.g., company_id).
+        """
         return [
             ("product_id", "=", product.id),
             ("grade", "=", grade),

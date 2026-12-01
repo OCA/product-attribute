@@ -1,7 +1,7 @@
 # Copyright 2026 Coder4web
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 
@@ -46,7 +46,11 @@ class ProductTemplate(models.Model):
             )
             if not variant:
                 raise UserError(
-                    f"No product variant found for {tmpl.display_name} to assign trade-in grade prices."
+                    _(
+                        "No product variant found for %s to assign "
+                        "trade-in grade prices.",
+                        tmpl.display_name,
+                    )
                 )
 
             existing_grades = set(
@@ -81,5 +85,9 @@ class ProductTemplate(models.Model):
             )
             if duplicate:
                 raise ValidationError(
-                    f"Grade {(rec.grade.upper(), rec.product_id.display_name)} is already configured for %s."
+                    _(
+                        "Grade %(grade)s is already configured for " "%(product)s.",
+                        grade=rec.grade.upper(),
+                        product=rec.product_id.display_name,
+                    )
                 )
