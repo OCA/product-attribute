@@ -1,8 +1,11 @@
 # Copyright 2026 Coder4web
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from psycopg2 import errors as pg_errors
+
 from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
+from odoo.tools import mute_logger
 
 
 class TestProductTradeIn(TransactionCase):
@@ -72,16 +75,19 @@ class TestProductTradeIn(TransactionCase):
                 "margin": 13.0,
             }
         )
-        with self.assertRaises((ValidationError, Exception)):
-            with self.cr.savepoint():
-                self.GradePrice.create(
-                    {
-                        "product_id": self.tradein_product.id,
-                        "grade": "a",
-                        "price": 900.0,
-                        "margin": 10.0,
-                    }
-                )
+        with (
+            mute_logger("odoo.sql_db"),
+            self.assertRaises(pg_errors.UniqueViolation),
+            self.cr.savepoint(),
+        ):
+            self.GradePrice.create(
+                {
+                    "product_id": self.tradein_product.id,
+                    "grade": "a",
+                    "price": 900.0,
+                    "margin": 10.0,
+                }
+            )
 
     def test_generate_grades_idempotent(self):
         self.GradePrice.create(

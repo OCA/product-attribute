@@ -8,7 +8,7 @@ from odoo.exceptions import ValidationError
 class ProductTradeinGradePrice(models.Model):
     _name = "product.tradein.grade.price"
     _description = "Product Trade-In Grade Price"
-    _order = "product_id, grade,  id desc"
+    _order = "product_id, grade, id desc"
     _rec_name = "product_id"
 
     product_id = fields.Many2one(
@@ -107,7 +107,7 @@ class ProductTradeinGradePrice(models.Model):
             if duplicate:
                 raise ValidationError(
                     _(
-                        "Grade %(grade)s is already configured for " "%(product)s.",
+                        "Grade %(grade)s is already configured for %(product)s.",
                         grade=rec.grade.upper(),
                         product=rec.product_id.display_name,
                     )
