@@ -138,3 +138,45 @@ class TestProductTradeIn(TransactionCase):
             self.GradePrice.get_offer_price(self.tradein_product, "c"),
             400.0,
         )
+
+    def test_get_offer_price_missing_args(self):
+        self.assertEqual(self.GradePrice.get_offer_price(False, "a"), 0.0)
+        self.assertEqual(
+            self.GradePrice.get_offer_price(self.tradein_product, False),
+            0.0,
+        )
+
+    def test_duplicate_grade_on_write(self):
+        grade_a = self.GradePrice.create(
+            {
+                "product_id": self.tradein_product.id,
+                "grade": "a",
+                "price": 1000.0,
+                "margin": 13.0,
+            }
+        )
+        grade_b = self.GradePrice.create(
+            {
+                "product_id": self.tradein_product.id,
+                "grade": "b",
+                "price": 800.0,
+                "margin": 13.0,
+            }
+        )
+        with (
+            mute_logger("odoo.sql_db"),
+            self.assertRaises(pg_errors.UniqueViolation),
+            self.cr.savepoint(),
+        ):
+            grade_b.write({"grade": grade_a.grade})
+
+    def test_generate_grades_on_regular_product_idempotent(self):
+        self.regular_tmpl.action_generate_tradein_grades()
+        rows = self.GradePrice.search([("product_id", "=", self.regular_product.id)])
+        self.assertEqual(len(rows), 4)
+
+        self.regular_tmpl.action_generate_tradein_grades()
+        rows_after = self.GradePrice.search(
+            [("product_id", "=", self.regular_product.id)]
+        )
+        self.assertEqual(len(rows_after), 4)
