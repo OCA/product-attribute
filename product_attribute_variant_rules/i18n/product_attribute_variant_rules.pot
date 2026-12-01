@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 14.0\n"
+"Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -35,13 +35,11 @@ msgstr ""
 
 #. module: product_attribute_variant_rules
 #: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_attribute_rule__display_name
-#: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_template__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: product_attribute_variant_rules
 #: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_attribute_rule__id
-#: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_template__id
 msgid "ID"
 msgstr ""
 
@@ -51,12 +49,6 @@ msgstr ""
 msgid ""
 "If checked, the product variants will be generated based on the rules "
 "defined below."
-msgstr ""
-
-#. module: product_attribute_variant_rules
-#: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_attribute_rule____last_update
-#: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_template____last_update
-msgid "Last Modified on"
 msgstr ""
 
 #. module: product_attribute_variant_rules
@@ -80,6 +72,11 @@ msgid "Only With"
 msgstr ""
 
 #. module: product_attribute_variant_rules
+#: model:ir.model,name:product_attribute_variant_rules.model_product_template
+msgid "Product"
+msgstr ""
+
+#. module: product_attribute_variant_rules
 #: model:ir.model,name:product_attribute_variant_rules.model_product_attribute_rule
 msgid "Product Attribute Rule"
 msgstr ""
@@ -87,12 +84,10 @@ msgstr ""
 #. module: product_attribute_variant_rules
 #: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_product__product_attribute_rule_ids
 #: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_template__product_attribute_rule_ids
-#: model_terms:ir.ui.view,arch_db:product_attribute_variant_rules.product_template_only_form_view
 msgid "Product Attribute Rules"
 msgstr ""
 
 #. module: product_attribute_variant_rules
-#: model:ir.model,name:product_attribute_variant_rules.model_product_template
 #: model:ir.model.fields,field_description:product_attribute_variant_rules.field_product_attribute_rule__product_tmpl_id
 msgid "Product Template"
 msgstr ""
