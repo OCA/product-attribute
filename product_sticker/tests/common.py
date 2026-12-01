@@ -1,13 +1,17 @@
-import base64
 import io
 
 from PIL import Image
 
-from odoo.tests import common, tagged
+from odoo.tests import tagged
+from odoo.tools import BinaryBytes
+
+from odoo.addons.base.tests.common import BaseCommon
 
 
 @tagged("post_install", "-at_install")
-class ProductStickerCommon(common.TransactionCase):
+class ProductStickerCommon(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -90,12 +94,11 @@ class ProductStickerCommon(common.TransactionCase):
         # Product Stickers
         f_img = io.BytesIO()
         Image.new("RGB", (500, 500), "#FFFFFF").save(f_img, "PNG")
-        f_img.seek(0)
-        f_img_b64 = base64.b64encode(f_img.read())
+        f_img_binary = BinaryBytes(f_img.getvalue())
         cls.ps_global = ps_model.create(
             {
                 "name": "global_sticker",
-                "image_1920": f_img_b64,
+                "image_1920": f_img_binary,
                 "company_id": False,
                 "image_size": "64",
             }
@@ -103,7 +106,7 @@ class ProductStickerCommon(common.TransactionCase):
         cls.ps_att_cc = ps_model.create(
             {
                 "name": "attribute_platform_cross_company_sticker",
-                "image_1920": f_img_b64,
+                "image_1920": f_img_binary,
                 "company_id": False,
                 "product_category_id": False,
                 "product_attribute_id": cls.att_platform.id,
@@ -115,7 +118,7 @@ class ProductStickerCommon(common.TransactionCase):
         cls.ps_attv_cc = ps_model.create(
             {
                 "name": "attribute_license_freemium_value_cross_company_sticker",
-                "image_1920": f_img_b64,
+                "image_1920": f_img_binary,
                 "company_id": False,
                 "product_category_id": False,
                 "product_attribute_id": cls.att_license.id,

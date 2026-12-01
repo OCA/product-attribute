@@ -10,7 +10,7 @@
                     name="action_view_stickers"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-picture-o"
+                    icon="image"
                     string="Stickers"
                 />
             </xpath>
