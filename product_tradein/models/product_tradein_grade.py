@@ -90,3 +90,25 @@ class ProductTradeinGradePrice(models.Model):
         domain = self._get_offer_price_domain(product, grade)
         price_rec = self.search(domain, order="id desc", limit=1)
         return price_rec.offer_price if price_rec else 0.0
+
+    @api.constrains("product_id", "grade")
+    def _check_unique_product_grade(self):
+        for rec in self:
+            if not (rec.product_id and rec.grade):
+                continue
+            duplicate = self.search(
+                [
+                    ("id", "!=", rec.id),
+                    ("product_id", "=", rec.product_id.id),
+                    ("grade", "=", rec.grade),
+                ],
+                limit=1,
+            )
+            if duplicate:
+                raise ValidationError(
+                    _(
+                        "Grade %(grade)s is already configured for " "%(product)s.",
+                        grade=rec.grade.upper(),
+                        product=rec.product_id.display_name,
+                    )
+                )

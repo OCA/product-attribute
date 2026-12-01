@@ -1,8 +1,8 @@
 # Copyright 2026 Coder4web
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo import _, fields, models
+from odoo.exceptions import UserError
 
 
 class ProductTemplate(models.Model):
@@ -69,25 +69,3 @@ class ProductTemplate(models.Model):
                 PriceModel.create(vals_list)
 
         return True
-
-    @api.constrains("product_id", "grade")
-    def _check_unique_product_grade(self):
-        for rec in self:
-            if not (rec.product_id and rec.grade):
-                continue
-            duplicate = self.search(
-                [
-                    ("id", "!=", rec.id),
-                    ("product_id", "=", rec.product_id.id),
-                    ("grade", "=", rec.grade),
-                ],
-                limit=1,
-            )
-            if duplicate:
-                raise ValidationError(
-                    _(
-                        "Grade %(grade)s is already configured for " "%(product)s.",
-                        grade=rec.grade.upper(),
-                        product=rec.product_id.display_name,
-                    )
-                )
