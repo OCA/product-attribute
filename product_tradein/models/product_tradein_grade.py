@@ -59,7 +59,7 @@ class ProductTradeinGradePrice(models.Model):
             "A trade-in price entry for this product and grade already exists.",
         ),
     ]
-    
+
     @api.depends("price", "margin")
     def _compute_offer_price(self):
         for rec in self:
@@ -85,7 +85,7 @@ class ProductTradeinGradePrice(models.Model):
         """Return net customer offer price for a product, grade."""
         if not (product and grade):
             return 0.0
-        
+
         domain = self._get_offer_price_domain(product, grade)
         price_rec = self.search(domain, order="id desc", limit=1)
         return price_rec.offer_price if price_rec else 0.0

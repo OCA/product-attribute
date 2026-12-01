@@ -1,12 +1,11 @@
 # Copyright 2026 Coder4web
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 from odoo.tests.common import TransactionCase
 
 
 class TestProductTradeIn(TransactionCase):
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

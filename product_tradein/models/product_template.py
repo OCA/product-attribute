@@ -1,9 +1,8 @@
-
 # Copyright 2026 Coder4web
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models,api
-from odoo.exceptions import UserError,ValidationError
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 
 class ProductTemplate(models.Model):
@@ -17,8 +16,6 @@ class ProductTemplate(models.Model):
         inverse="_inverse_tradein_grade_price_ids",
         string="Trade-In Grade Prices",
     )
-
-    
 
     def _compute_tradein_grade_price_ids(self):
         PriceModel = self.env["product.tradein.grade.price"]
@@ -49,8 +46,7 @@ class ProductTemplate(models.Model):
             )
             if not variant:
                 raise UserError(
-                    "No product variant found for %s to assign trade-in grade prices."
-                    % tmpl.display_name
+                    f"No product variant found for {tmpl.display_name} to assign trade-in grade prices."
                 )
 
             existing_grades = set(
@@ -70,7 +66,6 @@ class ProductTemplate(models.Model):
 
         return True
 
-
     @api.constrains("product_id", "grade")
     def _check_unique_product_grade(self):
         for rec in self:
@@ -86,10 +81,5 @@ class ProductTemplate(models.Model):
             )
             if duplicate:
                 raise ValidationError(
-                    "Grade %s is already configured for %s."
-                    % (rec.grade.upper(), rec.product_id.display_name)
+                    f"Grade {(rec.grade.upper(), rec.product_id.display_name)} is already configured for %s."
                 )
-
-
-
-    
