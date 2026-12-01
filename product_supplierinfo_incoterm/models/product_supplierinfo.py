@@ -10,7 +10,6 @@ class ProductSupplierinfo(models.Model):
 
     incoterm_id = fields.Many2one(
         comodel_name="account.incoterms",
-        string="Incoterm",
         ondelete="restrict",
         compute="_compute_incoterm_id",
         store=True,

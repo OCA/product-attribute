@@ -5,7 +5,7 @@
 {
     "name": "Product Supplierinfo Incoterm",
     "summary": "Add an incoterm on vendor pricelists, defaulted from the vendor",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Purchase",
     "website": "https://github.com/OCA/product-attribute",
     "author": "Akretion, Odoo Community Association (OCA)",
