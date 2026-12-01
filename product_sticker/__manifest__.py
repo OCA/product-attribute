@@ -3,7 +3,7 @@
 
 {
     "name": "Product Sticker",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Moduon, Odoo Community Association (OCA)",
     "license": "LGPL-3",
     "website": "https://github.com/OCA/product-attribute",
@@ -12,11 +12,10 @@
         "product",
     ],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/product_sticker_views.xml",
         "views/product_attribute_views.xml",
         "views/product_template_views.xml",
-        "views/product_product_views.xml",
         "data/menus.xml",
     ],
     "maintainers": ["Shide", "rafaelbn"],

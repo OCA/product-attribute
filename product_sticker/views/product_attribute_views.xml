@@ -10,7 +10,7 @@
                     name="%(action_product_sticker)d"
                     type="action"
                     class="oe_stat_button oe_read_only"
-                    icon="fa-picture-o"
+                    icon="image"
                     context="{'search_default_product_attribute_id': id, 'default_product_attribute_id': id, 'search_default_grp_product_attribute_value': 1}"
                 >
                     <field name="sticker_count" widget="statinfo" string="Stickers" />
