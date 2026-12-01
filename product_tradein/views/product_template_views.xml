@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_product_template_form_inherit_tradein" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.tradein</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="tradein_product"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Trade-In" name="tradein_grades" invisible="not tradein_product">
+                    <div class="mb-2">
+                        <button
+                            name="action_generate_tradein_grades"
+                            string="Generate Grades A–D"
+                            type="object"
+                            class="btn-secondary"
+                        />
+                    </div>
+                    <field name="tradein_grade_price_ids">
+                        <list editable="bottom">
+                            <field name="product_id" domain="[('product_tmpl_id', '=', parent.id)]"/>
+                            <field name="grade"/>
+                            <field name="price"/>
+                            <field name="margin"/>
+                            <field name="offer_price"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

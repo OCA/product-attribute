@@ -1,0 +1,135 @@
+# Copyright 2026 Coder4web
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests.common import TransactionCase
+
+
+class TestProductTradeIn(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        ProductTemplate = cls.env["product.template"]
+        cls.tradein_tmpl = ProductTemplate.create(
+            {
+                "name": "Test Trade-In Phone",
+                "type": "consu",
+                "tradein_product": True,
+            }
+        )
+        cls.tradein_product = cls.tradein_tmpl.product_variant_id
+        cls.regular_tmpl = ProductTemplate.create(
+            {
+                "name": "Regular Non-Trade-In Item",
+                "type": "consu",
+                "tradein_product": False,
+            }
+        )
+        cls.regular_product = cls.regular_tmpl.product_variant_id
+        cls.GradePrice = cls.env["product.tradein.grade.price"]
+
+    def test_offer_price_computation(self):
+        rec = self.GradePrice.create(
+            {
+                "product_id": self.tradein_product.id,
+                "grade": "a",
+                "price": 1000.0,
+                "margin": 13.0,
+            }
+        )
+        self.assertEqual(rec.offer_price, 870.0)
+
+        rec.write({"price": 2000.0, "margin": 10.0})
+        self.assertEqual(rec.offer_price, 1800.0)
+
+    def test_margin_validation(self):
+        with self.assertRaises(ValidationError):
+            self.GradePrice.create(
+                {
+                    "product_id": self.tradein_product.id,
+                    "grade": "b",
+                    "price": 500.0,
+                    "margin": -5.0,
+                }
+            )
+
+        with self.assertRaises(ValidationError):
+            self.GradePrice.create(
+                {
+                    "product_id": self.tradein_product.id,
+                    "grade": "b",
+                    "price": 500.0,
+                    "margin": 100.0,
+                }
+            )
+
+    def test_duplicate_product_grade_constraint(self):
+        self.GradePrice.create(
+            {
+                "product_id": self.tradein_product.id,
+                "grade": "a",
+                "price": 1000.0,
+                "margin": 13.0,
+            }
+        )
+        with self.assertRaises((ValidationError, Exception)):
+            with self.cr.savepoint():
+                self.GradePrice.create(
+                    {
+                        "product_id": self.tradein_product.id,
+                        "grade": "a",
+                        "price": 900.0,
+                        "margin": 10.0,
+                    }
+                )
+
+    def test_generate_grades_idempotent(self):
+        self.GradePrice.create(
+            {
+                "product_id": self.tradein_product.id,
+                "grade": "a",
+                "price": 1200.0,
+                "margin": 13.0,
+            }
+        )
+
+        self.tradein_tmpl.action_generate_tradein_grades()
+        grades = self.GradePrice.search(
+            [("product_id", "=", self.tradein_product.id)]
+        ).mapped("grade")
+        self.assertEqual(sorted(grades), ["a", "b", "c", "d"])
+
+        # Preserves existing Grade A price
+        grade_a = self.GradePrice.search(
+            [
+                ("product_id", "=", self.tradein_product.id),
+                ("grade", "=", "a"),
+            ]
+        )
+        self.assertEqual(grade_a.price, 1200.0)
+
+        # Running again does not duplicate rows
+        self.tradein_tmpl.action_generate_tradein_grades()
+        all_rows = self.GradePrice.search(
+            [("product_id", "=", self.tradein_product.id)]
+        )
+        self.assertEqual(len(all_rows), 4)
+
+    def test_get_offer_price_helper(self):
+        self.assertEqual(
+            self.GradePrice.get_offer_price(self.tradein_product, "c"),
+            0.0,
+        )
+        self.GradePrice.create(
+            {
+                "product_id": self.tradein_product.id,
+                "grade": "c",
+                "price": 500.0,
+                "margin": 20.0,
+            }
+        )
+        self.assertEqual(
+            self.GradePrice.get_offer_price(self.tradein_product, "c"),
+            400.0,
+        )
