@@ -2,7 +2,8 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo_test_helper import FakeModelLoader
 
-from odoo.tests import TransactionCase
+from odoo import Command
+from odoo.tests import Form, TransactionCase
 
 
 class TestProductSecondaryUnitMixin(TransactionCase, FakeModelLoader):
@@ -44,11 +45,20 @@ class TestProductSecondaryUnitMixin(TransactionCase, FakeModelLoader):
                             "factor": 10,
                         },
                     ),
+                    Command.create(
+                        {
+                            "code": "C3",
+                            "name": "box 3",
+                            "uom_id": cls.product_uom_unit.id,
+                            "factor": 3,
+                        }
+                    ),
                 ],
             }
         )
         cls.secondary_unit_box_5 = cls.product_template.secondary_uom_ids[0]
         cls.secondary_unit_box_10 = cls.product_template.secondary_uom_ids[1]
+        cls.secondary_unit_box_3 = cls.product_template.secondary_uom_ids[2]
         # Fake model which inherit from
         cls.secondary_unit_fake = cls.env["secondary.unit.fake"].create(
             {
@@ -125,3 +135,57 @@ class TestProductSecondaryUnitMixin(TransactionCase, FakeModelLoader):
         fake_model.write({"secondary_uom_qty": 4})
         self.assertEqual(fake_model.product_uom_qty, 17)
         self.assertEqual(fake_model.secondary_uom_qty, 4)
+
+    def test_set_secondary_uom_keeps_qty(self):
+        """Setting the secondary unit after the quantity must not reset it to 0
+        nor round it through a factor that does not divide it."""
+        fake_models = self.secondary_unit_fake + self.secondary_unit_fake.copy()
+        fake_models.secondary_uom_id = False
+        fake_models[0].product_uom_qty = 10.0
+        fake_models[1].product_uom_qty = 11.0
+        fake_models.secondary_uom_id = self.secondary_unit_box_3
+        self.assertEqual(fake_models.mapped("product_uom_qty"), [10.0, 11.0])
+        self.assertEqual(fake_models.mapped("secondary_uom_qty"), [3.33, 3.67])
+
+    def test_set_secondary_uom_keeps_qty_form(self):
+        """Same in the form, with the quantity typed or already saved."""
+        with Form(self.secondary_unit_fake) as form:
+            form.product_uom_qty = 10.0
+            form.secondary_uom_id = self.secondary_unit_box_3
+            self.assertEqual(form.product_uom_qty, 10.0)
+            self.assertEqual(form.secondary_uom_qty, 3.33)
+            form.secondary_uom_qty = 0.0
+            self.assertEqual(form.product_uom_qty, 0.0)
+        self.secondary_unit_fake.write(
+            {"secondary_uom_id": False, "product_uom_qty": 10.0}
+        )
+        with Form(self.secondary_unit_fake) as form:
+            form.secondary_uom_id = self.secondary_unit_box_3
+            self.assertEqual(form.product_uom_qty, 10.0)
+            self.assertEqual(form.secondary_uom_qty, 3.33)
+        self.assertEqual(self.secondary_unit_fake.product_uom_qty, 10.0)
+        self.assertEqual(self.secondary_unit_fake.secondary_uom_qty, 3.33)
+
+    def test_write_secondary_uom_with_secondary_qty(self):
+        """Only a secondary qty matching the quantity keeps it; another one,
+        or a change of product, converts."""
+        fake_model = self.secondary_unit_fake
+        for secondary_qty, qty in ((3.33, 10.0), (2.0, 6.0)):
+            fake_model.write({"secondary_uom_id": False, "product_uom_qty": 10.0})
+            fake_model.write(
+                {
+                    "secondary_uom_id": self.secondary_unit_box_3.id,
+                    "secondary_uom_qty": secondary_qty,
+                }
+            )
+            self.assertEqual(fake_model.product_uom_qty, qty)
+            self.assertEqual(fake_model.secondary_uom_qty, secondary_qty)
+        fake_model.write({"secondary_uom_id": False, "product_uom_qty": 10.0})
+        fake_model.write(
+            {
+                "product_id": self.product_template.product_variant_ids.id,
+                "secondary_uom_id": self.secondary_unit_box_5.id,
+                "secondary_uom_qty": 3,
+            }
+        )
+        self.assertEqual(fake_model.product_uom_qty, 15.0)
