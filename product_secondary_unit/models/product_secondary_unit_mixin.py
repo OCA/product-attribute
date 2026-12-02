@@ -1,7 +1,7 @@
 # Copyright 2021 Tecnativa - Sergio Teruel
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import api, fields, models
-from odoo.tools.float_utils import float_round
+from odoo.tools.float_utils import float_compare, float_round
 
 
 class ProductSecondaryUnitMixin(models.AbstractModel):
@@ -66,6 +66,12 @@ class ProductSecondaryUnitMixin(models.AbstractModel):
     def _get_quantity_from_line(self):
         return self[self._secondary_unit_fields["qty_field"]]
 
+    def _get_secondary_qty_from_line(self):
+        return float_round(
+            self._get_quantity_from_line() / (self._get_factor_line() or 1.0),
+            precision_rounding=self.secondary_uom_id.uom_id.rounding,
+        )
+
     @api.model
     def _get_secondary_uom_qty_depends(self):
         if not self._secondary_unit_fields:
@@ -80,13 +86,7 @@ class ProductSecondaryUnitMixin(models.AbstractModel):
                 continue
             elif line.secondary_uom_id.dependency_type == "independent":
                 continue
-            factor = line._get_factor_line()
-            qty_line = line._get_quantity_from_line()
-            qty = float_round(
-                qty_line / (factor or 1.0),
-                precision_rounding=line.secondary_uom_id.uom_id.rounding,
-            )
-            line.secondary_uom_qty = qty
+            line.secondary_uom_qty = line._get_secondary_qty_from_line()
 
     def _get_default_value_for_qty_field(self):
         return self.default_get([self._secondary_unit_fields["qty_field"]]).get(
@@ -130,13 +130,55 @@ class ProductSecondaryUnitMixin(models.AbstractModel):
             return
         elif self.secondary_uom_id.dependency_type == "independent":
             return
-        factor = self._get_factor_line()
-        line_qty = self._get_quantity_from_line()
-        qty = float_round(
-            line_qty / (factor or 1.0),
-            precision_rounding=self.secondary_uom_id.uom_id.rounding,
+        self.secondary_uom_qty = self._get_secondary_qty_from_line()
+
+    @api.onchange("secondary_uom_id")
+    def _onchange_secondary_uom_id_for_qty(self):
+        # Changing the unit queues a recompute of the quantity from the secondary
+        # qty, which would zero the quantity while the secondary qty is still 0.
+        qty_field = self._secondary_unit_fields.get("qty_field")
+        if not qty_field:
+            return
+        qty = self._fields[qty_field]
+        for field in (qty, self._fields["secondary_uom_qty"]):
+            self.env.remove_to_compute(field, self)
+        if (
+            self[qty_field]
+            and not self.secondary_uom_qty
+            and self.secondary_uom_id.dependency_type == "dependent"
+        ):
+            self.secondary_uom_qty = self._get_secondary_qty_from_line()
+            self.env.remove_to_compute(qty, self)
+        else:
+            self.env.add_to_compute(qty, self)
+
+    def write(self, vals):
+        qty_field = self._secondary_unit_fields.get("qty_field")
+        if not qty_field or "secondary_uom_id" not in vals or qty_field in vals:
+            return super().write(vals)
+        uom_field = self._secondary_unit_fields["uom_field"]
+        # The quantity is still in the previous product's unit of measure.
+        if "secondary_uom_qty" in vals and {"product_id", uom_field} & vals.keys():
+            return super().write(vals)
+        to_keep = self.filtered(lambda r: r[qty_field] and not r.secondary_uom_qty)
+        with self.env.protecting([self._fields[qty_field]], to_keep):
+            res = super().write(vals)
+        to_keep = to_keep.filtered(
+            lambda r: r.secondary_uom_id.dependency_type == "dependent"
         )
-        self.secondary_uom_qty = qty
+        if "secondary_uom_qty" not in vals:
+            self.env.add_to_compute(self._fields["secondary_uom_qty"], to_keep)
+            return res
+        # The form sends the secondary qty it derived; any other value converts.
+        typed = to_keep.filtered(
+            lambda r: float_compare(
+                r._get_secondary_qty_from_line(),
+                r.secondary_uom_qty,
+                precision_rounding=r.secondary_uom_id.uom_id.rounding,
+            )
+        )
+        self.env.add_to_compute(self._fields[qty_field], typed)
+        return res
 
     @api.model
     def default_get(self, fields_list):
