@@ -23,23 +23,25 @@ msgid ""
 "<strong>End-of-life</strong> has priority over the other dates.<br/>\n"
 "                        <strong>Discontinued-until</strong> has priority over <strong>New until</strong>."
 msgstr ""
+"<strong>Fin de vie</strong> a priorité sur les autres dates.<br/>\n"
+"                        <strong>Indisponible jusqu'au</strong> a priorité sur <strong>Nouveau jusqu'au</strong>."
 
 #. module: product_status
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
 msgid "By order of importance, the status is computed by:<br/>"
-msgstr ""
+msgstr "Par ordre d'importance, le statut est calculé selon :<br/>"
 
 #. module: product_status
 #. odoo-python
 #: code:addons/product_status/models/product_state.py:0
 msgid "Cannot delete/modified state installed by module, state name: %s"
-msgstr ""
+msgstr "Impossible de supprimer ou de modifier un statut installé par le module, nom du statut : %s"
 
 #. module: product_status
 #: model:product.state,name:product_status.product_state_discontinued
 msgid "Discontinued"
-msgstr ""
+msgstr "Indisponible"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__discontinued_until
@@ -47,19 +49,19 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
 msgid "Discontinued until"
-msgstr ""
+msgstr "Indisponible jusqu'au"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__display_name
 #: model:ir.model.fields,field_description:product_status.field_product_state__display_name
 #: model:ir.model.fields,field_description:product_status.field_product_template__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nom affiché"
 
 #. module: product_status
 #: model:product.state,name:product_status.product_state_endoflife
 msgid "End-Of-Life"
-msgstr ""
+msgstr "Fin de vie"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__end_of_life_date
@@ -67,31 +69,31 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
 msgid "End-of-life"
-msgstr ""
+msgstr "Fin de vie"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__has_status_date
 msgid "Has Status Date"
-msgstr ""
+msgstr "A une date de statut"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__id
 #: model:ir.model.fields,field_description:product_status.field_product_state__id
 #: model:ir.model.fields,field_description:product_status.field_product_template__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_status
 #: model:product.state,name:product_status.product_state_new
 msgid "New"
-msgstr ""
+msgstr "Nouveau"
 
 #. module: product_status
 #: model:ir.model.fields,help:product_status.field_product_product__new_until
 #: model:ir.model.fields,help:product_status.field_product_product__tmpl_new_until
 #: model:ir.model.fields,help:product_status.field_product_template__new_until
 msgid "New product, and you want to warn your client for a certain time"
-msgstr ""
+msgstr "Nouvel article, à signaler au client pendant un certain temps"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__new_until
@@ -99,64 +101,64 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
 msgid "New until"
-msgstr ""
+msgstr "Nouveau jusqu'au"
 
 #. module: product_status
 #: model:product.state,name:product_status.product_state_phaseout
 msgid "Phase Out"
-msgstr ""
+msgstr "Fin de série"
 
 #. module: product_status
 #: model:ir.model,name:product_status.model_product_template
 msgid "Product"
-msgstr ""
+msgstr "Produit"
 
 #. module: product_status
 #: model:ir.model,name:product_status.model_product_state
 msgid "Product State"
-msgstr ""
+msgstr "État de l'article"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__state
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
 msgid "Product Status"
-msgstr ""
+msgstr "Statut de l'article"
 
 #. module: product_status
 #: model:ir.model,name:product_status.model_product_product
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produit"
 
 #. module: product_status
 #: model:ir.actions.server,name:product_status.cron_recompute_product_state_ir_actions_server
 msgid "Recompute Product State"
-msgstr "Recalculé le statut du produit"
+msgstr "Recalculer le statut des articles"
 
 #. module: product_status
 #: model:ir.model.fields,help:product_status.field_product_product__product_state_id
 msgid "Select a state for this product"
-msgstr ""
+msgstr "Sélectionner un état pour cet article"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__product_state_id
 msgid "State"
-msgstr ""
+msgstr "Statut"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__tmpl_discontinued_until
 msgid "Template Discontinued until"
-msgstr ""
+msgstr "Indisponible jusqu'au (modèle)"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__tmpl_end_of_life_date
 msgid "Template End-of-life"
-msgstr ""
+msgstr "Fin de vie (modèle)"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__tmpl_new_until
 msgid "Template New until"
-msgstr ""
+msgstr "Nouveau jusqu'au (modèle)"
 
 #. module: product_status
 #: model:ir.model.fields,help:product_status.field_product_product__discontinued_until
@@ -166,6 +168,8 @@ msgid ""
 "When the product is discontinued for a certain time, to warn your "
 "client/avoid order during this downtime."
 msgstr ""
+"Quand l'article est indisponible pour un certain temps, pour prévenir le "
+"client ou éviter les commandes pendant cette période."
 
 #. module: product_status
 #: model:ir.model.fields,help:product_status.field_product_product__end_of_life_date
@@ -175,3 +179,5 @@ msgid ""
 "When the product is end-of-life, and you want to warn your client/avoid "
 "order in the future."
 msgstr ""
+"Quand l'article est en fin de vie, pour prévenir le client ou éviter les "
+"commandes à l'avenir."
