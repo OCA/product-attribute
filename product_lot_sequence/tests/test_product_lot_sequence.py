@@ -64,7 +64,7 @@ class TestProductLotSequence(TransactionCase):
             {
                 "name": "No Product Creation",
                 "login": "no_product_creation",
-                "groups_id": [(6, 0, [self.env.ref("base.group_user").id])],
+                "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
             }
         )
         with self.assertRaises(AccessError):
@@ -146,7 +146,7 @@ class TestProductLotSequence(TransactionCase):
 
     def test_open_detailed_operations(self):
         # Required for `product_uom` to be visible in the view
-        self.env.user.groups_id += self.env.ref("uom.group_uom")
+        self.env.user.group_ids += self.env.ref("uom.group_uom")
 
         self.env["ir.config_parameter"].set_param(
             "product_lot_sequence.policy", "global"
