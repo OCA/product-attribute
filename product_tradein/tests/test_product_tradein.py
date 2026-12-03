@@ -3,7 +3,7 @@
 
 from psycopg2 import errors as pg_errors
 
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
 from odoo.tools import mute_logger
 
@@ -180,3 +180,38 @@ class TestProductTradeIn(TransactionCase):
             [("product_id", "=", self.regular_product.id)]
         )
         self.assertEqual(len(rows_after), 4)
+
+
+    def test_inverse_tradein_grade_price_ids_sets_product(self):
+        self.tradein_tmpl.write(
+            {
+                "tradein_grade_price_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "grade": "d",
+                            "price": 300.0,
+                            "margin": 10.0,
+                        },
+                    )
+                ]
+            }
+        )
+        line = self.tradein_tmpl.tradein_grade_price_ids.filtered(
+            lambda r: r.grade == "d"
+        )
+        self.assertEqual(len(line), 1)
+        self.assertEqual(line.product_id, self.tradein_product)
+
+    def test_generate_grades_without_variant_raises_user_error(self):
+        tmpl_no_variant = self.env["product.template"].create(
+            {
+                "name": "Template Without Variants",
+                "type": "consu",
+                "tradein_product": True,
+            }
+        )
+        tmpl_no_variant.product_variant_ids.unlink()
+        with self.assertRaises(UserError):
+            tmpl_no_variant.action_generate_tradein_grades()
