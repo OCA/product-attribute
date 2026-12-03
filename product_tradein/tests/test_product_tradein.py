@@ -181,7 +181,6 @@ class TestProductTradeIn(TransactionCase):
         )
         self.assertEqual(len(rows_after), 4)
 
-
     def test_inverse_tradein_grade_price_ids_sets_product(self):
         self.tradein_tmpl.write(
             {
