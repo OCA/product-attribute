@@ -2,7 +2,7 @@
 # Copyright 2024 Tecnativa - Carolina Fernandez
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import AccessError
 from odoo.tools.misc import str2bool
 
@@ -15,6 +15,7 @@ class ProductTemplate(models.Model):
         string="Entry Sequence",
         help="This field contains the information related to the numbering of lots.",
         copy=False,
+        default=False,
     )
     lot_sequence_prefix = fields.Char(
         string="Sequence Prefix",
@@ -75,7 +76,7 @@ class ProductTemplate(models.Model):
         self.ensure_one()
         if not self.env.user.has_group("product.group_product_manager"):
             raise AccessError(
-                _("Only product creation users can create lot sequences.")
+                self.env._("Only product creation users can create lot sequences.")
             )
         if not self.lot_sequence_id:
             self.lot_sequence_id = self.sudo()._create_lot_sequence({})
