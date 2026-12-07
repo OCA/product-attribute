@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2021 ACSONE SA/NV
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <record model="ir.ui.view" id="product_template_form_view">
+    <record id="product_template_form_view" model="ir.ui.view">
         <field name="name">product.template.form (in product_supplierinfo_code)</field>
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_form_view" />
@@ -13,7 +13,7 @@
         </field>
     </record>
 
-    <record model="ir.ui.view" id="product_template_search_view">
+    <record id="product_template_search_view" model="ir.ui.view">
         <field
             name="name"
         >product.template.search (in product_supplierinfo_code)</field>
@@ -30,7 +30,7 @@
         </field>
     </record>
 
-    <record model="ir.ui.view" id="product_template_tree_view">
+    <record id="product_template_tree_view" model="ir.ui.view">
         <field name="name">product.template.tree (in product_supplierinfo_code)</field>
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_tree_view" />
@@ -51,11 +51,14 @@
             <field name="currency_id" position="after">
                 <field name="supplier_product_code" />
             </field>
-            <field name="list_price" position="before">
+            <xpath
+                expr="//div[hasclass('d-flex', 'align-items-start', 'gap-2')]"
+                position="before"
+            >
                 <div name="supplier_product_code" class="mt-1">
                     Supplier Code: <field name="supplier_product_code" />
                 </div>
-            </field>
+            </xpath>
         </field>
     </record>
 </odoo>

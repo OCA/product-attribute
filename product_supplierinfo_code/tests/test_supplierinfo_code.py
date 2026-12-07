@@ -5,6 +5,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestSupplierinfoCode(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -65,3 +67,8 @@ class TestSupplierinfoCode(BaseCommon):
             ]
         )
         self.assertEqual(product, self.product)
+
+        product_no_seller = self.env["product.template"].create(
+            {"name": "Product Without Seller"}
+        )
+        self.assertFalse(product_no_seller.supplier_product_code)
