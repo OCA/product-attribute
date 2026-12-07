@@ -8,10 +8,10 @@ from odoo.tools import float_compare
 class ProductPricelistItem(models.Model):
     _inherit = "product.pricelist.item"
 
-    uom_id = fields.Many2one(
+    min_quantity_uom_id = fields.Many2one(
         string="UoM",
         comodel_name="uom.uom",
-        compute="_compute_uom_id",
+        compute="_compute_min_quantity_uom_id",
         store=True,
         readonly=False,
     )
@@ -27,12 +27,12 @@ class ProductPricelistItem(models.Model):
         "product_id",
         "product_tmpl_id",
     )
-    def _compute_uom_id(self):
+    def _compute_min_quantity_uom_id(self):
         for item in self:
             product = item.product_id or item.product_tmpl_id
             product_uom = product.uom_id
-            if item.uom_id != product_uom:
-                item.uom_id = product_uom
+            if item.min_quantity_uom_id != product_uom:
+                item.min_quantity_uom_id = product_uom
 
     def _sync_uom_min_quantity(
         self, source_quantity, source_uom, target_uom, target_qty_field
@@ -52,7 +52,7 @@ class ProductPricelistItem(models.Model):
 
         # Assign only if different,
         # according to the precision of target field
-        all_digits, precision_digits = self.fields_get(
+        _all_digits, precision_digits = self.fields_get(
             allfields=[
                 target_qty_field,
             ],
@@ -70,7 +70,7 @@ class ProductPricelistItem(models.Model):
     @api.onchange(
         "product_id",
         "product_tmpl_id",
-        "uom_id",
+        "min_quantity_uom_id",
         "uom_min_quantity",
     )
     def onchange_uom_min_quantity(self):
@@ -79,7 +79,7 @@ class ProductPricelistItem(models.Model):
             product_uom = product.uom_id
             item._sync_uom_min_quantity(
                 item.uom_min_quantity,
-                item.uom_id,
+                item.min_quantity_uom_id,
                 product_uom,
                 "min_quantity",
             )
@@ -96,6 +96,6 @@ class ProductPricelistItem(models.Model):
             item._sync_uom_min_quantity(
                 item.min_quantity,
                 product_uom,
-                item.uom_id,
+                item.min_quantity_uom_id,
                 "uom_min_quantity",
             )

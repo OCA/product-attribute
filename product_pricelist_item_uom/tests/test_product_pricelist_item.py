@@ -9,6 +9,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestProductPricelistItem(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -33,14 +35,14 @@ class TestProductPricelistItem(BaseCommon):
         pricelist_g_kg_form.name = "Test pricelist"
         with pricelist_g_kg_form.item_ids.new() as item:
             item.product_tmpl_id = cls.product_1000_kg.product_tmpl_id
-            item.compute_price = "formula"
+            item.compute_price = "discount"
             item.price_surcharge = 500
-            item.uom_id = cls.g_uom
+            item.min_quantity_uom_id = cls.g_uom
             item.uom_min_quantity = 1
         with pricelist_g_kg_form.item_ids.new() as item:
             item.product_tmpl_id = cls.product_1000_kg.product_tmpl_id
-            item.compute_price = "formula"
-            item.uom_id = cls.kg_uom
+            item.compute_price = "discount"
+            item.min_quantity_uom_id = cls.kg_uom
             item.uom_min_quantity = 1
         cls.pricelist_g_kg = pricelist_g_kg_form.save()
 
@@ -50,11 +52,11 @@ class TestProductPricelistItem(BaseCommon):
         pricelist = self.pricelist_g_kg
         pricelist_form = Form(pricelist)
         with pricelist_form.item_ids.edit(0) as item:
-            self.assertEqual(item.uom_id, kg_uom)
+            self.assertEqual(item.min_quantity_uom_id, kg_uom)
             self.assertEqual(item.min_quantity, 1)
             self.assertEqual(item.uom_min_quantity, 1)
 
-            item.uom_id = g_uom
+            item.min_quantity_uom_id = g_uom
             self.assertEqual(item.min_quantity, 0.001)
             self.assertEqual(item.uom_min_quantity, 1)
 
@@ -70,12 +72,12 @@ class TestProductPricelistItem(BaseCommon):
         product = self.product_1000_kg
         pricelist = self.pricelist_g_kg
 
-        g_price, g_rule = pricelist._compute_price_rule(
+        g_price, _g_rule = pricelist._compute_price_rule(
             product,
             1,
             uom=g_uom,
         )[product.id]
-        kg_price, kg_rule = pricelist._compute_price_rule(
+        kg_price, _kg_rule = pricelist._compute_price_rule(
             product,
             1,
             uom=kg_uom,

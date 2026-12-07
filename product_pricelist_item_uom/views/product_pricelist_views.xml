@@ -20,7 +20,7 @@
                 position="after"
             >
                 <field name="uom_min_quantity" string="Min. Quantity" />
-                <field name="uom_id" />
+                <field name="min_quantity_uom_id" />
             </xpath>
         </field>
     </record>
