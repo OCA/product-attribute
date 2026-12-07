@@ -184,8 +184,28 @@ class TestPricelistAlternative(CommonProductPricelistAlternative):
         with self.assertRaisesRegex(ValidationError, msg):
             self.alternative_pricelist_01.item_ids.write(
                 {
-                    "compute_price": "formula",
+                    "compute_price": "discount",
                     "base": "pricelist",
                     "base_pricelist_id": self.alternative_pricelist_02.id,
                 }
             )
+        with self.assertRaisesRegex(ValidationError, msg):
+            self.pricelist01.write(
+                {"alternative_pricelist_ids": [Command.link(self.pricelist03.id)]}
+            )
+
+    def test_template_without_combination_and_force_price_recomputation(self):
+        """Test template pricing without combination and forced price recomputation."""
+        result = self.configurable_pricelist._compute_price_rule(
+            self.configurable_product_template, 1.0
+        )
+        self.assertEqual(result[self.configurable_product_template.id][0], 100.0)
+        self.assertFalse(result[self.configurable_product_template.id][1])
+
+        forced = self.pricelist01.with_context(
+            force_price_recomputation=True
+        )._compute_price_rule(self.usb_adapter, 1.0, compute_price=False)
+        self.assertEqual(forced[self.usb_adapter.id][0], 70.0)
+        self.assertEqual(
+            forced[self.usb_adapter.id][1], self.alternative_pricelist_01.item_ids[0].id
+        )
