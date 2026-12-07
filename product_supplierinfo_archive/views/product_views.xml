@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="product_supplierinfo_form_view" model="ir.ui.view">
         <field
@@ -23,8 +23,12 @@
             <filter name="active" position="attributes">
                 <attribute name="invisible">1</attribute>
             </filter>
-            <filter name="archived" position="attributes">
-                <attribute name="domain">[('active', '=', False)]</attribute>
+            <filter name="archived_products" position="after">
+                <filter
+                    string="Archived"
+                    name="archived"
+                    domain="[('active', '=', False)]"
+                />
             </filter>
         </field>
     </record>
