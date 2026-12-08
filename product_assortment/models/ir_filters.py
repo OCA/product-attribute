@@ -38,6 +38,7 @@ class IrFilters(models.Model):
         compute="_compute_all_partner_ids",
         # Make it store=True because we will need this field to search by involved
         # partners
+        compute_sudo=True,
         store=True,
         relation="ir_filter_all_partner_rel",
         column1="filter_id",
@@ -49,6 +50,32 @@ class IrFilters(models.Model):
     black_list_product_domain = fields.Text(
         string="Restricted product domain", default="[]", required=True
     )
+
+    @api.model
+    def _hide_assortments_in_search(self):
+        """Whether assortment filters must be hidden for the current user.
+
+        Assortments are hidden from regular users, but superusers and
+        administrators (Settings) keep full access, consistent with the base
+        ``ir.filters`` security. This is required because ``_search`` is also
+        used by the ORM to check read access while fetching fields, so
+        restricting it for administrators would deny legitimate access to the
+        records (e.g. the pricelist assortment cron reading the filter).
+        """
+        return (
+            not self.env.is_superuser()
+            and not self.env.user.has_group("base.group_system")
+            and not self.env.user.has_group(
+                "product_assortment.group_product_assortment_manager"
+            )
+        )
+
+    @api.model
+    def _search(self, domain, offset=0, limit=None, order=None):
+        if self._hide_assortments_in_search():
+            # Hide assortment filters from regular users
+            domain = expression.AND([domain, [("is_assortment", "=", False)]])
+        return super()._search(domain, offset=offset, limit=limit, order=order)
 
     @api.model
     def _get_default_is_assortment(self):
@@ -91,13 +118,14 @@ class IrFilters(models.Model):
     @api.depends("partner_ids", "partner_domain")
     def _compute_all_partner_ids(self):
         """Summarize selected partners and partners from partner domain field"""
-        for ir_filter in self.sudo():
+        for ir_filter in self:
             if not ir_filter.is_assortment:
                 ir_filter.all_partner_ids = False
-            if ir_filter.partner_domain != []:
+                continue
+            if ir_filter.partner_domain and ir_filter.partner_domain != "[]":
+                domain = ir_filter._get_eval_partner_domain()
                 ir_filter.all_partner_ids = (
-                    self.env["res.partner"].search(ir_filter._get_eval_partner_domain())
-                    + ir_filter.partner_ids
+                    self.env["res.partner"].search(domain) + ir_filter.partner_ids
                 )
             else:
                 ir_filter.all_partner_ids = ir_filter.partner_ids
