@@ -18,7 +18,6 @@
 
 - \[18.0\]\[MIG\] product_assortment
 - Forward port demo data
-- Forward port Only Show assortments to managers
 - Forward port Fix All assortments are applied to original partner when partner is duplicated
 - Adjust test code to new API behavior, for info: odoo/odoo@450f5c9 
 - added test for combined black list and whitelisted product
