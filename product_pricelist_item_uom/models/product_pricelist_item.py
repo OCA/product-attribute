@@ -15,12 +15,18 @@ class ProductPricelistItem(models.Model):
     )
     allowed_uom_ids = fields.Many2many("uom.uom", compute="_compute_allowed_uom_ids")
 
-    @api.depends("product_tmpl_id", "product_tmpl_id.uom_id", "product_tmpl_id.uom_ids")
+    @api.depends(
+        "product_tmpl_id.uom_id",
+        "product_tmpl_id.uom_ids",
+        "product_id.uom_id",
+        "product_id.uom_ids",
+    )
     def _compute_allowed_uom_ids(self):
         for item in self:
-            item.allowed_uom_ids = (
-                item.product_tmpl_id.uom_id | item.product_tmpl_id.uom_ids
-            )
+            # A rule on a variant offers the variant's packagings, which can
+            # differ from the product's (e.g. with product_packaging_variant).
+            product = item.product_id or item.product_tmpl_id
+            item.allowed_uom_ids = product.uom_id | product.uom_ids
 
     @api.model_create_multi
     def create(self, vals_list):
