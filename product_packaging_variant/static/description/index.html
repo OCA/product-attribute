@@ -384,6 +384,9 @@ sold, bought or moved in the packagings that really exist for it.</p>
 purchase and invoice lines, stock moves, scraps, replenishment,
 manufacturing orders…) then only proposes the packagings of that
 variant.</p>
+<p>The packagings are kept as in Odoo 19.3 and later: the product holds the
+packagings shared by all its variants, and each variant its extra
+packagings.</p>
 <p><strong>Table of contents</strong></p>
 <div class="contents local topic" id="contents">
 <ul class="simple">
@@ -402,15 +405,18 @@ variant.</p>
 <h2><a class="toc-backref" href="#toc-entry-1">Usage</a></h2>
 <p>Manage the packagings of each variant from the <strong>Packagings</strong> section of
 the variant form.</p>
-<p>The <strong>Packagings</strong> field of a product with several variants shows the
-packagings of all its variants. Editing it there applies to every
-variant:</p>
+<p>The <strong>Packagings</strong> field of a product with several variants holds the
+packagings shared by all its variants:</p>
 <ul class="simple">
-<li>a packaging added there is added to all the variants that do not have
-it;</li>
+<li>a packaging added there is added to all the variants;</li>
 <li>a packaging removed there is removed from all the variants.</li>
 </ul>
-<p>New variants start with all the packagings of the product.</p>
+<p>A packaging added to a single variant is an extra packaging of that
+variant. A shared packaging removed from one variant stays on the other
+variants, as their extra packaging.</p>
+<p>New variants start with the shared packagings. The variants that replace
+others, for instance when an attribute is added, also keep the extra
+packagings of the variants they replace.</p>
 </div>
 <div class="section" id="known-issues-roadmap">
 <h2><a class="toc-backref" href="#toc-entry-2">Known issues / Roadmap</a></h2>
