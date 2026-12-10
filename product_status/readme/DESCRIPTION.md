@@ -11,3 +11,7 @@ By order of importance, the status is computed by: - *End-of-life* -
 
 *End-of-life* has priority over the other dates. *Discontinued-until*
 has priority over *New until*.
+
+The states installed by this module cannot be deleted, and their name,
+code and sequence cannot be changed. Their other fields, including the
+ones added by other modules, can be configured.

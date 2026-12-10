@@ -10,10 +10,18 @@ class ProductState(models.Model):
     _inherit = "product.state"
 
     def write(self, vals):
-        allow = {"default", "active"}
-        if not allow.issuperset(set(vals)):
+        if self._get_module_data_protected_fields().intersection(vals):
             self._check_module_data()
         return super().write(vals)
+
+    @api.model
+    def _get_module_data_protected_fields(self):
+        """Fields of the states installed by this module that cannot change.
+
+        The other fields, including those added by other modules, stay
+        configurable.
+        """
+        return {"name", "code", "sequence"}
 
     def unlink(self):
         self._check_module_data()
@@ -32,7 +40,11 @@ class ProductState(models.Model):
 
     def _get_module_data(self):
         code = ["new", "discontinued", "phaseout", "endoflife"]
-        return self.env["product.state"].search(Domain("code", "in", code))
+        return (
+            self.env["product.state"]
+            .with_context(active_test=False)
+            .search(Domain("code", "in", code))
+        )
 
     @api.model
     def _domain_recompute_product_state(self):
