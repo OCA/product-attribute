@@ -174,6 +174,16 @@ class TestProductStatusCase(ProductVariantsCommon):
         new_state = st_env.create({"name": "New State", "code": "new_state"})
         new_state.unlink()
 
+    def test_configure_module_data(self):
+        """Fields other than name, code and sequence stay configurable."""
+        state = self.env.ref("product_status.product_state_endoflife")
+        with Form(state.with_user(self.demo_user)) as form:
+            form.description = "No longer produced"
+        self.assertEqual(state.description, "No longer produced")
+        for vals in [{"name": "EOL"}, {"code": "eol"}, {"sequence": 1}]:
+            with self.assertRaises(ValidationError):
+                state.with_user(self.demo_user).write(vals)
+
     def test_cron_recompute_product_state_endoflife(self):
         self.product.end_of_life_date = "2020-09-15"
         # compute the value and put it in cache so it's not recomputed
