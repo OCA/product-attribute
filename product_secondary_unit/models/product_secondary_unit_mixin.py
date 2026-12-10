@@ -139,11 +139,13 @@ class ProductSecondaryUnitMixin(models.AbstractModel):
         target model.
         """
         if not self.secondary_uom_id:
-            self.secondary_uom_qty = 0.0
-            return
+            value = 0.0
         elif self.secondary_uom_id.dependency_type == "independent":
             return
-        self.secondary_uom_qty = self._get_secondary_uom_qty_from_uom_qty()
+        else:
+            value = self._get_secondary_uom_qty_from_uom_qty()
+        if self.secondary_uom_qty != value:
+            self.secondary_uom_qty = value
 
     @api.model
     def default_get(self, fields_list):
