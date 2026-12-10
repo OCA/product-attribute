@@ -31,9 +31,9 @@
                     optional="show"
                 />
                 <field
-                    name="percent_price"
-                    string="Percent"
-                    invisible="compute_price != 'percentage'"
+                    name="price_discount"
+                    string="Discount %"
+                    invisible="compute_price != 'discount'"
                     optional="show"
                 />
                 <field name="variation_percent" optional="show" />

@@ -1,64 +1,58 @@
 # Copyright 2019 Tecnativa - Ernesto Tejeda
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from datetime import datetime, timedelta
+from datetime import timedelta
+
+from odoo import Command, fields
 
 from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestProductPricelistRevision(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.pricelist_obj = cls.env["product.pricelist"]
-        cls.pricelist_item_obj = cls.env["product.pricelist.item"]
-        cls.product_category_obj = cls.env["product.category"]
-        cls.product_template_obj = cls.env["product.template"]
-        cls.product_product_obj = cls.env["product.product"]
-        # Create a price list, a product category, a product template and
-        # a product variant
-        cls.pricelist = cls.pricelist_obj.create(
-            {"name": "Pricelist", "item_ids": False}
+        cls.pricelist = cls.env["product.pricelist"].create(
+            {"name": "Pricelist", "item_ids": [Command.clear()]}
         )
-        cls.product_category = cls.product_category_obj.create(
-            {"name": "Product Category"}
+        cls.product_category = cls.env["product.category"].create(
+            {"name": "Revision Category"}
         )
-        cls.product_template = cls.product_template_obj.create(
-            {"name": "Product Template", "categ_id": cls.product_category.id}
+        cls.product_template = cls.env["product.template"].create(
+            {"name": "Revision Template", "categ_id": cls.product_category.id}
         )
-        cls.product_product = cls.product_product_obj.create(
-            {"name": "Product Variant", "categ_id": cls.product_category.id}
+        cls.product_product = cls.env["product.product"].create(
+            {"name": "Revision Variant", "categ_id": cls.product_category.id}
         )
-        # Create pricelist items
-        cls.pricelist_item_global = cls.pricelist_item_obj.create(
+        item_model = cls.env["product.pricelist.item"]
+        cls.item_global = item_model.create(
             {
                 "pricelist_id": cls.pricelist.id,
-                "compute_price": "formula",
+                "compute_price": "discount",
                 "price_discount": 15,
             }
         )
-        cls.pricelist_item_product_category = cls.pricelist_item_obj.create(
+        cls.item_category = item_model.create(
             {
                 "pricelist_id": cls.pricelist.id,
-                "applied_on": "2_product_category",
                 "categ_id": cls.product_category.id,
-                "compute_price": "formula",
+                "compute_price": "discount",
                 "price_discount": 10,
             }
         )
-        cls.pricelist_item_product_template = cls.pricelist_item_obj.create(
+        cls.item_template = item_model.create(
             {
                 "pricelist_id": cls.pricelist.id,
-                "applied_on": "1_product",
                 "product_tmpl_id": cls.product_template.id,
-                "compute_price": "percentage",
-                "percent_price": 5,
+                "compute_price": "fixed",
+                "fixed_price": 40,
             }
         )
-        cls.pricelist_item_product_product = cls.pricelist_item_obj.create(
+        cls.item_product = item_model.create(
             {
                 "pricelist_id": cls.pricelist.id,
-                "applied_on": "0_product_variant",
                 "product_id": cls.product_product.id,
                 "compute_price": "fixed",
                 "fixed_price": 100,
@@ -66,43 +60,43 @@ class TestProductPricelistRevision(BaseCommon):
         )
 
     def test_search_name(self):
-        item_obj = self.pricelist_item_obj
-        result = item_obj.search([])
-        expected = self.pricelist_item_product_category
-        expected |= self.pricelist_item_product_template
-        expected |= self.pricelist_item_product_product
-        for exp in expected:
-            self.assertIn(exp, result)
-        result = item_obj.search([("categ_id.name", "ilike", "product category")])
-        self.assertEqual(result, self.pricelist_item_product_category)
-        result = item_obj.search(
-            [("product_tmpl_id.name", "ilike", "product template")]
-        )
-        self.assertEqual(result, self.pricelist_item_product_template)
-        result = item_obj.search([("product_id.name", "ilike", "product variant")])
-        self.assertEqual(result, self.pricelist_item_product_product)
-        result = item_obj.search([("pricelist_id.name", "ilike", "all")])
-        self.assertEqual(len(result), 0)
+        item_model = self.env["product.pricelist.item"]
+        for term, expected in (
+            ("revision category", self.item_category),
+            ("revision template", self.item_template),
+            ("revision variant", self.item_product),
+        ):
+            with self.subTest(term=term):
+                self.assertEqual(
+                    item_model.search([("display_name", "ilike", term)]), expected
+                )
+        self.assertFalse(item_model.search([("display_name", "ilike", "zzz")]))
 
-    def test_wizard_action_apply_and_compute_variation_percent(self):
-        wizard_obj = self.env["product.pricelist.item.duplicate.wizard"]
-        # Before duplicate there are 4 items
-        self.assertEqual(len(self.pricelist.item_ids), 4)
-        items_before_wizard = self.pricelist.item_ids
-        # Create wizard from pricelist_item_product_product and aply
-        active_ids = self.pricelist_item_product_product.ids
-        wizard = wizard_obj.with_context(active_ids=active_ids).create(
-            {
-                "date_start": datetime.now(),
-                "date_end": datetime.now() + timedelta(hours=1),
-                "variation_percent": 50,
-            }
+    def test_wizard_duplicate_fixed_items(self):
+        """Duplicating several items keeps the history and computes variation."""
+        items = self.item_template | self.item_product
+        date_start = fields.Datetime.now() + timedelta(days=1)
+        wizard = (
+            self.env["product.pricelist.item.duplicate.wizard"]
+            .with_context(active_ids=items.ids)
+            .create({"date_start": date_start, "variation_percent": 50})
         )
-        wizard.action_apply()
-        # There will be one more item in self.pricelist
-        self.assertEqual(len(self.pricelist.item_ids), 5)
-        new_item = self.pricelist.item_ids - items_before_wizard
-        self.assertEqual(new_item.previous_item_id.id, active_ids[0])
-        self.assertEqual(new_item.previous_price, 100)
-        self.assertEqual(new_item.fixed_price, 150)
-        self.assertEqual(new_item.variation_percent, 50)
+        action = wizard.action_apply()
+        new_items = self.env["product.pricelist.item"].search(action["domain"])
+        self.assertEqual(len(new_items), 2)
+        for old_item, price in ((self.item_template, 60), (self.item_product, 150)):
+            new_item = new_items.filtered(lambda i, o=old_item: i.previous_item_id == o)
+            with self.subTest(item=old_item.name):
+                self.assertEqual(new_item.fixed_price, price)
+                self.assertEqual(new_item.previous_price, old_item.fixed_price)
+                self.assertAlmostEqual(new_item.variation_percent, 50)
+                self.assertEqual(new_item.date_start, date_start)
+                self.assertEqual(new_item.pricelist_id, self.pricelist)
+                self.assertEqual(old_item.date_end, date_start - timedelta(seconds=1))
+
+    def test_variation_percent_without_previous_price(self):
+        self.assertEqual(self.item_product.variation_percent, 0)
+        self.item_product.previous_item_id = self.item_template
+        self.assertAlmostEqual(self.item_product.variation_percent, 150)
+        self.item_template.fixed_price = 0
+        self.assertEqual(self.item_product.variation_percent, 0)
