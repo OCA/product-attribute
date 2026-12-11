@@ -55,6 +55,7 @@ class ProductSecondaryUnitMixin(models.AbstractModel):
     def _get_uom_line(self):
         return self[self._secondary_unit_fields["uom_field"]]
 
+    # TODO: This method is now not used in this module. Deprecate it in future.
     def _get_factor_line(self):
         uom_line = self._get_uom_line()
         return self.secondary_uom_id.factor * (
@@ -67,16 +68,25 @@ class ProductSecondaryUnitMixin(models.AbstractModel):
         return self[self._secondary_unit_fields["qty_field"]]
 
     def _get_secondary_qty_from_line(self):
-        return float_round(
-            self._get_quantity_from_line() / (self._get_factor_line() or 1.0),
-            precision_rounding=self.secondary_uom_id.uom_id.rounding,
-        )
+        return self._convert_qty_to_secondary_uom(self._get_quantity_from_line())
 
     @api.model
     def _get_secondary_uom_qty_depends(self):
         if not self._secondary_unit_fields:
             return []
         return [self._secondary_unit_fields["qty_field"]]
+
+    def _convert_qty_to_secondary_uom(self, qty):
+        # Intended to be called from other operations if needed.
+        self.ensure_one()
+        uom_line = self._get_uom_line()
+        uom_product = self.product_id[self._product_uom_field]
+        if uom_line != uom_product:
+            qty = uom_line._compute_quantity(qty, uom_product, round=False)
+        return float_round(
+            qty / (self.secondary_uom_id.factor or 1.0),
+            precision_rounding=self.secondary_uom_id.uom_id.rounding,
+        )
 
     @api.depends(lambda x: x._get_secondary_uom_qty_depends())
     def _compute_secondary_uom_qty(self):
@@ -114,12 +124,13 @@ class ProductSecondaryUnitMixin(models.AbstractModel):
             rec.env.remove_to_compute(
                 field=rec._fields["secondary_uom_qty"], records=rec
             )
-            factor = rec._get_factor_line()
-            qty = float_round(
-                rec.secondary_uom_qty * factor,
-                precision_rounding=rec._get_uom_line().rounding,
+            qty_base = rec.secondary_uom_qty * rec.secondary_uom_id.factor
+            uom_line = rec._get_uom_line()
+            uom_product = rec.product_id[rec._product_uom_field]
+            qty_line = uom_product._compute_quantity(
+                qty_base, uom_line, rounding_method="HALF-UP"
             )
-            rec[rec._secondary_unit_fields["qty_field"]] = qty
+            rec[rec._secondary_unit_fields["qty_field"]] = qty_line
 
     def _onchange_helper_product_uom_for_secondary(self):
         """Helper method to be called from onchange method of uom field in
