@@ -6,3 +6,4 @@
   - Pedro M. Baeza
   - Hugo Córdoba
 - Khoi (Kien Kim) \<<khoikk@trobz.com>\>
+- Jasmin Solanki \<<jasmin.solanki@forgeflow.com>\>

@@ -23,11 +23,12 @@
                             <group>
                                 <field
                                     name="product_id"
-                                    column_invisible="parent.variant_count == 1"
+                                    invisible="parent.variant_count == 1"
                                 />
                                 <field name="pricelist_id" />
                             </group>
                             <group>
+                                <field name="currency_id" invisible="1" />
                                 <field name="price" />
                             </group>
                         </group>
@@ -45,6 +46,7 @@
                             column_invisible="parent.variant_count == 1"
                         />
                         <field name="pricelist_id" />
+                        <field name="currency_id" column_invisible="True" />
                         <field name="price" />
                     </list>
                 </field>
