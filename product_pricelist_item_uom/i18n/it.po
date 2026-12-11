@@ -18,26 +18,38 @@ msgstr ""
 "X-Generator: Weblate 5.10.4\n"
 
 #. module: product_pricelist_item_uom
-#: model:ir.model.fields,help:product_pricelist_item_uom.field_product_pricelist_item__min_quantity
-msgid ""
-"For the rule to apply, bought/sold quantity must be greater than or equal to "
-"the minimum quantity specified in this field.\n"
-"Expressed in the default unit of measure of the product."
+#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist_item__allowed_uom_ids
+msgid "Allowed Uom"
 msgstr ""
-"Per rendere applicabile la regola, la quantità acquistata/venduta deve "
-"essere superiore o uguale a quella minima specificata \n"
-"in questo campo, espressa nell'unità di misura predefinita del prodotto."
 
 #. module: product_pricelist_item_uom
-#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist_item__min_quantity
-#: model_terms:ir.ui.view,arch_db:product_pricelist_item_uom.product_pricelist_view
-msgid "Min. Quantity"
-msgstr "Quantità min."
+#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist__display_name
+#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist_item__display_name
+#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_report_product_report_pricelist__display_name
+msgid "Display Name"
+msgstr ""
 
 #. module: product_pricelist_item_uom
-#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist_item__uom_min_quantity
-msgid "Min. Quantity in UoM"
-msgstr "Quantità min. con UdM"
+#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist__id
+#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist_item__id
+#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_report_product_report_pricelist__id
+msgid "ID"
+msgstr ""
+
+#. module: product_pricelist_item_uom
+#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist_item__uom_id
+msgid "Packaging"
+msgstr ""
+
+#. module: product_pricelist_item_uom
+#: model:ir.model,name:product_pricelist_item_uom.model_product_pricelist
+msgid "Pricelist"
+msgstr ""
+
+#. module: product_pricelist_item_uom
+#: model:ir.model,name:product_pricelist_item_uom.model_report_product_report_pricelist
+msgid "Pricelist Report"
+msgstr ""
 
 #. module: product_pricelist_item_uom
 #: model:ir.model,name:product_pricelist_item_uom.model_product_pricelist_item
@@ -45,6 +57,31 @@ msgid "Pricelist Rule"
 msgstr "Regola listino prezzi"
 
 #. module: product_pricelist_item_uom
-#: model:ir.model.fields,field_description:product_pricelist_item_uom.field_product_pricelist_item__uom_id
-msgid "UoM"
-msgstr "UdM"
+#: model_terms:ir.ui.view,arch_db:product_pricelist_item_uom.product_pricelist_item_form_view
+msgid "Product unit"
+msgstr ""
+
+#. module: product_pricelist_item_uom
+#: model:ir.model.fields,help:product_pricelist_item_uom.field_product_pricelist_item__uom_id
+msgid ""
+"Restrict this rule to a specific packaging of the product. When empty, the "
+"rule applies to the product base unit of measure."
+msgstr ""
+
+#~ msgid ""
+#~ "For the rule to apply, bought/sold quantity must be greater than or equal "
+#~ "to the minimum quantity specified in this field.\n"
+#~ "Expressed in the default unit of measure of the product."
+#~ msgstr ""
+#~ "Per rendere applicabile la regola, la quantità acquistata/venduta deve "
+#~ "essere superiore o uguale a quella minima specificata \n"
+#~ "in questo campo, espressa nell'unità di misura predefinita del prodotto."
+
+#~ msgid "Min. Quantity"
+#~ msgstr "Quantità min."
+
+#~ msgid "Min. Quantity in UoM"
+#~ msgstr "Quantità min. con UdM"
+
+#~ msgid "UoM"
+#~ msgstr "UdM"
