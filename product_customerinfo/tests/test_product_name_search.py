@@ -86,3 +86,19 @@ class TestProductNameSearch(BaseCommon):
         self.assertIn(self.product_1.id, product_names)
         self.assertIn("[code_test] Name_test", product_names)
         self.assertIn("[code_test_1] Name_test_1", product_names)
+
+    def test_20_name_search_no_duplicate(self):
+        """A product matching both its own code and a customer code must show
+        up only once, both for product.product and product.template."""
+        self.customerinfo.create(
+            dict(self.customerinfo_dict, product_code="code_product")
+        )
+
+        product_names = self.product.name_search(name="code_product")
+        self.assertEqual([item[0] for item in product_names], [self.product.id])
+
+        template = self.product.product_tmpl_id.with_context(
+            partner_id=self.customer.id
+        )
+        template_names = template.name_search(name="code_product")
+        self.assertEqual([item[0] for item in template_names], [template.id])
