@@ -48,6 +48,7 @@ class ProductPricelistPrint(models.TransientModel):
             ("vat_incl", "Vat Included"),
         ]
     )
+    show_alternative_price = fields.Boolean(string="Show Un/taxed Price")
     show_product_uom = fields.Boolean(string="Show Product UoM")
     show_standard_price = fields.Boolean(string="Show Cost Price")
     show_sale_price = fields.Boolean()
@@ -58,6 +59,11 @@ class ProductPricelistPrint(models.TransientModel):
     )
     group_field = fields.Selection(
         selection=lambda x: x._selection_group_field(),
+        default="categ_id",
+        required=True,
+    )
+    group_field_template = fields.Selection(
+        selection=lambda x: x._selection_group_field(model="product.template"),
         default="categ_id",
         required=True,
     )
@@ -87,24 +93,62 @@ class ProductPricelistPrint(models.TransientModel):
     )
     show_product_images = fields.Boolean(string="Show product images")
     product_price = fields.Float(compute="_compute_product_price")
+    product_alternative_price = fields.Float(compute="_compute_product_price")
 
     @api.onchange("categ_ids")
     def _onchange_categ_ids(self):
         self.print_child_categories = len(self.categ_ids) > 0
 
+    def _show_untaxed_price(self):
+        self.ensure_one()
+        return self.show_alternative_price and self.vat_mode == "vat_incl"
+
+    def _show_taxed_price(self):
+        self.ensure_one()
+        return self.show_alternative_price and self.vat_mode == "vat_excl"
+
+    def _get_product_prices(self, products):
+        """Return ``{product_id: price}`` computing every product in a single
+        batched call.
+
+        The native ``_compute_price_rule`` fetches the applicable rules once for
+        the whole recordset, so calling it once for all the products avoids the
+        N+1 of recomputing the price (and re-searching the rules) per report
+        row. The result is meant to be injected in the context as
+        ``product_prices`` so ``_compute_product_price`` reads it instead of
+        recomputing.
+        """
+        self.ensure_one()
+        if not products:
+            return {}
+        return self.get_pricelist_to_print()._get_products_price(
+            products, 1, date=self.date
+        )
+
     @api.depends("vat_mode")
     @api.depends_context("product")
     def _compute_product_price(self):
         product = self.env.context["product"]
-        price = self.get_pricelist_to_print()._get_product_price(
-            product, 1, date=self.date
-        )
+        # Reuse the batched prices injected by the report when available to
+        # avoid recomputing the price (and re-searching the rules) per product.
+        prices = self.env.context.get("product_prices")
+        if prices is not None and product.id in prices:
+            price = prices[product.id]
+        else:
+            price = self.get_pricelist_to_print()._get_product_price(
+                product, 1, date=self.date
+            )
         if self.vat_mode == "vat_excl":
-            self.product_price = product.taxes_id.compute_all(price)["total_excluded"]
+            prices = product.taxes_id.compute_all(price)
+            self.product_price = prices["total_excluded"]
+            self.product_alternative_price = prices["total_included"]
         elif self.vat_mode == "vat_incl":
-            self.product_price = product.taxes_id.compute_all(price)["total_included"]
+            prices = product.taxes_id.compute_all(price)
+            self.product_price = prices["total_included"]
+            self.product_alternative_price = prices["total_excluded"]
         else:
             self.product_price = price
+            self.product_alternative_price = price
 
     @api.depends("partner_ids")
     def _compute_partner_count(self):
@@ -174,14 +218,14 @@ class ProductPricelistPrint(models.TransientModel):
                 res["categ_ids"] = [(6, 0, category_items.mapped("categ_id").ids)]
         return res
 
-    def _selection_group_field(self):
+    def _selection_group_field(self, model="product.product"):
         fields = (
             self.env["ir.model.fields"]
             .sudo()
             .search(
                 [
-                    ("model", "=", "product.product"),
-                    ("ttype", "=", "many2one"),
+                    ("model", "=", model),
+                    ("ttype", "in", ["many2one", "many2many"]),
                 ]
             )
         )
@@ -374,13 +418,22 @@ class ProductPricelistPrint(models.TransientModel):
         return products
 
     def get_group_key(self, product):
-        group_field = getattr(product, self.group_field)
-        complete_name = getattr(
-            group_field, "complete_name", group_field.name
-        ) or self.env._("Undefined")
-        if not self.max_categ_level:
-            return complete_name
-        return " / ".join(complete_name.split(" / ")[: self.max_categ_level])
+        group_field_name = (
+            self.group_field if self.show_variants else self.group_field_template
+        )
+        group_fields = getattr(product, group_field_name)
+        res = []
+        for group_field in group_fields:
+            complete_name = getattr(group_field, "complete_name", group_field.name)
+            if not self.max_categ_level:
+                res.append(complete_name)
+            else:
+                res.append(
+                    " / ".join(complete_name.split(" / ")[: self.max_categ_level])
+                )
+        if len(res) == 0:
+            res.append(self.env._("Undefined"))
+        return res
 
     def get_sorted_products(self, products):
         if self.order_field:
@@ -395,8 +448,9 @@ class ProductPricelistPrint(models.TransientModel):
             return []
         group_dict = defaultdict(lambda: products.browse())
         for product in products:
-            key = self.get_group_key(product)
-            group_dict[key] |= product
+            keys = self.get_group_key(product)
+            for key in keys:
+                group_dict[key] |= product
         group_list = []
         for key in sorted(group_dict.keys()):
             group_list.append(
