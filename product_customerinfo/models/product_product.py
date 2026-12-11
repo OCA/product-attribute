@@ -19,7 +19,8 @@ class ProductProduct(models.Model):
     @api.model
     def name_search(self, name, args=None, operator="ilike", limit=100):
         res = super().name_search(name, args=args, operator=operator, limit=limit)
-        res_ids_len = len(res)
+        res_ids = [item[0] for item in res]
+        res_ids_len = len(res_ids)
         if (
             not name
             and limit
@@ -33,7 +34,17 @@ class ProductProduct(models.Model):
         )
         match_domain = [("product_tmpl_id.customer_ids", "any", customer_domain)]
         products = self.search_fetch(
-            expression.AND([args or [], match_domain]), ["display_name"], limit=limit
+            expression.AND(
+                [
+                    args or [],
+                    # a product can match both its own name/code and a
+                    # customer reference: do not return it twice
+                    [("id", "not in", res_ids)],
+                    match_domain,
+                ]
+            ),
+            ["display_name"],
+            limit=limit,
         )
         return res + [(product.id, product.display_name) for product in products.sudo()]
 
