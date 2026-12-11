@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 
 
 class PricelistSimulation(models.TransientModel):
@@ -45,21 +45,23 @@ class PricelistSimulation(models.TransientModel):
 
     @api.depends("template_id", "product_id", "product_qty", "price_date")
     def _compute_line_ids(self):
-        self.ensure_one()
         pricelists = self.env["product.pricelist"].search(
             [("show_in_simulation", "=", True)],
         )
-        line_ids_vals = []
-        for variant in self.product_id or self.template_id.product_variant_ids:
-            for pricelist in pricelists:
-                vals = self._prepare_simulation_lines_vals(variant, pricelist)
-                line_ids_vals.append((0, False, vals))
-        self.line_ids = line_ids_vals
+        for wizard in self:
+            variants = wizard.product_id or wizard.template_id.product_variant_ids
+            wizard.line_ids = [
+                Command.create(
+                    wizard._prepare_simulation_lines_vals(variant, pricelist)
+                )
+                for variant in variants
+                for pricelist in pricelists
+            ]
 
     def _prepare_simulation_lines_vals(self, variant, pricelist):
-        pricelist_id = pricelist.id
-        price = pricelist._price_get(variant, self.product_qty)
-        price = price[pricelist_id]
+        price = pricelist._price_get(variant, self.product_qty, date=self.price_date)[
+            pricelist.id
+        ]
         return {
             "product_id": variant.id,
             "pricelist_id": pricelist.id,
@@ -68,35 +70,7 @@ class PricelistSimulation(models.TransientModel):
 
     @api.depends("template_id")
     def _compute_variant_count(self):
-        self.ensure_one()
-        self.variant_count = 1
-        if not self.product_id:
-            self.variant_count = len(self.template_id.product_variant_ids)
-
-
-class PricelistSimulationLine(models.TransientModel):
-    _name = "wizard.preview.pricelist.line"
-    _description = "wizard - Preview Pricelist Line"
-
-    simulation_id = fields.Many2one(
-        comodel_name="wizard.preview.pricelist",
-    )
-    product_id = fields.Many2one(
-        comodel_name="product.product",
-        string="Product Variant",
-        readonly=True,
-    )
-    pricelist_id = fields.Many2one(
-        comodel_name="product.pricelist",
-        readonly=True,
-    )
-    currency_id = fields.Many2one(
-        comodel_name="res.currency",
-        related="pricelist_id.currency_id",
-        string="Currency",
-        readonly=True,
-    )
-    price = fields.Monetary(
-        string="Unit Price",
-        readonly=True,
-    )
+        for wizard in self:
+            wizard.variant_count = (
+                1 if wizard.product_id else len(wizard.template_id.product_variant_ids)
+            )
