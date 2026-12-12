@@ -21,8 +21,12 @@ class ProductTemplate(models.Model):
         inverse_name="product_tmpl_id",
     )
 
-    @api.depends_context("display_default_code", "company_id", "partner_id")
+    @api.depends_context(
+        "display_default_code", "company_id", "partner_id", "display_customer_code"
+    )
     def _compute_display_name(self):
+        # OVERRIDE: use the customer product codes, unless the
+        # ``display_customer_code`` context key is set to False
         def get_display_name(name, code):
             if self.env.context.get("display_default_code", True) and code:
                 return f"[{code}] {name}"
@@ -30,7 +34,7 @@ class ProductTemplate(models.Model):
 
         super()._compute_display_name()
         partner_id = self.env.context.get("partner_id")
-        if not partner_id:
+        if not partner_id or not self.env.context.get("display_customer_code", True):
             return
         partner_ids = [
             partner_id,
