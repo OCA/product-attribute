@@ -131,10 +131,15 @@ class IrFilters(models.Model):
 
     def _get_eval_partner_domain(self):
         self.ensure_one()
-        return safe_eval(
-            self.partner_domain,
-            {"datetime": datetime, "context_today": datetime.datetime.now},
-        )
+        # Same names as in the domains of the web client, with today's date in
+        # the timezone of the user.
+        today = fields.Date.context_today(self)
+        eval_context = {
+            "datetime": datetime,
+            "context_today": lambda: today,
+            "current_date": fields.Date.to_string(today),
+        }
+        return safe_eval(self.partner_domain or "[]", eval_context)
 
     def _compute_record_count(self):
         for record in self:
