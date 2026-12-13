@@ -1,5 +1,6 @@
 # Copyright 2021 Tecnativa - Carlos Roca
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+import re
 from odoo import models
 
 
@@ -82,11 +83,16 @@ class ProductPricelistXlsx(models.AbstractModel):
 
     def _prepare_formats(self, workbook, book):
         lang = self._get_lang(book.create_uid.id, lang_code=book.lang)
-        date_format = (
-            lang.date_format.replace("%d", "dd")
-            .replace("%m", "mm")
-            .replace("%Y", "YYYY")
-            .replace("/", "-")
+        replacements = {
+            "%d": "dd",
+            "%m": "mm",
+            "%Y": "YYYY",
+            "/": "-",
+        }
+        date_format = re.sub(
+            r"%d|%m|%Y|/",
+            lambda match: replacements[match.group(0)],
+            lang.date_format,
         )
         return {
             "title": workbook.add_format(
