@@ -1,0 +1,87 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* product_supplierinfo_standard_price
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+
+#. module: product_supplierinfo_standard_price
+#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+msgid "Diff"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__diff_supplierinfo_product_standard_price
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__diff_supplierinfo_product_standard_price
+msgid "Diff Supplierinfo Product Standard Price"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_customerinfo__product_standard_price
+#: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_supplierinfo__product_standard_price
+msgid ""
+"In Standard Price & AVCO: value of the product (automatically computed in AVCO).\n"
+"        In FIFO: value of the next unit that will leave the stock (automatically computed).\n"
+"        Used to value the product when the purchase cost is not known (e.g. inventory adjustment).\n"
+"        Used to compute margins on sale orders."
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#. odoo-python
+#: code:addons/product_supplierinfo_standard_price/models/product_supplierinfo.py:0
+#, python-format
+msgid "New standard price for %s"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+msgid "New Price"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#. odoo-python
+#: code:addons/product_supplierinfo_standard_price/models/product_supplierinfo.py:0
+#, python-format
+msgid "Price difference : %s"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__product_standard_price
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__product_standard_price
+msgid "Product actual standard price"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+msgid "Product price"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model:ir.model,name:product_supplierinfo_standard_price.model_product_supplierinfo
+msgid "Supplier Pricelist"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__theoritical_standard_price
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__theoritical_standard_price
+msgid "Supplier info price with discount"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+msgid "Use this price for product standard price"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+msgid "Use this price 🎯"
+msgstr ""
