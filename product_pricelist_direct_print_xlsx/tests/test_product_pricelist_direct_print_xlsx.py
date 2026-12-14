@@ -1,11 +1,10 @@
 # Copyright 2017 Carlos Dauden <carlos.dauden@tecnativa.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
-from odoo.tests.common import tagged
+from odoo import Command
 
 from odoo.addons.base.tests.common import BaseCommon
 
 
-@tagged("post_install", "-at_install")
 class TestProductPricelistDirectPrintXLSX(BaseCommon):
     @classmethod
     def setUpClass(cls):
@@ -14,13 +13,11 @@ class TestProductPricelistDirectPrintXLSX(BaseCommon):
             {
                 "name": "Pricelist for test",
                 "item_ids": [
-                    (
-                        0,
-                        0,
+                    Command.create(
                         {
                             "applied_on": "3_global",
-                            "percent_price": 5.00,
-                            "compute_price": "percentage",
+                            "price_discount": 5.00,
+                            "compute_price": "discount",
                         },
                     )
                 ],

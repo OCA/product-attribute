@@ -24,7 +24,7 @@
                     type="object"
                     class="btn-primary"
                     invisible="partner_count > 1"
-                    icon="fa-file-excel-o"
+                    icon="table_chart"
                 />
             </button>
         </field>

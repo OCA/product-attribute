@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_report_product_pricelist_direct_print_xlsx_report,access_report_product_pricelist_direct_print_xlsx_report,report.product_pricelist_direct_print_xlsx.report,base.group_user,crud,

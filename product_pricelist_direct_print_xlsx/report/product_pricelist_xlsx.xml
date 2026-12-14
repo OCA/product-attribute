@@ -5,6 +5,5 @@
         <field name="name">Product Pricelist XLSX</field>
         <field name="report_type">xlsx</field>
         <field name="report_name">product_pricelist_direct_print_xlsx.report</field>
-        <field name="report_file">product_pricelist_direct_print_xlsx.report</field>
     </record>
 </odoo>

@@ -14,7 +14,7 @@ class ProductPricelistXlsx(models.AbstractModel):
             or self.env["res.users"].browse(objects[0].create_uid.id).lang
         )
         formats = self._prepare_formats(workbook, book)
-        self = self.with_context(
+        report = self.with_context(
             lang=book.lang or self.env["res.users"].browse(book.create_uid.id).lang
         )
         # Precompute every product price in a single batched call so the price
@@ -23,8 +23,10 @@ class ProductPricelistXlsx(models.AbstractModel):
             product_prices=book._get_product_prices(book.get_products_to_print())
         )
         pricelist = book.get_pricelist_to_print()
-        sheet = self._create_product_pricelist_sheet(workbook, book, pricelist, formats)
-        sheet = self._fill_data(workbook, sheet, book, pricelist, formats)
+        sheet = report._create_product_pricelist_sheet(
+            workbook, book, pricelist, formats
+        )
+        sheet = report._fill_data(workbook, sheet, book, pricelist, formats)
 
     def _get_lang(self, user_id, lang_code=False):
         if not lang_code:
@@ -108,21 +110,20 @@ class ProductPricelistXlsx(models.AbstractModel):
         }
 
     def _prepare_header_row(self, book):
-        _ = self.env._
-        row = [_("Description")]
+        row = [self.env._("Description")]
         if book.show_internal_category:
-            row.append(_("Internal Category"))
+            row.append(self.env._("Internal Category"))
         if book.show_standard_price:
-            row.append(_("Cost Price"))
+            row.append(self.env._("Cost Price"))
         if book.show_sale_price:
-            row.append(_("Sale Price"))
+            row.append(self.env._("Sale Price"))
         if book._show_untaxed_price():
-            row.append(_("Untaxed Price"))
-        row.append(_("List Price"))
+            row.append(self.env._("Untaxed Price"))
+        row.append(self.env._("List Price"))
         if book._show_taxed_price():
-            row.append(_("Taxed Price"))
+            row.append(self.env._("Taxed Price"))
         if book.show_product_uom:
-            row.append(_("UoM"))
+            row.append(self.env._("UoM"))
         return row
 
     def _prepare_data_row_with_formats(self, book, product, formats):
