@@ -4,7 +4,7 @@
 
 from collections import defaultdict
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.fields import Domain
 
@@ -202,7 +202,7 @@ class ProductPricelistPrint(models.TransientModel):
                         ("categ_id", "in", category_items.mapped("categ_id").ids),
                     ]
                 )
-                res["product_ids"] = [(6, 0, product_ids.ids)]
+                res["product_ids"] = [Command.set(product_ids.ids)]
             # Convert all pricelist items to their affected templates
             if template_items and not product_items:
                 product_tmpl_ids = template_items.mapped("product_tmpl_id")
@@ -356,7 +356,7 @@ class ProductPricelistPrint(models.TransientModel):
     def get_products_domain(self):
         domain = [("sale_ok", "=", True)]
         if self.show_only_defined_products:
-            aux_domain = [(0, "=", 1)]
+            aux_domain = Domain.FALSE
             items_dic = {"categ_ids": [], "product_ids": [], "variant_ids": []}
             for item in self.pricelist_id.item_ids:
                 if item.applied_on == "0_product_variant":

@@ -14,7 +14,7 @@
             <t t-call="web.external_layout">
                 <div class="page">
                     <h2>Price List</h2>
-                    <div class="row mt32 mb32">
+                    <div class="row mt-4 mb-4">
                         <div class="col-7">
                         <strong>Price List Name</strong>:<br />
                         <t t-if="o.show_pricelist_name">
@@ -120,7 +120,7 @@
                                             t-options="{'decimal_precision': 'Product Price'}"
                                         />
                                     </td>
-                                    <td t-if="o._show_taxed_price()" class="text-right">
+                                    <td t-if="o._show_taxed_price()" class="text-end">
                                         <strong
                                             t-field="o.with_context(product=product).product_alternative_price"
                                             t-options="{'decimal_precision': 'Product Price'}"
@@ -160,9 +160,6 @@
         <field name="report_type">qweb-pdf</field>
         <field
             name="report_name"
-        >product_pricelist_direct_print.report_product_pricelist</field>
-        <field
-            name="report_file"
         >product_pricelist_direct_print.report_product_pricelist</field>
         <field
             name="print_report_name"
