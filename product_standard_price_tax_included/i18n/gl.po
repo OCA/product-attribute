@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:43+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,16 +14,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_standard_price_tax_included
 #: model:ir.model.fields,help:product_standard_price_tax_included.field_product_pricelist_item__base
+#, fuzzy
 msgid ""
 "Base price for computation.\n"
 "Sales Price: The base price will be the Sales Price.\n"
 "Cost Price : The base price will be the cost price.\n"
 "Other Pricelist : Computation of the base price based on another Pricelist."
 msgstr ""
+"Prezo base para o cálculo.\n"
+"Prezo de venda: O prezo base será o prezo de venda.\n"
+"Prezo de custo O prezo base será o prezo de custo.\n"
+"Outra tarifa: Cálculo do prezo base a partir doutra tarifa."
 
 #. module: product_standard_price_tax_included
 #: model:ir.model.fields,field_description:product_standard_price_tax_included.field_product_pricelist_item__base
@@ -50,8 +55,9 @@ msgstr ""
 
 #. module: product_standard_price_tax_included
 #: model:ir.model,name:product_standard_price_tax_included.model_product_pricelist_item
+#, fuzzy
 msgid "Pricelist Rule"
-msgstr ""
+msgstr "Regra da tarifa"
 
 #. module: product_standard_price_tax_included
 #: model:ir.model,name:product_standard_price_tax_included.model_product_template
@@ -60,13 +66,15 @@ msgstr "Produto"
 
 #. module: product_standard_price_tax_included
 #: model:ir.model,name:product_standard_price_tax_included.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_standard_price_tax_included
 #: model:product.template,name:product_standard_price_tax_included.product_product_tax_excluded_product_template
+#, fuzzy
 msgid "Product With Sale Tax (Tax Excluded)"
-msgstr ""
+msgstr "Produto con imposto de venda (imposto excluído)"
 
 #. module: product_standard_price_tax_included
 #: model:product.template,name:product_standard_price_tax_included.product_product_tax_included_product_template
@@ -75,8 +83,9 @@ msgstr "Produto con imposto de venda ( imposto incluído)"
 
 #. module: product_standard_price_tax_included
 #: model:product.pricelist,name:product_standard_price_tax_included.pricelist_price_tax_excluded
+#, fuzzy
 msgid "Sale Price List based on Cost Price"
-msgstr ""
+msgstr "Tarifa de venda baseada no prezo de custo"
 
 #. module: product_standard_price_tax_included
 #: model:product.pricelist,name:product_standard_price_tax_included.pricelist_price_tax_included
