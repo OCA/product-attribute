@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:43+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_stock_state
 #: model_terms:ir.ui.view,arch_db:product_stock_state.res_config_settings_view_form_threshold
@@ -43,6 +43,7 @@ msgstr ""
 #. module: product_stock_state
 #: model:ir.model.fields,help:product_stock_state.field_product_product__stock_state_threshold
 #: model:ir.model.fields,help:product_stock_state.field_product_template__stock_state_threshold
+#, fuzzy
 msgid ""
 "Define custom value under which the stock state will pass from 'In Stock' to "
 "'In Limited Stock' State. If not set, Odoo will use the value defined in the "
@@ -50,6 +51,12 @@ msgid ""
 "the value defined for the company. If on_demand is checked, stock state will "
 "pass to 'On Demand' regardless stock state threshold and stock quantity"
 msgstr ""
+"Defina un valor personalizado por baixo do cal o estado das existencias "
+"pasará de 'In Stock' a 'In Limited Stock'. Se non se define, Odoo usará o "
+"valor definido na categoría do produto. Se non hai ningún valor definido na "
+"categoría do produto, usará o valor definido para a empresa. Se está marcado "
+"on_demand, o estado das existencias pasará a 'On Demand' independentemente "
+"do limiar do estado das existencias e da cantidade en existencias"
 
 #. module: product_stock_state
 #: model:ir.model.fields.selection,name:product_stock_state.selection__product_product__stock_state__in_limited_stock
@@ -72,8 +79,9 @@ msgstr "Limiar Manual do Estado das Existencias"
 #: model:ir.model.fields,field_description:product_stock_state.field_product_product__on_demand
 #: model:ir.model.fields,field_description:product_stock_state.field_product_template__on_demand
 #: model:ir.model.fields.selection,name:product_stock_state.selection__product_product__stock_state__on_demand
+#, fuzzy
 msgid "On Demand"
-msgstr ""
+msgstr "A demanda"
 
 #. module: product_stock_state
 #: model:ir.model.fields.selection,name:product_stock_state.selection__product_product__stock_state__out_of_stock
@@ -169,8 +177,11 @@ msgstr ""
 #. module: product_stock_state
 #: model:ir.model.fields,help:product_stock_state.field_product_product__on_demand
 #: model:ir.model.fields,help:product_stock_state.field_product_template__on_demand
+#, fuzzy
 msgid "This field allows you to force the stock state to the on-demand value"
 msgstr ""
+"Este campo permítelle forzar o estado das existencias ao valor de baixa "
+"demanda"
 
 #~ msgid ""
 #~ "Define custom value under which the stock state will pass from 'In Stock' "
