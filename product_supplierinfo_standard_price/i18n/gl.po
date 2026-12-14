@@ -6,82 +6,101 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_supplierinfo_standard_price
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+#, fuzzy
 msgid "Diff"
-msgstr ""
+msgstr "Dif."
 
 #. module: product_supplierinfo_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__diff_supplierinfo_product_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__diff_supplierinfo_product_standard_price
+#, fuzzy
 msgid "Diff Supplierinfo Product Standard Price"
-msgstr ""
+msgstr "Diferenza do prezo estándar do produto na información do provedor"
 
 #. module: product_supplierinfo_standard_price
 #: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_customerinfo__product_standard_price
 #: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_supplierinfo__product_standard_price
+#, fuzzy
 msgid ""
 "In Standard Price & AVCO: value of the product (automatically computed in AVCO).\n"
 "        In FIFO: value of the next unit that will leave the stock (automatically computed).\n"
 "        Used to value the product when the purchase cost is not known (e.g. inventory adjustment).\n"
 "        Used to compute margins on sale orders."
 msgstr ""
+"En Standard Price & AVCO: valor do produto (calculado automaticamente en "
+"AVCO).\n"
+"En FIFO: valor da última unidade que saíu do inventario (calculado "
+"automaticamente).\n"
+"Utilízase para valorar o produto cando se descoñece o custo de compra (por "
+"exemplo, axuste de inventario).\n"
+"Utilízase para calcular as marxes dos pedidos de venda."
 
 #. module: product_supplierinfo_standard_price
 #. odoo-python
 #: code:addons/product_supplierinfo_standard_price/models/product_supplierinfo.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "New standard price for %s"
-msgstr ""
+msgstr "Novo prezo estándar para %s"
 
 #. module: product_supplierinfo_standard_price
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+#, fuzzy
 msgid "New Price"
-msgstr ""
+msgstr "Novo prezo"
 
 #. module: product_supplierinfo_standard_price
 #. odoo-python
 #: code:addons/product_supplierinfo_standard_price/models/product_supplierinfo.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Price difference : %s"
-msgstr ""
+msgstr "Diferenza de prezo: %s"
 
 #. module: product_supplierinfo_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__product_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__product_standard_price
+#, fuzzy
 msgid "Product actual standard price"
-msgstr ""
+msgstr "Prezo estándar actual do produto"
 
 #. module: product_supplierinfo_standard_price
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+#, fuzzy
 msgid "Product price"
-msgstr ""
+msgstr "Prezo do produto"
 
 #. module: product_supplierinfo_standard_price
 #: model:ir.model,name:product_supplierinfo_standard_price.model_product_supplierinfo
+#, fuzzy
 msgid "Supplier Pricelist"
-msgstr ""
+msgstr "Tarifa do provedor"
 
 #. module: product_supplierinfo_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__theoritical_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__theoritical_standard_price
+#, fuzzy
 msgid "Supplier info price with discount"
-msgstr ""
+msgstr "Prezo da información do provedor con desconto"
 
 #. module: product_supplierinfo_standard_price
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+#, fuzzy
 msgid "Use this price for product standard price"
-msgstr ""
+msgstr "Usar este prezo como prezo estándar do produto"
 
 #. module: product_supplierinfo_standard_price
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+#, fuzzy
 msgid "Use this price 🎯"
-msgstr ""
+msgstr "Usar este prezo 🎯"
