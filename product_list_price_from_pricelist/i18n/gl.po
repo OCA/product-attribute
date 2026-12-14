@@ -6,86 +6,113 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_list_price_from_pricelist
 #: model_terms:ir.ui.view,arch_db:product_list_price_from_pricelist.view_res_config_settings_form
+#, fuzzy
 msgid ""
 "Are you sure you want to update the prices for all products?. This "
 "operations cannot be undone."
 msgstr ""
+"Está seguro de que quere actualizar o prezo de venda en todos os produtos? "
+"Esta operación non se pode desfacer."
 
 #. module: product_list_price_from_pricelist
 #: model:ir.model,name:product_list_price_from_pricelist.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: product_list_price_from_pricelist
 #: model:ir.model,name:product_list_price_from_pricelist.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: product_list_price_from_pricelist
 #: model_terms:ir.ui.view,arch_db:product_list_price_from_pricelist.view_res_config_settings_form
+#, fuzzy
 msgid ""
 "If set, prices will be computed only if the company in the product matches the company specified here or is empty.\n"
 "                                    Otherwise, prices will be computed based on the current company."
 msgstr ""
+"Se está configurada, os prezos calcularanse só se a empresa coincide coa "
+"empresa do produto ou se esta está baleira.\n"
+"                                    De non ser así, os prezos calcularanse "
+"en función da empresa actual."
 
 #. module: product_list_price_from_pricelist
 #: model:ir.model.fields,field_description:product_list_price_from_pricelist.field_res_config_settings__main_company_compute_price_id
+#, fuzzy
 msgid "Main company for compute sale price"
-msgstr ""
+msgstr "Empresa principal para calcular os prezos de venda"
 
 #. module: product_list_price_from_pricelist
 #: model:ir.model,name:product_list_price_from_pricelist.model_product_pricelist
+#, fuzzy
 msgid "Pricelist"
-msgstr ""
+msgstr "Tarifa"
 
 #. module: product_list_price_from_pricelist
 #: model:ir.model,name:product_list_price_from_pricelist.model_product_pricelist_item
+#, fuzzy
 msgid "Pricelist Rule"
-msgstr ""
+msgstr "Regra da tarifa"
 
 #. module: product_list_price_from_pricelist
 #: model:ir.model.fields,help:product_list_price_from_pricelist.field_res_company__base_pricelist_compute_price_id
 #: model:ir.model.fields,help:product_list_price_from_pricelist.field_res_config_settings__base_pricelist_compute_price_id
+#, fuzzy
 msgid "Pricelist used to calculate the price of all products"
-msgstr ""
+msgstr "Tarifa usada para calcular o prezo de venda de todos os produtos"
 
 #. module: product_list_price_from_pricelist
 #: model:ir.actions.server,name:product_list_price_from_pricelist.ir_cron_update_product_sale_price_ir_actions_server
 #: model:ir.cron,cron_name:product_list_price_from_pricelist.ir_cron_update_product_sale_price
+#, fuzzy
 msgid "Product sale price: Update price from pricelist"
 msgstr ""
+"Prezo de venda de produtos: Actualizar o prezo desde as tarifas de venda"
 
 #. module: product_list_price_from_pricelist
 #: model:ir.model.fields,field_description:product_list_price_from_pricelist.field_res_company__base_pricelist_compute_price_id
 #: model:ir.model.fields,field_description:product_list_price_from_pricelist.field_res_config_settings__base_pricelist_compute_price_id
+#, fuzzy
 msgid "Recomputing pricelist"
-msgstr ""
+msgstr "Tarifa para calcular o prezo de venda"
 
 #. module: product_list_price_from_pricelist
 #: model_terms:ir.ui.view,arch_db:product_list_price_from_pricelist.view_res_config_settings_form
+#, fuzzy
 msgid ""
 "Set the base pricelist to compute the sales price for all the products.\n"
 "                            <br/>"
 msgstr ""
+"Configure a tarifa de prezos base para calcular o prezo de venda de todos os "
+"produtos.\n"
+"                            <br/>"
 
 #. module: product_list_price_from_pricelist
 #: model_terms:ir.ui.view,arch_db:product_list_price_from_pricelist.view_res_config_settings_form
+#, fuzzy
 msgid "Update product prices"
-msgstr ""
+msgstr "Actualizar o prezo de venda dos produtos"
 
 #. module: product_list_price_from_pricelist
 #: model_terms:ir.ui.view,arch_db:product_list_price_from_pricelist.view_res_config_settings_form
+#, fuzzy
 msgid ""
 "WARNING: Prices are always computed for a quantity of 1, so rules with a "
 "minimum quantity higher than that won't be taken into account"
 msgstr ""
+"AVISO: Os prezos sempre se calculan para a cantidade de 1; as regras cunha "
+"cantidade mínima superior non se terán en conta"
