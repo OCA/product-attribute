@@ -6,123 +6,149 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_internal_reference_generator
 #: model_terms:ir.ui.view,arch_db:product_internal_reference_generator.product_template_form_view_inherit
+#, fuzzy
 msgid ""
 "Are you sure want to generate a new reference prefix? If variants already "
 "exist for this product, the new internal reference will be assigned only to "
 "those variants that do not already have an internal reference set."
 msgstr ""
+"Está seguro de que quere xerar un novo prefixo de referencia? Se xa existen "
+"variantes deste produto, a nova referencia interna asignarase só ás "
+"variantes que aínda non teñan unha referencia interna definida."
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__variant_reference_numbers
+#, fuzzy
 msgid "Digits"
-msgstr ""
+msgstr "Díxitos"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: product_internal_reference_generator
 #: model_terms:ir.ui.view,arch_db:product_internal_reference_generator.product_template_form_view_inherit
+#, fuzzy
 msgid "Generate"
-msgstr ""
+msgstr "Xerar"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_internal_reference_generator
 #: model_terms:ir.ui.view,arch_db:product_internal_reference_generator.product_template_form_view_inherit
+#, fuzzy
 msgid "Int. Ref. Prefix"
-msgstr ""
+msgstr "Prefixo ref. interna"
 
 #. module: product_internal_reference_generator
 #: model_terms:ir.ui.view,arch_db:product_internal_reference_generator.product_template_form_view_inherit
+#, fuzzy
 msgid "Int. Ref. Template"
-msgstr ""
+msgstr "Modelo ref. interna"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_product__variants_prefix
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_template__variants_prefix
+#, fuzzy
 msgid "Internal Reference Prefix"
-msgstr ""
+msgstr "Prefixo da referencia interna"
 
 #. module: product_internal_reference_generator
 #: model:ir.model,name:product_internal_reference_generator.model_product_code_sequence
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_product__int_ref_template_id
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_template__int_ref_template_id
+#, fuzzy
 msgid "Internal Reference Template"
-msgstr ""
+msgstr "Modelo de referencia interna"
 
 #. module: product_internal_reference_generator
 #: model:ir.actions.act_window,name:product_internal_reference_generator.action_internal_reference_template
 #: model:ir.ui.menu,name:product_internal_reference_generator.menu_internal_reference_template
+#, fuzzy
 msgid "Internal Reference Templates"
-msgstr ""
+msgstr "Modelos de referencia interna"
 
 #. module: product_internal_reference_generator
 #: model:res.groups,name:product_internal_reference_generator.group_int_ref_template_always_visible
+#, fuzzy
 msgid "Internal reference template always visible"
-msgstr ""
+msgstr "Modelo de referencia interna sempre visible"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: product_internal_reference_generator
 #: model:ir.model,name:product_internal_reference_generator.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_internal_reference_generator
 #: model:ir.model,name:product_internal_reference_generator.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_code_sequence__sequence_id
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: product_internal_reference_generator
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_product__variants_sequence_id
 #: model:ir.model.fields,field_description:product_internal_reference_generator.field_product_template__variants_sequence_id
+#, fuzzy
 msgid "Variants Sequence"
-msgstr ""
+msgstr "Secuencia de variantes"
