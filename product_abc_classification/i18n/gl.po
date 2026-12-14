@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:43+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__percentage
@@ -28,8 +28,9 @@ msgstr "% Produtos"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.view_product_category_form
+#, fuzzy
 msgid "-> Apply to Products"
-msgstr ""
+msgstr "-> Aplicar aos produtos"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.product_template_form_view
@@ -76,8 +77,9 @@ msgstr "Perfil de clasificación Abc"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_product_product__abc_classification_profile_updatable_from_category
+#, fuzzy
 msgid "Abc Classification Profile Updatable From Category"
-msgstr ""
+msgstr "Perfil de clasificación Abc actualizable desde a categoría"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_product_level_search_view
@@ -279,8 +281,9 @@ msgstr "Adxunto Principal"
 
 #. module: product_abc_classification
 #: model:ir.model.fields.selection,name:product_abc_classification.selection__abc_classification_profile__profile_type__manual
+#, fuzzy
 msgid "Manual"
-msgstr ""
+msgstr "Manual"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__manual_level_id
@@ -361,8 +364,9 @@ msgstr "Produto"
 
 #. module: product_abc_classification
 #: model:ir.model,name:product_abc_classification.model_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__product_count
@@ -413,8 +417,9 @@ msgstr "O nome do perfil debe ser único"
 
 #. module: product_abc_classification
 #: model:ir.model.fields.selection,name:product_abc_classification.selection__abc_classification_profile__profile_type__test_type
+#, fuzzy
 msgid "Test Type"
-msgstr ""
+msgstr "Tipo de proba"
 
 #. module: product_abc_classification
 #. odoo-python
@@ -467,8 +472,9 @@ msgstr "A suma das porcentaxes dos produtos dos niveis debe ser 100."
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.view_product_category_form
+#, fuzzy
 msgid "This will apply to all products in the category"
-msgstr ""
+msgstr "Aplicarase a todos os produtos da categoría"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__profile_type
