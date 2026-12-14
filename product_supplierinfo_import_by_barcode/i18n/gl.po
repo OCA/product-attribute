@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:43+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_import_by_barcode.product_supplierinfo_import_form
@@ -92,35 +92,46 @@ msgstr "ID (identificación)"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,help:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import__create_new_products
+#, fuzzy
 msgid ""
 "If a product isn't found by its Search Field, it will be created with the "
 "provided data"
 msgstr ""
+"Se un produto non se atopa polo seu campo de busca, crearase cos datos "
+"proporcionados."
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,help:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__show_not_updated_rates
+#, fuzzy
 msgid ""
 "If checked, at the end of the import, it will display the supplier's rate "
 "records that were not updated."
 msgstr ""
+"Se está marcado, ao finalizar a importación amosaranse os rexistros de "
+"tarifas do provedor que non foron actualizados."
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,help:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__only_update_existing
+#, fuzzy
 msgid ""
 "If enabled, only existing supplierinfo records will be updated. New ones "
 "will not be created."
 msgstr ""
+"Se está activado, só se actualizarán os rexistros existentes do provedor. "
+"Non se crearán novos."
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__import_criteria_field_id
+#, fuzzy
 msgid "Import Criteria Field"
-msgstr ""
+msgstr "Campo de criterio de importación"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_customerinfo__import_status
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo__import_status
+#, fuzzy
 msgid "Import Status"
-msgstr ""
+msgstr "Estado da importación"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_import_by_barcode.product_supplierinfo_import_form
@@ -167,20 +178,22 @@ msgstr "Nome"
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields.selection,name:product_supplierinfo_import_by_barcode.selection__product_customerinfo__import_status__new_or_updated
 #: model:ir.model.fields.selection,name:product_supplierinfo_import_by_barcode.selection__product_supplierinfo__import_status__new_or_updated
+#, fuzzy
 msgid "New or Updated"
-msgstr ""
+msgstr "Novo ou actualizado"
 
 #. module: product_supplierinfo_import_by_barcode
 #. odoo-python
 #: code:addons/product_supplierinfo_import_by_barcode/wizards/product_supplierinfo_import.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Only .xlsx files are supported."
-msgstr ""
+msgstr "Só se admiten ficheiros .xlsx."
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__only_update_existing
+#, fuzzy
 msgid "Only Update Existing"
-msgstr ""
+msgstr "Actualizar só os existentes"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model,name:product_supplierinfo_import_by_barcode.model_product_template
@@ -190,23 +203,27 @@ msgstr "Produto"
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_product__product_code
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_template__product_code
+#, fuzzy
 msgid "Product Code"
-msgstr ""
+msgstr "Código de produto"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__search_header_name
+#, fuzzy
 msgid "Search Header Name"
-msgstr ""
+msgstr "Nome da cabeceira de busca"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__sheet_number
+#, fuzzy
 msgid "Sheet Number"
-msgstr ""
+msgstr "Número de folla"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__show_not_updated_rates
+#, fuzzy
 msgid "Show Not Updated Rates"
-msgstr ""
+msgstr "Amosar as tarifas non actualizadas"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import__supplier_id
@@ -216,8 +233,9 @@ msgstr "Provedor"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model,name:product_supplierinfo_import_by_barcode.model_product_supplierinfo
+#, fuzzy
 msgid "Supplier Pricelist"
-msgstr ""
+msgstr "Tarifa do provedor"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import__supplierinfo_file
@@ -243,28 +261,33 @@ msgstr "Modelo para detectar ficheiros de importación de tarifas de provedor"
 #. module: product_supplierinfo_import_by_barcode
 #. odoo-python
 #: code:addons/product_supplierinfo_import_by_barcode/models/product_supplierinfo_import_template.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "The Sheet Number cannot be less than 1."
-msgstr ""
+msgstr "O número de folla non pode ser menor que 1."
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,help:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__import_criteria_field_id
+#, fuzzy
 msgid ""
 "The field that will be used to match the productsfrom the excel file with "
 "the ones in the Odoo database"
 msgstr ""
+"O campo que se usará para facer coincidir os produtos do ficheiro de Excel "
+"cos da base de datos de Odoo."
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,help:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import_template__sheet_number
+#, fuzzy
 msgid ""
 "The number of the sheet page in the spreadsheet where the pricelist are"
-msgstr ""
+msgstr "O número da folla na folla de cálculo onde se encontran as tarifas"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,help:product_supplierinfo_import_by_barcode.field_product_product__product_code
 #: model:ir.model.fields,help:product_supplierinfo_import_by_barcode.field_product_template__product_code
+#, fuzzy
 msgid "This is the supplier product code from Main Supplier."
-msgstr ""
+msgstr "Este é o código de produto do provedor principal."
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,help:product_supplierinfo_import_by_barcode.field_product_product__created_from_supplierinfo_import
@@ -275,8 +298,9 @@ msgstr "Este produto creouse co importador de tarifas de provedor"
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields.selection,name:product_supplierinfo_import_by_barcode.selection__product_customerinfo__import_status__unchanged
 #: model:ir.model.fields.selection,name:product_supplierinfo_import_by_barcode.selection__product_supplierinfo__import_status__unchanged
+#, fuzzy
 msgid "Unchanged"
-msgstr ""
+msgstr "Sen cambios"
 
 #. module: product_supplierinfo_import_by_barcode
 #: model:ir.model.fields,field_description:product_supplierinfo_import_by_barcode.field_product_supplierinfo_import__date_start
