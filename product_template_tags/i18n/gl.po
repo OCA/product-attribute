@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 16:43+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_template_tags
 #: model:ir.model.fields,field_description:product_template_tags.field_product_template_tag__products_count
@@ -28,8 +28,9 @@ msgstr "Engadir etiquetas"
 
 #. module: product_template_tags
 #: model:ir.model.fields,field_description:product_template_tags.field_product_template_tag__child_ids
+#, fuzzy
 msgid "Child"
-msgstr ""
+msgstr "Fillo"
 
 #. module: product_template_tags
 #: model:ir.model.fields,field_description:product_template_tags.field_product_template_tag__color
@@ -84,13 +85,15 @@ msgstr "Nome"
 
 #. module: product_template_tags
 #: model:ir.model.fields,field_description:product_template_tags.field_product_template_tag__parent_id
+#, fuzzy
 msgid "Parent"
-msgstr ""
+msgstr "Pai"
 
 #. module: product_template_tags
 #: model:ir.model.fields,field_description:product_template_tags.field_product_template_tag__parent_path
+#, fuzzy
 msgid "Parent Path"
-msgstr ""
+msgstr "Ruta pai"
 
 #. module: product_template_tags
 #: model:ir.model,name:product_template_tags.model_product_template
@@ -132,6 +135,6 @@ msgstr "Etiquetas"
 #. module: product_template_tags
 #. odoo-python
 #: code:addons/product_template_tags/models/product_template_tag.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Tags can't be recursive."
-msgstr ""
+msgstr "As etiquetas non poden ser recursivas."
