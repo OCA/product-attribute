@@ -6,156 +6,191 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_status
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
+#, fuzzy
 msgid ""
 "<strong>End-of-life</strong> has priority over the other dates.<br/>\n"
 "            <strong>Discontinued-until</strong> has priority over <strong>New until</strong>."
 msgstr ""
+"O <strong>Fin de vida</strong> ten prioridade sobre as demais datas.<br/>\n"
+"            <strong>Descontinuado ata</strong> ten prioridade sobre <strong>"
+"Novo ata</strong>."
 
 #. module: product_status
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
+#, fuzzy
 msgid "By order of importance, the status is computed by:<br/>"
-msgstr ""
+msgstr "Por orde de importancia, o estado calcúlase por:<br/>"
 
 #. module: product_status
 #. odoo-python
 #: code:addons/product_status/models/product_state.py:0
+#, fuzzy
 msgid "Cannot delete/modified state installed by module, state name: %s"
 msgstr ""
+"Non se pode eliminar/modificar o estado instalado polo módulo, nome do "
+"estado: %s"
 
 #. module: product_status
 #: model:product.state,name:product_status.product_state_discontinued
+#, fuzzy
 msgid "Discontinued"
-msgstr ""
+msgstr "Descontinuado"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__discontinued_until
 #: model:ir.model.fields,field_description:product_status.field_product_template__discontinued_until
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
+#, fuzzy
 msgid "Discontinued until"
-msgstr ""
+msgstr "Descontinuado ata"
 
 #. module: product_status
 #: model:product.state,name:product_status.product_state_endoflife
+#, fuzzy
 msgid "End-Of-Life"
-msgstr ""
+msgstr "Fin da vida útil"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__end_of_life_date
 #: model:ir.model.fields,field_description:product_status.field_product_template__end_of_life_date
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
+#, fuzzy
 msgid "End-of-life"
-msgstr ""
+msgstr "Fin da vida útil"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__has_status_date
+#, fuzzy
 msgid "Has Status Date"
-msgstr ""
+msgstr "Ten data de estado"
 
 #. module: product_status
 #: model:product.state,name:product_status.product_state_new
+#, fuzzy
 msgid "New"
-msgstr ""
+msgstr "Novo"
 
 #. module: product_status
 #: model:ir.model.fields,help:product_status.field_product_product__new_until
 #: model:ir.model.fields,help:product_status.field_product_product__tmpl_new_until
 #: model:ir.model.fields,help:product_status.field_product_template__new_until
+#, fuzzy
 msgid "New product, and you want to warn your client for a certain time"
-msgstr ""
+msgstr "Produto novo, e desexa avisar o seu cliente durante un certo tempo"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__new_until
 #: model:ir.model.fields,field_description:product_status.field_product_template__new_until
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
+#, fuzzy
 msgid "New until"
-msgstr ""
+msgstr "Novo ata"
 
 #. module: product_status
 #: model:product.state,name:product_status.product_state_phaseout
+#, fuzzy
 msgid "Phase Out"
-msgstr ""
+msgstr "Retirada progresiva"
 
 #. module: product_status
 #: model:ir.model,name:product_status.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_status
 #: model:ir.model,name:product_status.model_product_state
+#, fuzzy
 msgid "Product State"
-msgstr ""
+msgstr "Estado do produto"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__state
 #: model_terms:ir.ui.view,arch_db:product_status.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_status.product_template_only_form_view
+#, fuzzy
 msgid "Product Status"
-msgstr ""
+msgstr "Estado do produto"
 
 #. module: product_status
 #: model:ir.model,name:product_status.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_status
 #: model:ir.actions.server,name:product_status.cron_recompute_product_state_ir_actions_server
+#, fuzzy
 msgid "Recompute Product State"
-msgstr ""
+msgstr "Recalcular o estado do produto"
 
 #. module: product_status
 #: model:ir.model.fields,help:product_status.field_product_product__product_state_id
+#, fuzzy
 msgid "Select a state for this product"
-msgstr ""
+msgstr "Seleccione un estado para este produto"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__product_state_id
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__tmpl_discontinued_until
+#, fuzzy
 msgid "Template Discontinued until"
-msgstr ""
+msgstr "Modelo interrompido ata"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__tmpl_end_of_life_date
+#, fuzzy
 msgid "Template End-of-life"
-msgstr ""
+msgstr "Modelo fin de vida útil"
 
 #. module: product_status
 #: model:ir.model.fields,field_description:product_status.field_product_product__tmpl_new_until
+#, fuzzy
 msgid "Template New until"
-msgstr ""
+msgstr "Modelo novo ata"
 
 #. module: product_status
 #: model:ir.model.fields,help:product_status.field_product_product__discontinued_until
 #: model:ir.model.fields,help:product_status.field_product_product__tmpl_discontinued_until
 #: model:ir.model.fields,help:product_status.field_product_template__discontinued_until
+#, fuzzy
 msgid ""
 "When the product is discontinued for a certain time, to warn your "
 "client/avoid order during this downtime."
 msgstr ""
+"Cando o produto estea descatalogado durante un tempo determinado, para "
+"avisar o cliente/evitar o pedido durante este tempo de inactividade."
 
 #. module: product_status
 #: model:ir.model.fields,help:product_status.field_product_product__end_of_life_date
 #: model:ir.model.fields,help:product_status.field_product_product__tmpl_end_of_life_date
 #: model:ir.model.fields,help:product_status.field_product_template__end_of_life_date
+#, fuzzy
 msgid ""
 "When the product is end-of-life, and you want to warn your client/avoid "
 "order in the future."
 msgstr ""
+"Cando o produto chegou ao final da súa vida útil e quere avisar o cliente/"
+"evitar que o pida no futuro."
