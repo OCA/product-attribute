@@ -6,147 +6,175 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.pricelist_item_duplicate_wizard_view
+#, fuzzy
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.pricelist_item_duplicate_wizard_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.product_pricelist_item_view_search
+#, fuzzy
 msgid "Category Rule"
-msgstr ""
+msgstr "Regra de categoría"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.product_pricelist_item_view_search
+#, fuzzy
 msgid "Current"
-msgstr ""
+msgstr "Actual"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__date_end
+#, fuzzy
 msgid "Date End"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__date_start
+#, fuzzy
 msgid "Date Start"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: product_pricelist_revision
 #: model:ir.actions.act_window,name:product_pricelist_revision.pricelist_item_duplicate_wizard_action
+#, fuzzy
 msgid "Duplicate Item"
-msgstr ""
+msgstr "Duplicar elemento"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,help:product_pricelist_revision.field_product_pricelist_assortment_item__name
 #: model:ir.model.fields,help:product_pricelist_revision.field_product_pricelist_item__name
+#, fuzzy
 msgid "Explicit rule name for this pricelist line."
-msgstr ""
+msgstr "Nome de regra explícita para esta liña da tarifa."
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.product_pricelist_item_view_search
+#, fuzzy
 msgid "Global Rule"
-msgstr ""
+msgstr "Regra global"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_assortment_item__name
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.product_pricelist_item_revision_tree_view
+#, fuzzy
 msgid "Percent"
-msgstr ""
+msgstr "Porcentaxe"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_assortment_item__previous_price
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item__previous_price
+#, fuzzy
 msgid "Previous Fixed Price"
-msgstr ""
+msgstr "Prezo fixo anterior"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_assortment_item__previous_item_id
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item__previous_item_id
+#, fuzzy
 msgid "Previous Item"
-msgstr ""
+msgstr "Elemento previo"
 
 #. module: product_pricelist_revision
 #: model:ir.actions.act_window,name:product_pricelist_revision.product_pricelist_item_action
 #: model:ir.ui.menu,name:product_pricelist_revision.menu_product_pricelist_item_action
+#, fuzzy
 msgid "Pricelist Items"
-msgstr ""
+msgstr "Elementos de tarifa"
 
 #. module: product_pricelist_revision
 #: model:ir.model,name:product_pricelist_revision.model_product_pricelist_item
+#, fuzzy
 msgid "Pricelist Rule"
-msgstr ""
+msgstr "Regra da tarifa"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.product_pricelist_item_view_search
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.product_pricelist_item_view_search
+#, fuzzy
 msgid "Product Template"
-msgstr ""
+msgstr "Modelo de produto"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.product_pricelist_item_view_search
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,help:product_pricelist_revision.field_product_pricelist_assortment_item__previous_item_id
 #: model:ir.model.fields,help:product_pricelist_revision.field_product_pricelist_item__previous_item_id
+#, fuzzy
 msgid "Relation with previous item when duplicate line"
-msgstr ""
+msgstr "Relación co elemento previo cando se duplica a liña"
 
 #. module: product_pricelist_revision
 #: model_terms:ir.ui.view,arch_db:product_pricelist_revision.pricelist_item_duplicate_wizard_view
+#, fuzzy
 msgid ""
 "Set new start date and variation percent to duplicate.\n"
 "                    This process set start date previous day as end date of\n"
@@ -159,15 +187,28 @@ msgid ""
 "                    <br/>\n"
 "                    <br/>"
 msgstr ""
+"Estableza a nova data de inicio e a porcentaxe de variación para duplicar.\n"
+"                    Este proceso establece a data de inicio do día anterior "
+"como data de fin do rexistro de orixe.\n"
+"                    <br/>\n"
+"                    <br/>\n"
+"                    <strong>Nota:</strong>\n"
+"                    Só funciona con artigos de prezo fixo. A porcentaxe de "
+"variación\n"
+"                    aplicarase para calcular o novo prezo.\n"
+"                    <br/>\n"
+"                    <br/>"
 
 #. module: product_pricelist_revision
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_assortment_item__variation_percent
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item__variation_percent
 #: model:ir.model.fields,field_description:product_pricelist_revision.field_product_pricelist_item_duplicate_wizard__variation_percent
+#, fuzzy
 msgid "Variation %"
-msgstr ""
+msgstr "Variación %"
 
 #. module: product_pricelist_revision
 #: model:ir.model,name:product_pricelist_revision.model_product_pricelist_item_duplicate_wizard
+#, fuzzy
 msgid "Wizard Product Pricelist Item Duplicate"
-msgstr ""
+msgstr "Asistente para duplicar elementos de tarifa"
