@@ -6,124 +6,146 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_pricelist_direct_print_xlsx
 #: model:ir.model,name:product_pricelist_direct_print_xlsx.model_report_product_pricelist_direct_print_xlsx_report
+#, fuzzy
 msgid "Abstract model to export as xlsx the product pricelist"
-msgstr ""
+msgstr "Modelo abstracto para exportar como xlsx a tarifa de produtos"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Cost Price"
-msgstr ""
+msgstr "Prezo de custo"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Currency:"
-msgstr ""
+msgstr "Divisa:"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Date:"
-msgstr ""
+msgstr "Data:"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: product_pricelist_direct_print_xlsx
 #: model_terms:ir.ui.view,arch_db:product_pricelist_direct_print_xlsx.view_product_pricelist_print
+#, fuzzy
 msgid "Export"
-msgstr ""
+msgstr "Exportar"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Internal Category"
-msgstr ""
+msgstr "Categoría interna"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "List Price"
-msgstr ""
+msgstr "Prezo de tarifa"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "PRODUCTS"
-msgstr ""
+msgstr "PRODUTOS"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Price List Name:"
-msgstr ""
+msgstr "Nome da tarifa:"
 
 #. module: product_pricelist_direct_print_xlsx
 #: model:ir.model,name:product_pricelist_direct_print_xlsx.model_product_pricelist_print
+#, fuzzy
 msgid "Product Pricelist Print"
-msgstr ""
+msgstr "Impresión de tarifas"
 
 #. module: product_pricelist_direct_print_xlsx
 #: model:ir.actions.report,name:product_pricelist_direct_print_xlsx.report
+#, fuzzy
 msgid "Product Pricelist XLSX"
-msgstr ""
+msgstr "Tarifa de produtos XLSX"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Sale Price"
-msgstr ""
+msgstr "Prezo de venda"
 
 #. module: product_pricelist_direct_print_xlsx
 #: model:ir.model.fields,field_description:product_pricelist_direct_print_xlsx.field_product_pricelist_print__show_internal_category
+#, fuzzy
 msgid "Show internal categories"
-msgstr ""
+msgstr "Mostrar categorías internas"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Special Pricelist"
-msgstr ""
+msgstr "Tarifa especial"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Summary:"
-msgstr ""
+msgstr "Resumo:"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Taxed Price"
-msgstr ""
+msgstr "Prezo con impostos"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "Untaxed Price"
-msgstr ""
+msgstr "Prezo sen impostos"
 
 #. module: product_pricelist_direct_print_xlsx
 #. odoo-python
 #: code:addons/product_pricelist_direct_print_xlsx/report/product_pricelist_xlsx.py:0
+#, fuzzy
 msgid "UoM"
-msgstr ""
+msgstr "UdM"
 
 #. module: product_pricelist_direct_print_xlsx
 #: model_terms:ir.ui.view,arch_db:product_pricelist_direct_print_xlsx.view_product_pricelist_print
+#, fuzzy
 msgid "XLSX Export Options"
-msgstr ""
+msgstr "Opcións de exportación XLSX"
