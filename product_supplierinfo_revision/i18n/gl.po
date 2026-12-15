@@ -6,94 +6,112 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_supplierinfo_revision
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_revision.supplierinfo_duplicate_wizard_view
+#, fuzzy
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 #. module: product_supplierinfo_revision
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_revision.supplierinfo_duplicate_wizard_view
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__date_end
+#, fuzzy
 msgid "Date End"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__date_start
+#, fuzzy
 msgid "Date Start"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: product_supplierinfo_revision
 #: model:ir.actions.act_window,name:product_supplierinfo_revision.supplierinfo_duplicate_wizard_action
+#, fuzzy
 msgid "Duplicate Supplier Info"
-msgstr ""
+msgstr "Crear revisión de prezo"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_customerinfo__previous_price
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo__previous_price
+#, fuzzy
 msgid "Previous Price"
-msgstr ""
+msgstr "Prezo anterior"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_customerinfo__previous_info_id
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo__previous_info_id
+#, fuzzy
 msgid "Previous info"
-msgstr ""
+msgstr "Información anterior"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model,name:product_supplierinfo_revision.model_product_supplierinfo_duplicate_wizard
+#, fuzzy
 msgid "Product Supplier Duplicate Wizard"
-msgstr ""
+msgstr "Asistente para duplicados de provedores de produtos"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,help:product_supplierinfo_revision.field_product_customerinfo__previous_info_id
 #: model:ir.model.fields,help:product_supplierinfo_revision.field_product_supplierinfo__previous_info_id
+#, fuzzy
 msgid "Relation with previous info when duplicate line"
-msgstr ""
+msgstr "Relación coa información anterior cando se duplica a liña"
 
 #. module: product_supplierinfo_revision
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_revision.supplierinfo_duplicate_wizard_view
+#, fuzzy
 msgid ""
 "Set new start date and variation percent to duplicate.\n"
 "                    This process set start date previous day as end date of\n"
@@ -101,21 +119,29 @@ msgid ""
 "                    <br/>\n"
 "                    <br/>"
 msgstr ""
+"Establece nova data de inicio e porcentaxe de variación para duplicar.\n"
+"                    Este proceso establecerá como data final do rexistro "
+"orixinal o día anterior á nova data de inicio.\n"
+"                    <br/>\n"
+"                    <br/>"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model,name:product_supplierinfo_revision.model_product_supplierinfo
+#, fuzzy
 msgid "Supplier Pricelist"
-msgstr ""
+msgstr "Tarifa do provedor"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,help:product_supplierinfo_revision.field_product_customerinfo__previous_price
 #: model:ir.model.fields,help:product_supplierinfo_revision.field_product_supplierinfo__previous_price
+#, fuzzy
 msgid "The price to purchase a product"
-msgstr ""
+msgstr "O prezo ao que se compra un produto"
 
 #. module: product_supplierinfo_revision
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_customerinfo__variation_percent
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo__variation_percent
 #: model:ir.model.fields,field_description:product_supplierinfo_revision.field_product_supplierinfo_duplicate_wizard__variation_percent
+#, fuzzy
 msgid "Variation %"
-msgstr ""
+msgstr "Variación %"
