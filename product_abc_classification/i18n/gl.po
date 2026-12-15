@@ -6,68 +6,80 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__percentage
+#, fuzzy
 msgid "% Indicator"
-msgstr ""
+msgstr "% Indicador"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__percentage_products
+#, fuzzy
 msgid "% Products"
-msgstr ""
+msgstr "% Produtos"
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_profile.py:0
+#, fuzzy
 msgid "%s (copy)"
-msgstr ""
+msgstr "%s (copia)"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.view_product_category_form
+#, fuzzy
 msgid "-> Apply to Products"
-msgstr ""
+msgstr "-> Aplicar aos produtos"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.product_template_form_view
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.view_product_category_form
+#, fuzzy
 msgid "ABC Classification"
-msgstr ""
+msgstr "Clasificación ABC"
 
 #. module: product_abc_classification
 #: model:ir.model,name:product_abc_classification.model_abc_classification_level
+#, fuzzy
 msgid "ABC Classification Level"
-msgstr ""
+msgstr "Nivel de clasificación ABC"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_product_level_form_view
+#, fuzzy
 msgid "ABC Classification Product Level"
-msgstr ""
+msgstr "Clasificación ABC Nivel de produto"
 
 #. module: product_abc_classification
 #: model:ir.actions.act_window,name:product_abc_classification.abc_classification_profile_action
 #: model:ir.ui.menu,name:product_abc_classification.menu_abc_classification_profile_config_stock
+#, fuzzy
 msgid "ABC Classification profiles"
-msgstr ""
+msgstr "Perfís de clasificación ABC"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_profile_form_view
+#, fuzzy
 msgid "ABC Profile"
-msgstr ""
+msgstr "Perfil ABC"
 
 #. module: product_abc_classification
 #: model:ir.model,name:product_abc_classification.model_abc_classification_product_level
 #: model:ir.model.fields,field_description:product_abc_classification.field_product_product__abc_classification_product_level_ids
 #: model:ir.model.fields,field_description:product_abc_classification.field_product_template__abc_classification_product_level_ids
+#, fuzzy
 msgid "Abc Classification Product Level"
-msgstr ""
+msgstr "Clasificación Abc Nivel de produto"
 
 #. module: product_abc_classification
 #: model:ir.model,name:product_abc_classification.model_abc_classification_profile
@@ -75,398 +87,478 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_abc_classification.field_product_category__abc_classification_profile_ids
 #: model:ir.model.fields,field_description:product_abc_classification.field_product_product__abc_classification_profile_ids
 #: model:ir.model.fields,field_description:product_abc_classification.field_product_template__abc_classification_profile_ids
+#, fuzzy
 msgid "Abc Classification Profile"
-msgstr ""
+msgstr "Perfil de clasificación Abc"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_product_product__abc_classification_profile_updatable_from_category
+#, fuzzy
 msgid "Abc Classification Profile Updatable From Category"
-msgstr ""
+msgstr "Perfil de clasificación Abc actualizable desde a categoría"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_product_level_search_view
+#, fuzzy
 msgid "Abc classification"
-msgstr ""
+msgstr "Clasificación Abc"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_profile_form_view
+#, fuzzy
 msgid "Additional Information"
-msgstr ""
+msgstr "Información adicional"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__auto_apply_computed_value
+#, fuzzy
 msgid "Auto Apply Computed Value"
-msgstr ""
+msgstr "Aplicar automaticamente o valor calculado"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,help:product_abc_classification.field_abc_classification_profile__auto_apply_computed_value
+#, fuzzy
 msgid ""
 "Check this if you want to apply the computed level on each product that has "
 "this profile."
 msgstr ""
+"Marque esta caixa se desexa aplicar o nivel calculado a cada produto que "
+"teña este perfil."
 
 #. module: product_abc_classification
 #: model:ir.model.fields,help:product_abc_classification.field_abc_classification_level__name
+#, fuzzy
 msgid "Classification A, B or C"
-msgstr ""
+msgstr "Clasificación A, B ou C"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__level_id
+#, fuzzy
 msgid "Classification level"
-msgstr ""
+msgstr "Nivel de clasificación"
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_product_level.py:0
+#, fuzzy
 msgid "Classification level is mandatory"
-msgstr ""
+msgstr "O nivel de clasificación é obrigatorio"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_product_level_search_view
+#, fuzzy
 msgid "Classification not in sync with computed"
-msgstr ""
+msgstr "Clasificación non sincronizada co cálculo"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__company_id
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_profile_form_view
+#, fuzzy
 msgid "Computation"
-msgstr ""
+msgstr "Cálculo"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__computed_level_id
+#, fuzzy
 msgid "Computed classification level"
-msgstr ""
+msgstr "Nivel de clasificación computado"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_product_level_form_view
+#, fuzzy
 msgid "Computed level differs from the specified level"
-msgstr ""
+msgstr "O nivel computado difire do especificado"
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_product_level.py:0
+#, fuzzy
 msgid ""
 "Computed level must be in  the same classifiation profile as the one on the "
 "product level"
 msgstr ""
+"O nivel computado debe pertencer ao mesmo perfil de clasificación que o "
+"nivel do produto"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__create_uid
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__create_uid
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__create_date
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__create_date
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__display_name
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__display_name
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_product_level_search_view
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__id
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__id
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__flag
+#, fuzzy
 msgid ""
 "If True, this means that the manual classification is different from the "
 "computed one"
 msgstr ""
+"Se é True, isto significa que a clasificación manual é diferente da calculada"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,help:product_abc_classification.field_abc_classification_product_level__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: product_abc_classification
 #: model:ir.model.fields,help:product_abc_classification.field_abc_classification_product_level__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__write_uid
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__write_uid
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__write_date
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__write_date
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__level_ids
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_product_level_search_view
+#, fuzzy
 msgid "Level"
-msgstr ""
+msgstr "Nivel"
 
 #. module: product_abc_classification
 #: model:ir.model.constraint,message:product_abc_classification.constraint_abc_classification_level_name_uniq
+#, fuzzy
 msgid "Level name must be unique by profile"
-msgstr ""
+msgstr "O nome do nivel debe ser único por perfil"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_profile_form_view
+#, fuzzy
 msgid "Levels"
-msgstr ""
+msgstr "Niveis"
 
 #. module: product_abc_classification
 #: model:ir.model.fields.selection,name:product_abc_classification.selection__abc_classification_profile__profile_type__manual
+#, fuzzy
 msgid "Manual"
-msgstr ""
+msgstr "Manual"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__manual_level_id
+#, fuzzy
 msgid "Manual classification level"
-msgstr ""
+msgstr "Nivel de clasificación manual"
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_product_level.py:0
+#, fuzzy
 msgid ""
 "Manual level must be in  the same classifiation profile as the one on the "
 "product level"
 msgstr ""
+"O nivel manual debe pertencer ao mesmo perfil de clasificación que o nivel "
+"do produto"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__name
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,help:product_abc_classification.field_abc_classification_product_level__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,help:product_abc_classification.field_abc_classification_product_level__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: product_abc_classification
 #: model:ir.model.constraint,message:product_abc_classification.constraint_abc_classification_product_level_product_level_uniq
+#, fuzzy
 msgid "Only one level by profile by product allowed"
-msgstr ""
+msgstr "Só se permite un nivel por perfil e produto"
 
 #. module: product_abc_classification
 #: model:ir.actions.server,name:product_abc_classification.ir_cron_product_abc_classification_ir_actions_server
+#, fuzzy
 msgid "Perform the product ABC Classification"
-msgstr ""
+msgstr "Realizar a clasificación ABC do produto"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__period
+#, fuzzy
 msgid "Period on which to compute the classification (Days)"
-msgstr ""
+msgstr "Período sobre o que se computa a clasificación (Días)"
 
 #. module: product_abc_classification
 #: model:ir.model,name:product_abc_classification.model_product_template
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_abc_classification
 #: model:ir.model,name:product_abc_classification.model_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__product_count
+#, fuzzy
 msgid "Product Count"
-msgstr ""
+msgstr "Número de produtos"
 
 #. module: product_abc_classification
 #: model:ir.model,name:product_abc_classification.model_product_product
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__product_variant_ids
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__product_tmpl_id
+#, fuzzy
 msgid "Product template"
-msgstr ""
+msgstr "Modelo de produto"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_profile_form_view
+#, fuzzy
 msgid "Products"
-msgstr ""
+msgstr "Produtos"
 
 #. module: product_abc_classification
 #: model:ir.actions.act_window,name:product_abc_classification.abc_classification_product_level_action
 #: model:ir.ui.menu,name:product_abc_classification.menu_abc_classification_product_level_config_stock
+#, fuzzy
 msgid "Products ABC Classification"
-msgstr ""
+msgstr "Clasificación ABC de produtos"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_level__profile_id
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__profile_id
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_product_level_search_view
+#, fuzzy
 msgid "Profile"
-msgstr ""
+msgstr "Perfil"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_profile_form_view
+#, fuzzy
 msgid "Profile Information"
-msgstr ""
+msgstr "Información do perfil"
 
 #. module: product_abc_classification
 #: model:ir.model.constraint,message:product_abc_classification.constraint_abc_classification_profile_name_uniq
+#, fuzzy
 msgid "Profile name must be unique"
-msgstr ""
+msgstr "O nome do perfil debe ser único"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__rating_ids
+#, fuzzy
 msgid "Ratings"
-msgstr ""
+msgstr "Valoracións"
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_profile.py:0
+#, fuzzy
 msgid ""
 "The ABC Classification Profile %(profile)s is assigned to company "
 "%(company)s, but the following products belong to another company: "
 "%(products)s."
 msgstr ""
+"O perfil de clasificación ABC %(profile)s está asignado á empresa %(company)"
+"s, pero os seguintes produtos pertencen a outra empresa: %(products)s."
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_level.py:0
+#, fuzzy
 msgid "The percentage cannot be greater than 100."
-msgstr ""
+msgstr "A porcentaxe non pode ser superior a 100."
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_level.py:0
+#, fuzzy
 msgid "The percentage of products cannot be greater than 100."
-msgstr ""
+msgstr "A porcentaxe de produtos non pode ser superior a 100."
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_level.py:0
+#, fuzzy
 msgid "The percentage of products should be a positive number."
-msgstr ""
+msgstr "A porcentaxe de produtos debe ser un número positivo."
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_level.py:0
+#, fuzzy
 msgid "The percentage should be a positive number."
-msgstr ""
+msgstr "A porcentaxe debe ser un número positivo."
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_profile.py:0
+#, fuzzy
 msgid "The percentages of the levels must be unique."
-msgstr ""
+msgstr "As porcentaxes dos niveis deben ser únicas."
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_profile.py:0
+#, fuzzy
 msgid "The sum of the percentages of the levels should be 100."
-msgstr ""
+msgstr "A suma das porcentaxes dos niveis debe ser 100."
 
 #. module: product_abc_classification
 #. odoo-python
 #: code:addons/product_abc_classification/models/abc_classification_profile.py:0
+#, fuzzy
 msgid "The sum of the products percentages of the levels should be 100."
-msgstr ""
+msgstr "A suma das porcentaxes de produtos dos niveis debe ser 100."
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.view_product_category_form
+#, fuzzy
 msgid "This will apply to all products in the category"
-msgstr ""
+msgstr "Aplicarase a todos os produtos da categoría"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__profile_type
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_profile__profile_type
+#, fuzzy
 msgid "Type of ABC classification"
-msgstr ""
+msgstr "Tipo de clasificación ABC"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,field_description:product_abc_classification.field_abc_classification_product_level__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: product_abc_classification
 #: model:ir.model.fields,help:product_abc_classification.field_abc_classification_product_level__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: product_abc_classification
 #: model_terms:ir.ui.view,arch_db:product_abc_classification.abc_classification_profile_form_view
+#, fuzzy
 msgid "e.g. Sale Profile"
-msgstr ""
+msgstr "p. ex. Perfil de venda"
