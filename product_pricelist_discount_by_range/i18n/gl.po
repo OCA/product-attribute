@@ -6,140 +6,172 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_pricelist_discount_by_range
 #. odoo-python
 #: code:addons/product_pricelist_discount_by_range/models/product_pricelist_item.py:0
+#, fuzzy
 msgid ""
 "%(base)s from %(min)s to %(max)s: %(discount)s%% discount and %(price_surcharge)s extra fee and %(surcharge)s surcharge\n"
 " - Example: %(amount)s * %(discount_charge)s + %(price_surcharge)s + %(surcharge)s → %(total_amount)s \n"
 msgstr ""
+"%(base)s de %(min)s a %(max)s: %(discount)s%% de desconto e %"
+"(price_surcharge)s de recarga adicional e %(surcharge)s de recarga\n"
+" - Exemplo: %(amount)s * %(discount_charge)s + %(price_surcharge)s + %"
+"(surcharge)s → %(total_amount)s \n"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields.selection,name:product_pricelist_discount_by_range.selection__product_pricelist_assortment_item__discount_type__range
 #: model:ir.model.fields.selection,name:product_pricelist_discount_by_range.selection__product_pricelist_item__discount_type__range
+#, fuzzy
 msgid "By range"
-msgstr ""
+msgstr "Por intervalo"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item__discount_range_ids
+#, fuzzy
 msgid "Discount Range"
-msgstr ""
+msgstr "Rango de desconto"
 
 #. module: product_pricelist_discount_by_range
 #: model_terms:ir.ui.view,arch_db:product_pricelist_discount_by_range.product_pricelist_supplier_item_form_view
+#, fuzzy
 msgid "Discount Ranges"
-msgstr ""
+msgstr "Intervalos de desconto"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item__discount_type
+#, fuzzy
 msgid "Discount Type"
-msgstr ""
+msgstr "Tipo de desconto"
 
 #. module: product_pricelist_discount_by_range
 #. odoo-python
 #: code:addons/product_pricelist_discount_by_range/models/product_pricelist_item.py:0
+#, fuzzy
 msgid "Discount range not found for the given price."
-msgstr ""
+msgstr "Non se atopou o intervalo de desconto para o prezo indicado."
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__max
+#, fuzzy
 msgid "Max"
-msgstr ""
+msgstr "Máx"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__min
+#, fuzzy
 msgid "Min"
-msgstr ""
+msgstr "Mínimo"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.constraint,message:product_pricelist_discount_by_range.constraint_product_pricelist_item_discount_range_min_gt_max
+#, fuzzy
 msgid "Min value must be less than max value."
-msgstr ""
+msgstr "O valor mínimo debe ser inferior ao valor máximo."
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__percentage
+#, fuzzy
 msgid "Percentage"
-msgstr ""
+msgstr "Porcentaxe"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item__price_discount
+#, fuzzy
 msgid "Price Discount"
-msgstr ""
+msgstr "Desconto no prezo"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__pricelist_item_id
+#, fuzzy
 msgid "Pricelist Item"
-msgstr ""
+msgstr "Elemento da tarifa"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model,name:product_pricelist_discount_by_range.model_product_pricelist_item
+#, fuzzy
 msgid "Pricelist Rule"
-msgstr ""
+msgstr "Regra da tarifa"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model,name:product_pricelist_discount_by_range.model_product_pricelist_item_discount_range
+#, fuzzy
 msgid "Product Pricelist Item Discount Range"
-msgstr ""
+msgstr "Rango de desconto do elemento de tarifa"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields.selection,name:product_pricelist_discount_by_range.selection__product_pricelist_assortment_item__discount_type__simple
 #: model:ir.model.fields.selection,name:product_pricelist_discount_by_range.selection__product_pricelist_item__discount_type__simple
+#, fuzzy
 msgid "Simple"
-msgstr ""
+msgstr "Simple"
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,field_description:product_pricelist_discount_by_range.field_product_pricelist_item_discount_range__surcharge
 #: model_terms:ir.ui.view,arch_db:product_pricelist_discount_by_range.product_pricelist_supplier_item_form_view
+#, fuzzy
 msgid "Surcharge"
-msgstr ""
+msgstr "Fixo"
 
 #. module: product_pricelist_discount_by_range
 #. odoo-python
 #: code:addons/product_pricelist_discount_by_range/models/product_pricelist_item_discount_range.py:0
+#, fuzzy
 msgid ""
 "The discount range %(min)s - %(max)s overlaps with an existing one "
 "%(overlap_min)s - %(overlap_max)s."
 msgstr ""
+"O rango de desconto %(min)s -%(max)s solápase cun xa existente %(overlap_min)"
+"s -%(overlap_max)s."
 
 #. module: product_pricelist_discount_by_range
 #: model:ir.model.fields,help:product_pricelist_discount_by_range.field_product_pricelist_item__price_discount
+#, fuzzy
 msgid "You can apply a mark-up by setting a negative discount."
-msgstr ""
+msgstr "Pode aplicar un aumento de prezo para configurar un desconto negativo."
