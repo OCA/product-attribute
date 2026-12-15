@@ -6,95 +6,110 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__allergen_id
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__allergen_id
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__allergen_id
+#, fuzzy
 msgid "Allergen"
-msgstr ""
+msgstr "Alerxeno"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_product__ingredient_allergen_trace_ids
 #: model:ir.model.fields,field_description:product_ingredient.field_product_template__ingredient_allergen_trace_ids
+#, fuzzy
 msgid "Allergen traces"
-msgstr ""
+msgstr "Trazas de alérxenos"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_product__allergen_ids
 #: model:ir.model.fields,field_description:product_ingredient.field_product_template__allergen_ids
 #: model:product.attribute,name:product_ingredient.product_allergen_attribute
+#, fuzzy
 msgid "Allergens"
-msgstr ""
+msgstr "Alerxenos"
 
 #. module: product_ingredient
 #: model:ir.model,name:product_ingredient.model_product_attribute_value
+#, fuzzy
 msgid "Attribute Value"
-msgstr ""
+msgstr "Valor do atributo"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__create_uid
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__create_uid
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__create_date
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__create_date
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__display_name
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__display_name
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__id
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__id
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__ingredient_id
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot__ingredient_ids
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__ingredient_id
+#, fuzzy
 msgid "Ingredient"
-msgstr ""
+msgstr "Ingrediente"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_product__ingredient_additional_info
 #: model:ir.model.fields,field_description:product_ingredient.field_product_template__ingredient_additional_info
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot__ingredient_additional_info
+#, fuzzy
 msgid "Ingredient Additional Info"
-msgstr ""
+msgstr "Información adicional do ingrediente"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot__ingredient_allergen_trace_ids
+#, fuzzy
 msgid "Ingredient Allergen Trace"
-msgstr ""
+msgstr "Traza de alérxeno do ingrediente"
 
 #. module: product_ingredient
 #: model:ir.model,name:product_ingredient.model_stock_lot_ingredient_value
+#, fuzzy
 msgid "Ingredient values for a product lots."
-msgstr ""
+msgstr "Valores dos ingredientes dun lote de produto."
 
 #. module: product_ingredient
 #: model:ir.model,name:product_ingredient.model_product_ingredient_value
+#, fuzzy
 msgid "Ingredient values for a product."
-msgstr ""
+msgstr "Valores dos ingredientes dun produto."
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_product__ingredient_ids
@@ -102,81 +117,95 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:product_ingredient.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:product_ingredient.product_template_only_form_view
 #: model_terms:ir.ui.view,arch_db:product_ingredient.view_production_lot_form
+#, fuzzy
 msgid "Ingredients"
-msgstr ""
+msgstr "Ingredientes"
 
 #. module: product_ingredient
 #: model:ir.model,name:product_ingredient.model_product_ingredient
+#, fuzzy
 msgid "Ingredients of a product."
-msgstr ""
+msgstr "Ingredientes dun produto."
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__is_allergen
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__is_allergen
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__is_allergen
+#, fuzzy
 msgid "Is Allergen"
-msgstr ""
+msgstr "É alérxeno"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__write_uid
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__write_uid
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__write_date
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__write_date
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__lot_id
+#, fuzzy
 msgid "Lot"
-msgstr ""
+msgstr "Lote"
 
 #. module: product_ingredient
 #: model:ir.model,name:product_ingredient.model_stock_lot
+#, fuzzy
 msgid "Lot/Serial"
-msgstr ""
+msgstr "Lote/serie"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__percentage
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__percentage
+#, fuzzy
 msgid "Percentage"
-msgstr ""
+msgstr "Porcentaxe"
 
 #. module: product_ingredient
 #: model:ir.model,name:product_ingredient.model_product_template
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_ingredient
 #: model:ir.model,name:product_ingredient.model_product_attribute
+#, fuzzy
 msgid "Product Attribute"
-msgstr ""
+msgstr "Atributo de produto"
 
 #. module: product_ingredient
 #: model:ir.model,name:product_ingredient.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient__scientific_name
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__scientific_name
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__scientific_name
+#, fuzzy
 msgid "Scientific Name"
-msgstr ""
+msgstr "Nome científico"
 
 #. module: product_ingredient
 #: model:ir.model.fields,field_description:product_ingredient.field_product_ingredient_value__sequence
 #: model:ir.model.fields,field_description:product_ingredient.field_stock_lot_ingredient_value__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
