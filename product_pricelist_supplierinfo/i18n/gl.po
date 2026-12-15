@@ -6,128 +6,157 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_pricelist_supplierinfo
 #. odoo-python
 #: code:addons/product_pricelist_supplierinfo/models/product_pricelist_item.py:0
+#, fuzzy
 msgid "%(percentage)s %% %(discount_type)s on %(base)s %(extra)s"
-msgstr ""
+msgstr "%(percentage)s %% %(discount_type)s en %(base)s %(extra)s"
 
 #. module: product_pricelist_supplierinfo
 #. odoo-python
 #: code:addons/product_pricelist_supplierinfo/models/product_pricelist_item.py:0
+#, fuzzy
 msgid "+ %(amount)s extra fee"
-msgstr ""
+msgstr "+ tarifa adicional de %(amount)s"
 
 #. module: product_pricelist_supplierinfo
 #. odoo-python
 #: code:addons/product_pricelist_supplierinfo/models/product_pricelist_item.py:0
+#, fuzzy
 msgid "- %(amount)s rebate"
-msgstr ""
+msgstr "- %(amount)s de rebaixa"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,help:product_pricelist_supplierinfo.field_product_pricelist_item__base
+#, fuzzy
 msgid ""
 "Base price for computation.\n"
 "Sales Price: The base price will be the Sales Price.\n"
 "Cost Price: The base price will be the cost price.\n"
 "Other Pricelist: Computation of the base price based on another Pricelist."
 msgstr ""
+"Prezo base para o cálculo.\n"
+"Prezo de venda: o prezo base será o prezo de venda.\n"
+"Prezo de custo: o prezo base será o prezo de custo.\n"
+"Outra tarifa: cálculo do prezo base segundo outra tarifa."
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,field_description:product_pricelist_supplierinfo.field_product_pricelist_item__base
+#, fuzzy
 msgid "Based on"
-msgstr ""
+msgstr "Baseado en"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,help:product_pricelist_supplierinfo.field_product_pricelist_item__ignore_supplierinfo_margin
+#, fuzzy
 msgid "Based on supplierinfo price without sale margin applied"
-msgstr ""
+msgstr "Baseado no prezo de provedor sen aplicar a marxe de venda"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,help:product_pricelist_supplierinfo.field_product_pricelist_item__no_supplierinfo_discount
+#, fuzzy
 msgid ""
 "If checked, the discount set on the supplier info will be ignored in price "
 "calculation."
 msgstr ""
+"Se se marca, o desconto establecido na información do provedor ignorarase no "
+"cálculo dos prezos."
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,field_description:product_pricelist_supplierinfo.field_product_pricelist_item__no_supplierinfo_discount
+#, fuzzy
 msgid "Ignore Supplier Info Discount"
-msgstr ""
+msgstr "Ignorar o desconto da información do provedor"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,field_description:product_pricelist_supplierinfo.field_product_pricelist_item__no_supplierinfo_min_quantity
+#, fuzzy
 msgid "Ignore Supplier Info Min. Quantity"
-msgstr ""
+msgstr "Ignorar a cantidade mínima da información do provedor"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,field_description:product_pricelist_supplierinfo.field_product_pricelist_item__ignore_supplierinfo_margin
+#, fuzzy
 msgid "Ignore Supplierinfo Margin"
-msgstr ""
+msgstr "Ignorar a marxe da información do provedor"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,help:product_pricelist_supplierinfo.field_product_customerinfo__sale_margin
 #: model:ir.model.fields,help:product_pricelist_supplierinfo.field_product_supplierinfo__sale_margin
+#, fuzzy
 msgid "Margin to apply on price to obtain sale price"
-msgstr ""
+msgstr "Marxe a aplicar sobre o prezo para obter o prezo de venda"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,help:product_pricelist_supplierinfo.field_product_pricelist_item__filter_supplier_id
+#, fuzzy
 msgid "Only match prices from the selected supplier"
-msgstr ""
+msgstr "Igualar só os prezos do provedor seleccionado"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model,name:product_pricelist_supplierinfo.model_product_pricelist_item
+#, fuzzy
 msgid "Pricelist Rule"
-msgstr ""
+msgstr "Regra da tarifa"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields.selection,name:product_pricelist_supplierinfo.selection__product_pricelist_assortment_item__base__supplierinfo
 #: model:ir.model.fields.selection,name:product_pricelist_supplierinfo.selection__product_pricelist_item__base__supplierinfo
+#, fuzzy
 msgid "Prices based on supplier info"
-msgstr ""
+msgstr "Prezos baseados na información do provedor"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model,name:product_pricelist_supplierinfo.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model,name:product_pricelist_supplierinfo.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,field_description:product_pricelist_supplierinfo.field_product_customerinfo__sale_margin
 #: model:ir.model.fields,field_description:product_pricelist_supplierinfo.field_product_supplierinfo__sale_margin
+#, fuzzy
 msgid "Sale Margin (%)"
-msgstr ""
+msgstr "Marxe de venda (%)"
 
 #. module: product_pricelist_supplierinfo
 #: model:res.groups,name:product_pricelist_supplierinfo.group_supplierinfo_pricelist_sale_margin
+#, fuzzy
 msgid "Show sale margin on Product Supplierinfo"
-msgstr ""
+msgstr "Mostrar a marxe de venda en Product Supplierinfo"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model,name:product_pricelist_supplierinfo.model_product_supplierinfo
+#, fuzzy
 msgid "Supplier Pricelist"
-msgstr ""
+msgstr "Tarifa do provedor"
 
 #. module: product_pricelist_supplierinfo
 #: model:ir.model.fields,field_description:product_pricelist_supplierinfo.field_product_pricelist_item__filter_supplier_id
+#, fuzzy
 msgid "Supplier filter"
-msgstr ""
+msgstr "Filtro de provedor"
 
 #. module: product_pricelist_supplierinfo
 #. odoo-python
 #: code:addons/product_pricelist_supplierinfo/models/product_pricelist_item.py:0
+#, fuzzy
 msgid "supplier's price"
-msgstr ""
+msgstr "prezo do provedor"
