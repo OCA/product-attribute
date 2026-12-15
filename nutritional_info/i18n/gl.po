@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: nutritional_info
 #: model_terms:ir.ui.view,arch_db:nutritional_info.nutritional_info_table_title
@@ -21,135 +23,160 @@ msgstr ""
 
 #. module: nutritional_info
 #: model_terms:ir.ui.view,arch_db:nutritional_info.nutritional_info_table_title
+#, fuzzy
 msgid "<span>Nutrition facts (</span>"
-msgstr ""
+msgstr "<span>Valores nutricionais (</span>"
 
 #. module: nutritional_info
 #: model_terms:ir.ui.view,arch_db:nutritional_info.res_config_settings_view_form
+#, fuzzy
 msgid "Configure your nutritional types"
-msgstr ""
+msgstr "Configure os seus tipos nutricionais"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_type__create_uid
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_type__create_date
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_type__display_name
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_type__id
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_type__write_uid
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_type__write_date
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_type__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: nutritional_info
 #: model_terms:ir.ui.view,arch_db:nutritional_info.product_normal_form_view
 #: model_terms:ir.ui.view,arch_db:nutritional_info.product_template_only_form_view
+#, fuzzy
 msgid "Nutrition"
-msgstr ""
+msgstr "Nutrición"
 
 #. module: nutritional_info
 #: model:ir.actions.report,name:nutritional_info.action_nutritional_info_product_report
 #: model:ir.actions.report,name:nutritional_info.action_nutritional_info_template_report
+#, fuzzy
 msgid "Nutritional Info"
-msgstr ""
+msgstr "Información nutricional"
 
 #. module: nutritional_info
 #: model_terms:ir.ui.view,arch_db:nutritional_info.res_config_settings_view_form
+#, fuzzy
 msgid "Nutritional Information"
-msgstr ""
+msgstr "Información nutricional"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_product_product__nutritional_reference_uom
 #: model:ir.model.fields,field_description:nutritional_info.field_product_template__nutritional_reference_uom
+#, fuzzy
 msgid "Nutritional Reference Uom"
-msgstr ""
+msgstr "Unidade de medida de referencia nutricional"
 
 #. module: nutritional_info
 #: model:ir.actions.act_window,name:nutritional_info.action_nutritional_type
 #: model_terms:ir.ui.view,arch_db:nutritional_info.res_config_settings_view_form
+#, fuzzy
 msgid "Nutritional Types"
-msgstr ""
+msgstr "Tipos nutricionais"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_product_product__nutritional_value_ids
 #: model:ir.model.fields,field_description:nutritional_info.field_product_template__nutritional_value_ids
+#, fuzzy
 msgid "Nutritional Value"
-msgstr ""
+msgstr "Valor nutricional"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_product_product__nutritional_reference_qty
 #: model:ir.model.fields,field_description:nutritional_info.field_product_template__nutritional_reference_qty
+#, fuzzy
 msgid "Nutritional reference quantity"
-msgstr ""
+msgstr "Cantidade de referencia nutricional"
 
 #. module: nutritional_info
 #: model:ir.model,name:nutritional_info.model_nutritional_value
+#, fuzzy
 msgid "Nutritional values for a given product"
-msgstr ""
+msgstr "Valores nutricionais dun produto determinado"
 
 #. module: nutritional_info
 #: model:ir.model,name:nutritional_info.model_product_template
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__product_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: nutritional_info
 #: model:ir.model,name:nutritional_info.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: nutritional_info
 #. odoo-python
 #: code:addons/nutritional_info/models/product_template.py:0
+#, fuzzy
 msgid "Repeating types of nutritional values is not allowed."
-msgstr ""
+msgstr "Non está permitido repetir os tipos dos valores nutricionais."
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_type__sequence
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__type_id
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: nutritional_info
 #: model:ir.model,name:nutritional_info.model_nutritional_type
+#, fuzzy
 msgid "Types used to inform about nutritional values at products."
 msgstr ""
+"Tipos utilizados para informar sobre os valores nutricionais dos produtos."
 
 #. module: nutritional_info
 #: model:ir.model.fields,field_description:nutritional_info.field_nutritional_value__value
+#, fuzzy
 msgid "Value"
-msgstr ""
+msgstr "Valor"
