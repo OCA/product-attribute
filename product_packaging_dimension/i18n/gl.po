@@ -6,121 +6,146 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_packaging_dimension
 #: model_terms:ir.ui.view,arch_db:product_packaging_dimension.product_packaging_form_view_inherit
+#, fuzzy
 msgid "Dimensions"
-msgstr ""
+msgstr "Dimensións"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__length_uom_id
+#, fuzzy
 msgid "Dimensions Units of Measure"
-msgstr ""
+msgstr "Dimensións das unidades de medida"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__height
+#, fuzzy
 msgid "Height"
-msgstr ""
+msgstr "Altura"
 
 #. module: product_packaging_dimension
 #: model:ir.model.constraint,message:product_packaging_dimension.constraint_product_packaging_positive_height
+#, fuzzy
 msgid "Height must be positive"
-msgstr ""
+msgstr "A altura debe ser positiva"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__packaging_length
+#, fuzzy
 msgid "Length"
-msgstr ""
+msgstr "Lonxitude"
 
 #. module: product_packaging_dimension
 #: model:ir.model.constraint,message:product_packaging_dimension.constraint_product_packaging_positive_length
+#, fuzzy
 msgid "Length must be positive"
-msgstr ""
+msgstr "A lonxitude debe ser positiva"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__length_uom_name
+#, fuzzy
 msgid "Length unit of measure label"
-msgstr ""
+msgstr "Etiqueta da unidade de medida de lonxitude"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,help:product_packaging_dimension.field_product_packaging__volume_uom_id
+#, fuzzy
 msgid "Packaging volume unit of measure"
-msgstr ""
+msgstr "Unidade de medida do volume da embalaxe"
 
 #. module: product_packaging_dimension
 #: model:ir.model,name:product_packaging_dimension.model_product_packaging
+#, fuzzy
 msgid "Product Packaging"
-msgstr ""
+msgstr "Embalaxe do produto"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,help:product_packaging_dimension.field_product_packaging__volume
+#, fuzzy
 msgid "The Packaging volume"
-msgstr ""
+msgstr "O volume da embalaxe"
 
 #. module: product_packaging_dimension
 #: model_terms:ir.ui.view,arch_db:product_packaging_dimension.product_packaging_form_view_inherit
+#, fuzzy
 msgid "Units of Measure"
-msgstr ""
+msgstr "Unidades de medida"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,help:product_packaging_dimension.field_product_packaging__length_uom_id
+#, fuzzy
 msgid "UoM for packaging length, height, width (based on lenght UoM)"
 msgstr ""
+"UM de lonxitude, altura e ancho da embalaxe (baseada na UM de lonxitude)"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__volume
+#, fuzzy
 msgid "Volume"
-msgstr ""
+msgstr "Volume"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__volume_uom_name
+#, fuzzy
 msgid "Volume Unit of Measure label"
-msgstr ""
+msgstr "Etiqueta da unidade de medida de volume"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__volume_uom_id
+#, fuzzy
 msgid "Volume Units of Measure"
-msgstr ""
+msgstr "Unidades de medida de volume"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__weight
 #: model_terms:ir.ui.view,arch_db:product_packaging_dimension.product_packaging_form_view_inherit
+#, fuzzy
 msgid "Weight"
-msgstr ""
+msgstr "Peso"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,help:product_packaging_dimension.field_product_packaging__weight_uom_id
+#, fuzzy
 msgid "Weight Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida do peso"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__weight_uom_id
+#, fuzzy
 msgid "Weight Units of Measure"
-msgstr ""
+msgstr "Unidades de medida do peso"
 
 #. module: product_packaging_dimension
 #: model:ir.model.constraint,message:product_packaging_dimension.constraint_product_packaging_positive_weight
+#, fuzzy
 msgid "Weight must be positive"
-msgstr ""
+msgstr "O peso debe ser positivo"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__weight_uom_name
+#, fuzzy
 msgid "Weight unit of measure label"
-msgstr ""
+msgstr "Etiqueta da unidade de medida de peso"
 
 #. module: product_packaging_dimension
 #: model:ir.model.fields,field_description:product_packaging_dimension.field_product_packaging__width
+#, fuzzy
 msgid "Width"
-msgstr ""
+msgstr "Largura"
 
 #. module: product_packaging_dimension
 #: model:ir.model.constraint,message:product_packaging_dimension.constraint_product_packaging_positive_width
+#, fuzzy
 msgid "Width must be positive"
-msgstr ""
+msgstr "O ancho debe ser positivo"
