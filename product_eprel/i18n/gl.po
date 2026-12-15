@@ -6,198 +6,237 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_res_company__eprel_api_key
 #: model:ir.model.fields,field_description:product_eprel.field_res_config_settings__eprel_api_key
+#, fuzzy
 msgid "API Key"
-msgstr ""
+msgstr "Clave da API"
 
 #. module: product_eprel
 #: model_terms:ir.ui.view,arch_db:product_eprel.res_config_settings_view_form
+#, fuzzy
 msgid "Authentication key for accessing EPREL product data via API"
 msgstr ""
+"Clave de autenticación para acceder aos datos de produto de EPREL mediante "
+"API"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category_eprel__code
+#, fuzzy
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #. module: product_eprel
 #: model:ir.model,name:product_eprel.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: product_eprel
 #: model:ir.model,name:product_eprel.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category_eprel__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category_eprel__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category_eprel__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: product_eprel
 #: model_terms:ir.ui.view,arch_db:product_eprel.view_product_template_form_eprel
+#, fuzzy
 msgid "EPREL"
-msgstr ""
+msgstr "EPREL"
 
 #. module: product_eprel
 #. odoo-python
 #: code:addons/product_eprel/models/product_template.py:0
+#, fuzzy
 msgid "EPREL API Key is not configured."
-msgstr ""
+msgstr "A clave API de EPREL non está configurada."
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category__eprel_category_id
+#, fuzzy
 msgid "EPREL Category"
-msgstr ""
+msgstr "Categoría EPREL"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_product__eprel_enabled
 #: model:ir.model.fields,field_description:product_eprel.field_product_template__eprel_enabled
+#, fuzzy
 msgid "EPREL Enabled"
-msgstr ""
+msgstr "EPREL activado"
 
 #. module: product_eprel
 #: model:ir.model,name:product_eprel.model_product_category_eprel
+#, fuzzy
 msgid "EPREL Product Category"
-msgstr ""
+msgstr "Categoría de produto EPREL"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_product__eprel_registration_number
 #: model:ir.model.fields,field_description:product_eprel.field_product_template__eprel_registration_number
+#, fuzzy
 msgid "EPREL Registration Number"
-msgstr ""
+msgstr "Número de rexistro EPREL"
 
 #. module: product_eprel
 #: model:ir.actions.server,name:product_eprel.ir_cron_eprel_sync_products_ir_actions_server
+#, fuzzy
 msgid "EPREL: Sync Product Data"
-msgstr ""
+msgstr "EPREL: Sincronizar datos do produto"
 
 #. module: product_eprel
 #: model:product.template,name:product_eprel.product_template_edge_60_pro
+#, fuzzy
 msgid "Edge 60 Pro"
-msgstr ""
+msgstr "Edge 60 Pro"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_product__eprel_energy_class
 #: model:ir.model.fields,field_description:product_eprel.field_product_template__eprel_energy_class
+#, fuzzy
 msgid "Energy Class"
-msgstr ""
+msgstr "Clase enerxética"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_product__eprel_energy_class_image
 #: model:ir.model.fields,field_description:product_eprel.field_product_template__eprel_energy_class_image
+#, fuzzy
 msgid "Energy Class Image"
-msgstr ""
+msgstr "Imaxe de clase enerxética"
 
 #. module: product_eprel
 #: model:ir.model.fields,help:product_eprel.field_product_product__eprel_energy_class
 #: model:ir.model.fields,help:product_eprel.field_product_template__eprel_energy_class
+#, fuzzy
 msgid "Energy class label fetched from EPREL (e.g. A, B, C)."
-msgstr ""
+msgstr "Etiqueta de clase enerxética obtida de EPREL (p. ex. A, B, C)."
 
 #. module: product_eprel
 #: model_terms:ir.ui.view,arch_db:product_eprel.res_config_settings_view_form
+#, fuzzy
 msgid "Eprel Integration"
-msgstr ""
+msgstr "Integración con EPREL"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_product__fiche_url
 #: model:ir.model.fields,field_description:product_eprel.field_product_template__fiche_url
+#, fuzzy
 msgid "Fiche URL"
-msgstr ""
+msgstr "URL de ficha"
 
 #. module: product_eprel
 #: model_terms:ir.ui.view,arch_db:product_eprel.view_product_template_form_eprel
+#, fuzzy
 msgid "Get EPREL data"
-msgstr ""
+msgstr "Obter datos de EPREL"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category_eprel__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_product__label_arrow_url
 #: model:ir.model.fields,field_description:product_eprel.field_product_template__label_arrow_url
+#, fuzzy
 msgid "Label Arrow URL"
-msgstr ""
+msgstr "URL da frecha enerxética"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_product__label_url
 #: model:ir.model.fields,field_description:product_eprel.field_product_template__label_url
+#, fuzzy
 msgid "Label URL"
-msgstr ""
+msgstr "URL de etiqueta"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category_eprel__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category_eprel__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_product__eprel_model_identifier
 #: model:ir.model.fields,field_description:product_eprel.field_product_template__eprel_model_identifier
+#, fuzzy
 msgid "Model Identifier"
-msgstr ""
+msgstr "Identificador do modelo"
 
 #. module: product_eprel
 #. odoo-python
 #: code:addons/product_eprel/models/product_template.py:0
+#, fuzzy
 msgid "Model Identifier and EPREL Category must be set."
-msgstr ""
+msgstr "Deben establecerse o identificador do modelo e a categoría EPREL."
 
 #. module: product_eprel
 #: model:ir.model,name:product_eprel.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_eprel
 #: model:ir.model,name:product_eprel.model_product_category
+#, fuzzy
 msgid "Product Category"
-msgstr ""
+msgstr "Categoría de produto"
 
 #. module: product_eprel
 #: model:ir.model,name:product_eprel.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_eprel
 #: model:ir.model.fields,field_description:product_eprel.field_product_category_eprel__name
+#, fuzzy
 msgid "Product group"
-msgstr ""
+msgstr "Grupo de produto"
 
 #. module: product_eprel
 #: model:product.category,name:product_eprel.product_category_smartphones
+#, fuzzy
 msgid "Smartphones"
-msgstr ""
+msgstr "Teléfonos intelixentes"
 
 #. module: product_eprel
 #: model:ir.model.fields,help:product_eprel.field_product_product__eprel_registration_number
 #: model:ir.model.fields,help:product_eprel.field_product_template__eprel_registration_number
+#, fuzzy
 msgid "The EPREL registration number fetched from the API."
-msgstr ""
+msgstr "O número de rexistro EPREL obtido desde a API."
