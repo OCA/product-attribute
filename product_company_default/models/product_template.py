@@ -11,12 +11,9 @@ class ProductTemplate(models.Model):
 
     @api.model
     def _default_company_id(self):
-        # Get the system parameter configuration
-        param = (
+        enabled = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("product_company_default.default_company_enable")
+            .get_bool("product_company_default.default_company_enable")
         )
-        if param == "1":
-            return self.env.company
-        return False
+        return self.env.company if enabled else False
