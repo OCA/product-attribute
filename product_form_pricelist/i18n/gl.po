@@ -6,85 +6,104 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_form_pricelist
 #: model:ir.model.fields,field_description:product_form_pricelist.field_product_pricelist_assortment_item__applied_on
 #: model:ir.model.fields,field_description:product_form_pricelist.field_product_pricelist_item__applied_on
+#, fuzzy
 msgid "Apply On"
-msgstr ""
+msgstr "Aplicar a"
 
 #. module: product_form_pricelist
 #: model:ir.model,name:product_form_pricelist.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: product_form_pricelist
 #: model_terms:ir.ui.view,arch_db:product_form_pricelist.product_template_view_form
+#, fuzzy
 msgid "Fixed Price"
-msgstr ""
+msgstr "Prezo fixo"
 
 #. module: product_form_pricelist
 #: model:ir.model.fields,field_description:product_form_pricelist.field_product_product__fixed_pricelist_item_ids
 #: model:ir.model.fields,field_description:product_form_pricelist.field_product_template__fixed_pricelist_item_ids
+#, fuzzy
 msgid "Fixed Pricelist Items"
-msgstr ""
+msgstr "Elementos fixos da tarifa"
 
 #. module: product_form_pricelist
 #: model_terms:ir.ui.view,arch_db:product_form_pricelist.res_config_settings_view_form
+#, fuzzy
 msgid "Hide 'Sales Price' in product form"
-msgstr ""
+msgstr "Ocultar 'Prezo de venda' no formulario de produto"
 
 #. module: product_form_pricelist
 #: model:ir.model.fields,field_description:product_form_pricelist.field_res_config_settings__group_no_list_price
+#, fuzzy
 msgid "Hide field 'Sales price'"
-msgstr ""
+msgstr "Ocultar campo 'Prezo de venda"
 
 #. module: product_form_pricelist
 #: model:res.groups,name:product_form_pricelist.group_no_list_price
+#, fuzzy
 msgid "Hide list price on product"
-msgstr ""
+msgstr "Ocultar o prezo de lista no produto"
 
 #. module: product_form_pricelist
 #: model_terms:ir.ui.view,arch_db:product_form_pricelist.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "In case that you only manage your price using fixed pricelist, you can hide "
 "the field 'Sales Price'"
 msgstr ""
+"No caso de que só xestione os seus prezos mediante tarifas fixas, pode "
+"ocultar o campo \"Prezo de venda\""
 
 #. module: product_form_pricelist
 #: model:ir.model.fields,help:product_form_pricelist.field_product_pricelist_assortment_item__applied_on
 #: model:ir.model.fields,help:product_form_pricelist.field_product_pricelist_item__applied_on
+#, fuzzy
 msgid "Pricelist Item applicable on selected option"
-msgstr ""
+msgstr "Elemento da tarifa aplicable á opción seleccionada"
 
 #. module: product_form_pricelist
 #: model:ir.model,name:product_form_pricelist.model_product_pricelist_item
+#, fuzzy
 msgid "Pricelist Rule"
-msgstr ""
+msgstr "Regra da tarifa"
 
 #. module: product_form_pricelist
 #: model:ir.model,name:product_form_pricelist.model_product_template
 #: model:ir.model.fields,field_description:product_form_pricelist.field_product_pricelist_assortment_item__product_tmpl_id
 #: model:ir.model.fields,field_description:product_form_pricelist.field_product_pricelist_item__product_tmpl_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_form_pricelist
 #: model:ir.model.fields,help:product_form_pricelist.field_product_pricelist_assortment_item__product_tmpl_id
 #: model:ir.model.fields,help:product_form_pricelist.field_product_pricelist_item__product_tmpl_id
+#, fuzzy
 msgid ""
 "Specify a template if this rule only applies to one product template. Keep "
 "empty otherwise."
 msgstr ""
+"Especifique un modelo se esta regra só se aplica a un modelo de produto. De "
+"non ser así, déíxao baleiro."
 
 #. module: product_form_pricelist
 #: model:ir.model.fields,help:product_form_pricelist.field_res_config_settings__group_no_list_price
+#, fuzzy
 msgid "Use fixed price and hide the native 'Sales Price' field"
-msgstr ""
+msgstr "Utilizar o prezo fixo e ocultar o campo nativo \"Prezo de venda\""
