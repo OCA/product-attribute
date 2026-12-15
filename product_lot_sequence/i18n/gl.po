@@ -6,141 +6,170 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_lot_sequence
 #: model_terms:ir.ui.view,arch_db:product_lot_sequence.view_template_property_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-cogs me-1\" aria-hidden=\"true\"/>\n"
 "                    Lot sequence settings"
 msgstr ""
+"<i class=\"fa fa-cogs me-1\" aria-hidden=\"true\"/>\n"
+"                    Axustes da secuencia de lote"
 
 #. module: product_lot_sequence
 #: model_terms:ir.ui.view,arch_db:product_lot_sequence.res_config_settings_view_form
+#, fuzzy
 msgid "<span>digits</span>"
-msgstr ""
+msgstr "<span>díxitos</span>"
 
 #. module: product_lot_sequence
 #: model:ir.model,name:product_lot_sequence.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: product_lot_sequence
 #: model:ir.model,name:product_lot_sequence.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: product_lot_sequence
 #: model_terms:ir.ui.view,arch_db:product_lot_sequence.view_template_property_form
+#, fuzzy
 msgid "Create sequence"
-msgstr ""
+msgstr "Crear secuencia"
 
 #. module: product_lot_sequence
 #: model_terms:ir.ui.view,arch_db:product_lot_sequence.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Default number of digits to be set on products for product lot/serial "
 "sequence generation."
 msgstr ""
+"Número predeterminado de díxitos que se establecerán nos produtos para a "
+"xeración da secuencia de lote/serie do produto."
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_product__display_lot_sequence_fields
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_template__display_lot_sequence_fields
+#, fuzzy
 msgid "Display Lot Sequence Fields"
-msgstr ""
+msgstr "Mostrar campos da secuencia de lote"
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_product__lot_sequence_id
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_template__lot_sequence_id
+#, fuzzy
 msgid "Entry Sequence"
-msgstr ""
+msgstr "Secuencia de asento"
 
 #. module: product_lot_sequence
 #: model:ir.model,name:product_lot_sequence.model_stock_lot
+#, fuzzy
 msgid "Lot/Serial"
-msgstr ""
+msgstr "Lote/serie"
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,field_description:product_lot_sequence.field_stock_lot__name
+#, fuzzy
 msgid "Lot/Serial Number"
-msgstr ""
+msgstr "Número de lote/serie"
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_product__lot_sequence_number_next
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_template__lot_sequence_number_next
+#, fuzzy
 msgid "Next Number"
-msgstr ""
+msgstr "Seguinte número"
 
 #. module: product_lot_sequence
 #: model_terms:ir.ui.view,arch_db:product_lot_sequence.view_template_property_form
+#, fuzzy
 msgid "Next:"
-msgstr ""
+msgstr "A seguir:"
 
 #. module: product_lot_sequence
 #. odoo-python
 #: code:addons/product_lot_sequence/models/product.py:0
+#, fuzzy
 msgid "Only product creation users can create lot sequences."
-msgstr ""
+msgstr "Só os usuarios de creación de produtos poden crear secuencias de lote."
 
 #. module: product_lot_sequence
 #: model:ir.model,name:product_lot_sequence.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_lot_sequence
 #: model:ir.model,name:product_lot_sequence.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_product__lot_sequence_padding
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_template__lot_sequence_padding
 #: model:ir.model.fields,field_description:product_lot_sequence.field_res_company__lot_sequence_padding
 #: model:ir.model.fields,field_description:product_lot_sequence.field_res_config_settings__lot_sequence_padding
+#, fuzzy
 msgid "Sequence Number of Digits"
-msgstr ""
+msgstr "Número de díxitos da secuencia"
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_product__lot_sequence_prefix
 #: model:ir.model.fields,field_description:product_lot_sequence.field_product_template__lot_sequence_prefix
+#, fuzzy
 msgid "Sequence Prefix"
-msgstr ""
+msgstr "Prefixo de secuencia"
 
 #. module: product_lot_sequence
 #: model:ir.model,name:product_lot_sequence.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,help:product_lot_sequence.field_product_product__lot_sequence_prefix
 #: model:ir.model.fields,help:product_lot_sequence.field_product_template__lot_sequence_prefix
+#, fuzzy
 msgid "The lot's sequence will be created using this prefix."
-msgstr ""
+msgstr "A secuencia do lote será creada utilizando este prefixo."
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,help:product_lot_sequence.field_product_product__lot_sequence_padding
 #: model:ir.model.fields,help:product_lot_sequence.field_product_template__lot_sequence_padding
+#, fuzzy
 msgid "The lots' sequence will be created using this number of digits."
-msgstr ""
+msgstr "A secuencia dos lotes será creada utilizando este número de díxitos."
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,help:product_lot_sequence.field_product_product__lot_sequence_number_next
 #: model:ir.model.fields,help:product_lot_sequence.field_product_template__lot_sequence_number_next
+#, fuzzy
 msgid "The next sequence number will be used for the next lot."
-msgstr ""
+msgstr "O seguinte número de secuencia será utilizado para o seguinte lote."
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,help:product_lot_sequence.field_product_product__lot_sequence_id
 #: model:ir.model.fields,help:product_lot_sequence.field_product_template__lot_sequence_id
+#, fuzzy
 msgid "This field contains the information related to the numbering of lots."
-msgstr ""
+msgstr "Este campo contén a información relacionada coa numeración de lotes."
 
 #. module: product_lot_sequence
 #: model:ir.model.fields,help:product_lot_sequence.field_stock_lot__name
+#, fuzzy
 msgid "Unique Lot/Serial Number"
-msgstr ""
+msgstr "Número de lote/serie único"
