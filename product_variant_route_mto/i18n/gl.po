@@ -6,16 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_variant_route_mto
 #: model:ir.model.fields,help:product_variant_route_mto.field_product_product__is_mto
+#, fuzzy
 msgid ""
 "\n"
 "    Check or Uncheck this field to enable the Make To Order on the variant,\n"
@@ -24,49 +27,66 @@ msgid ""
 "    Please note that activating or deactivating Make To Order on the template,\n"
 "    will reset this setting on its variants.\n"
 msgstr ""
+"\n"
+"    Marque ou desmarque este campo para activar Fabricar baixo pedido na "
+"variante,\n"
+"    independentemente da configuración do seu modelo.\n"
+"\n"
+"    Teña en conta que activar ou desactivar Fabricar baixo pedido no modelo\n"
+"    restablecerá esta configuración nas súas variantes.\n"
 
 #. module: product_variant_route_mto
 #. odoo-python
 #: code:addons/product_variant_route_mto/models/product_template.py:0
+#, fuzzy
 msgid ""
 "Activating MTO route will reset `Variant is MTO` setting on the variants."
 msgstr ""
+"Activar a ruta MTO restablecerá o axuste `Variant is MTO` nas variantes."
 
 #. module: product_variant_route_mto
 #. odoo-python
 #: code:addons/product_variant_route_mto/models/product_template.py:0
+#, fuzzy
 msgid ""
 "Deactivating MTO route will reset `Variant is MTO` setting on the variants."
 msgstr ""
+"Desactivar a ruta MTO restablecerá o axuste `Variant is MTO` nas variantes."
 
 #. module: product_variant_route_mto
 #: model:ir.model,name:product_variant_route_mto.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_variant_route_mto
 #: model:ir.model,name:product_variant_route_mto.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_variant_route_mto
 #: model:ir.model.fields,field_description:product_variant_route_mto.field_product_product__route_ids
+#, fuzzy
 msgid "Route"
-msgstr ""
+msgstr "Ruta"
 
 #. module: product_variant_route_mto
 #: model:ir.model.fields,field_description:product_variant_route_mto.field_product_product__is_mto
+#, fuzzy
 msgid "Variant is MTO"
-msgstr ""
+msgstr "A variante é MTO"
 
 #. module: product_variant_route_mto
 #. odoo-python
 #: code:addons/product_variant_route_mto/models/product_template.py:0
+#, fuzzy
 msgid "Warning"
-msgstr ""
+msgstr "Advertencia"
 
 #. module: product_variant_route_mto
 #. odoo-python
 #: code:addons/product_variant_route_mto/models/product_product.py:0
+#, fuzzy
 msgid "You cannot mark a variant as non MTO when the product is MTO"
-msgstr ""
+msgstr "Non pode marcar unha variante como non MTO cando o produto é MTO"
