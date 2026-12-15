@@ -378,6 +378,13 @@ class TestProductSupplierinfo(BaseCommon):
             self.pricelist._get_product_price(self.product_with_diff_uom, 1),
             100.0,
         )
+        # Ensure the same price is returned when using the product template.
+        self.assertAlmostEqual(
+            self.pricelist._get_product_price(
+                self.product_with_diff_uom.product_tmpl_id, 1
+            ),
+            100.0,
+        )
 
     def test_pricelist_price_no_sellers(self):
         """Test scenario where there are no sellers linked to the product."""
