@@ -48,6 +48,8 @@ class ProductPricelistItem(models.Model):
             # product's sale UoM so that _compute_price_rule receives a
             # consistent price regardless of the seller's UoM.
             if result and self.no_supplierinfo_discount:
+                if not product.is_product_variant:
+                    product = product.product_variant_id
                 seller = (
                     product.sudo()
                     .with_context(override_min_qty=self.no_supplierinfo_min_quantity)
