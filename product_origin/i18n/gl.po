@@ -6,62 +6,74 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:33+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_origin
 #: model:ir.model.fields,field_description:product_origin.field_product_product__state_id
 #: model:ir.model.fields,field_description:product_origin.field_product_template__state_id
+#, fuzzy
 msgid "Country State of Origin"
-msgstr ""
+msgstr "Provincia do país de orixe"
 
 #. module: product_origin
 #: model:ir.model.fields,field_description:product_origin.field_product_product__country_id
 #: model:ir.model.fields,field_description:product_origin.field_product_template__country_id
 #: model_terms:ir.ui.view,arch_db:product_origin.product_template_search_view
+#, fuzzy
 msgid "Country of Origin"
-msgstr ""
+msgstr "País de orixe"
 
 #. module: product_origin
 #: model_terms:ir.ui.view,arch_db:product_origin.product_template_form_view
 #: model_terms:ir.ui.view,arch_db:product_origin.view_product_product_form
 #: model_terms:ir.ui.view,arch_db:product_origin.view_product_product_form_variant
+#, fuzzy
 msgid "Origin"
-msgstr ""
+msgstr "Orixe"
 
 #. module: product_origin
 #: model:ir.model,name:product_origin.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: product_origin
 #: model:ir.model,name:product_origin.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: product_origin
 #: model:ir.model.fields,field_description:product_origin.field_product_product__state_id_domain
 #: model:ir.model.fields,field_description:product_origin.field_product_template__state_id_domain
+#, fuzzy
 msgid "State Id Domain"
-msgstr ""
+msgstr "Dominio do ID de estado"
 
 #. module: product_origin
 #: model:ir.model.fields,help:product_origin.field_product_product__state_id_domain
 #: model:ir.model.fields,help:product_origin.field_product_template__state_id_domain
+#, fuzzy
 msgid ""
 "Technical field, used to compute dynamically state domain depending on the "
 "country."
 msgstr ""
+"Campo técnico, usado para calcular dinamicamente o dominio de estados "
+"segundo o país."
 
 #. module: product_origin
 #. odoo-python
 #: code:addons/product_origin/models/product_product.py:0
 #: code:addons/product_origin/models/product_template.py:0
+#, fuzzy
 msgid ""
 "The state '%(state_name)s' doesn't belong to the country '%(country_name)s'"
-msgstr ""
+msgstr "O estado '%(state_name)s' non pertence ao país '%(country_name)s'"
