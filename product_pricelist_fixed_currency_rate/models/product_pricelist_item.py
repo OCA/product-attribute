@@ -4,7 +4,7 @@
 from odoo import api, fields, models
 
 
-class ProductPricelist(models.Model):
+class ProductPricelistItem(models.Model):
     _inherit = "product.pricelist.item"
 
     fixed_currency_rate = fields.Float(
@@ -39,7 +39,13 @@ class ProductPricelist(models.Model):
         compute="_compute_currency_rate_tooltip",
     )
 
-    @api.depends("base_pricelist_id", "base_pricelist_id.currency_id", "base")
+    @api.depends(
+        "base",
+        "base_pricelist_id.currency_id",
+        "pricelist_id.currency_id",
+        "company_id",
+        "date_end",
+    )
     def _compute_is_fixed_currency_rate_applicable(self):
         for rec in self:
             applicable = (
@@ -61,13 +67,25 @@ class ProductPricelist(models.Model):
                 rec.actual_currency_rate = 1.0
                 rec.inverse_actual_currency_rate = 1.0
 
-    def _compute_base_price(self, product, quantity, uom, date, currency):
-        if self.is_fixed_currency_rate_applicable and self.fixed_currency_rate:
-            return super(
-                ProductPricelist,
-                self.with_context(fixed_currency_rate=self.fixed_currency_rate),
-            )._compute_base_price(product, quantity, uom, date, currency)
-        return super()._compute_base_price(product, quantity, uom, date, currency)
+    def _compute_base_price(self, product, quantity, uom, date, currency, **kwargs):
+        if (
+            self.is_fixed_currency_rate_applicable
+            and self.fixed_currency_rate
+            and currency == self.currency_id
+            and currency != self.base_pricelist_id.currency_id
+        ):
+            price = super()._compute_base_price(
+                product,
+                quantity,
+                uom,
+                date,
+                self.base_pricelist_id.currency_id,
+                **kwargs,
+            )
+            return price * self.fixed_currency_rate
+        return super()._compute_base_price(
+            product, quantity, uom, date, currency, **kwargs
+        )
 
     @api.depends("base_pricelist_id", "base_pricelist_id.currency_id")
     def _compute_do_inverse_currency_rate(self):
@@ -75,7 +93,11 @@ class ProductPricelist(models.Model):
             if rec.is_fixed_currency_rate_applicable:
                 rec.do_inverse_currency_rate = rec.actual_currency_rate < 1.0
 
-    @api.depends("do_inverse_currency_rate")
+    @api.depends(
+        "do_inverse_currency_rate",
+        "base_pricelist_id.currency_id",
+        "pricelist_id.currency_id",
+    )
     def _compute_currency_rate_tooltip(self):
         for rec in self:
             if rec.do_inverse_currency_rate:

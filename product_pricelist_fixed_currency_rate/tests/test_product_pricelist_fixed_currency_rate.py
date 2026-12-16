@@ -1,5 +1,5 @@
 # Copyright 2023 ForgeFlow S.L. (https://www.forgeflow.com)
-# License AGPL-3.0 or later (http://www.gnu.org/licenses/lgpl).
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo.tests import common
 
@@ -107,6 +107,16 @@ class TestProductPricelistFixedCurrencyRate(common.TransactionCase):
                 "company_id": cls.company.id,
             }
         )
+        cls.gbp = cls.env.ref("base.GBP")
+        cls.gbp.active = True
+        cls.env["res.currency.rate"].create(
+            {
+                "name": "2023-01-01",
+                "rate": 0.8,
+                "currency_id": cls.gbp.id,
+                "company_id": cls.company.id,
+            }
+        )
 
     def test_01_pricelist_currency_rate(self):
         # Product 1 (item in base pricelist)
@@ -188,3 +198,44 @@ class TestProductPricelistFixedCurrencyRate(common.TransactionCase):
         do_inverse_currency_rate = not item.do_inverse_currency_rate
         item.toggle_do_inverse_currency_rate()
         self.assertEqual(item.do_inverse_currency_rate, do_inverse_currency_rate)
+
+    def test_07_set_inverse_fixed_currency_rate(self):
+        item = self.pricelist_usd_fixed_rate.item_ids
+        item.inverse_fixed_currency_rate = 4.0
+        self.assertEqual(item.fixed_currency_rate, 0.25)
+
+    def test_08_fixed_rate_not_applied_to_nested_pricelists(self):
+        pricelist_gbp = self.pricelist_model.create(
+            {
+                "name": "Pricelist GBP",
+                "currency_id": self.gbp.id,
+                "company_id": self.company.id,
+                "item_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "applied_on": "3_global",
+                            "compute_price": "formula",
+                            "base": "pricelist",
+                            "base_pricelist_id": self.pricelist_eur.id,
+                        },
+                    )
+                ],
+            }
+        )
+        self.pricelist_usd_fixed_rate.item_ids.base_pricelist_id = pricelist_gbp
+        price = self.pricelist_usd_fixed_rate._get_product_price(self.product_1, 1.0)
+        self.assertAlmostEqual(price, 140 * 0.8 * 2.0)
+
+    def test_09_fixed_rate_not_applied_to_other_currency(self):
+        price = self.pricelist_usd_fixed_rate._get_product_price(
+            self.product_1, 1.0, currency=self.gbp
+        )
+        self.assertAlmostEqual(price, 140 * 0.8)
+
+    def test_10_extra_keyword_arguments(self):
+        price = self.pricelist_usd_fixed_rate._get_product_price(
+            self.product_1, 1.0, plan_id=None
+        )
+        self.assertEqual(price, 140 * 2.0)
