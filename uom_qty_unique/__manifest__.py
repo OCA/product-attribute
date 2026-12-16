@@ -3,8 +3,7 @@
 
 {
     "name": "Uom Qty Unique",
-    "summary": """
-        This constrains unit of measure per quantity and per category""",
+    "summary": "This constrains unit of measure per quantity and per category",
     "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
