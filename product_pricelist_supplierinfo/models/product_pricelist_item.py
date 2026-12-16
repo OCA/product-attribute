@@ -40,7 +40,7 @@ class ProductPricelistItem(models.Model):
         if self.compute_price == "formula" and self.base == "supplierinfo":
             result = product.sudo()._get_supplierinfo_pricelist_price(
                 self,
-                date=date or context.get("date", fields.Date.today()),
+                date=date or context.get("date", fields.Date.context_today(self)),
                 quantity=quantity,
             )
             # When ignoring the supplier discount, the raw seller price is used
@@ -58,7 +58,9 @@ class ProductPricelistItem(models.Model):
                             "force_filter_supplier_id", self.sudo().filter_supplier_id
                         ),
                         quantity=quantity,
-                        date=date or context.get("date", fields.Date.today()),
+                        date=fields.Date.to_date(
+                            date or context.get("date", fields.Date.context_today(self))
+                        ),
                     )
                 )
                 if seller and seller.product_uom_id != product.uom_id:
