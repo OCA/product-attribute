@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-product-attribute"
-version = "20.0.20261209.0"
+version = "20.0.20261216.0"
 dependencies = [
     "odoo-addon-product_attribute_value_avoid_auto_fill==20.0.*",
     "odoo-addon-product_category_active==20.0.*",
@@ -10,6 +10,7 @@ dependencies = [
     "odoo-addon-product_cost_security==20.0.*",
     "odoo-addon-product_manufacturer==20.0.*",
     "odoo-addon-product_set==20.0.*",
+    "odoo-addon-product_sticker==20.0.*",
     "odoo-addon-uom_alias==20.0.*",
 ]
 classifiers=[
