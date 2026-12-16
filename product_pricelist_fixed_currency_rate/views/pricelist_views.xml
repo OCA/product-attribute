@@ -7,7 +7,7 @@
         <field name="model">product.pricelist.item</field>
         <field name="inherit_id" ref="product.product_pricelist_item_form_view" />
         <field name="arch" type="xml">
-            <field name="min_quantity" position="after">
+            <field name="price_round" position="before">
                 <field name="is_fixed_currency_rate_applicable" invisible="1" />
                 <field name="do_inverse_currency_rate" invisible="1" />
                 <field
@@ -16,7 +16,7 @@
                     invisible="is_fixed_currency_rate_applicable == False"
                 />
                 <button
-                    icon="fa-exchange"
+                    icon="swap_horiz"
                     type="object"
                     name="toggle_do_inverse_currency_rate"
                     class="oe_inline"

@@ -47,7 +47,8 @@ Usage
 When using advanced price rules:
 
 1. Go to a pricelist and create a pricelist with a given currency.
-2. Create a new pricelist rule with computation formula.
+2. Create a new pricelist rule with *Discount* or *Surcharge*
+   computation.
 3. Make it based on other pricelist that uses a different currency.
 4. *Fixed Currency Rate* will show up, set a value.
 
@@ -78,6 +79,7 @@ Contributors
 - Lois Rilo <lois.rilo@forgeflow.com>
 - Mohamed Alkobrosli <mohamed@kobros-tech.com>
 - Heliconia Solutions Pvt. Ltd. <https://www.heliconia.io>
+- Jasmin Solanki <jasmin.solanki@forgeflow.com>
 
 Maintainers
 -----------
