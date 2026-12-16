@@ -93,6 +93,10 @@ class TestProductPricelistFixedCurrencyRate(BaseCommon):
         usd_fixed_over_gbp = self._create_pricelist(
             self.usd, {}, self.pricelist_gbp, 2.0
         )
+        gbp_over_eur = self._create_pricelist(self.gbp, {}, self.pricelist_eur)
+        usd_fixed_over_gbp_over_eur = self._create_pricelist(
+            self.usd, {}, gbp_over_eur, 2.0
+        )
         products = self.product_1 | self.product_2
         # product_1 has a rule in the EUR pricelist, product_2 uses its list price
         for pricelist, expected in (
@@ -107,6 +111,11 @@ class TestProductPricelistFixedCurrencyRate(BaseCommon):
                 usd_fixed_over_gbp,
                 {self.product_1: 150 * 0.8 * 2.0, self.product_2: 200 * 0.8 * 2.0},
             ),
+            # the fixed rate only applies to the last conversion of the chain
+            (
+                usd_fixed_over_gbp_over_eur,
+                {self.product_1: 140 * 0.8 * 2.0, self.product_2: 200 * 0.8 * 2.0},
+            ),
         ):
             with self.subTest(pricelist=pricelist.name, expected=expected):
                 for product, price in expected.items():
@@ -116,6 +125,11 @@ class TestProductPricelistFixedCurrencyRate(BaseCommon):
                 batch = pricelist._get_products_price(products, 1.0)
                 for product, price in expected.items():
                     self.assertAlmostEqual(batch[product.id], price)
+        with self.subTest("target currency other than the pricelist one"):
+            self.assertAlmostEqual(
+                usd_fixed._get_product_price(self.product_1, 1.0, currency=self.gbp),
+                140 * 0.8,
+            )
 
     def test_rate_fields(self):
         item = self._create_pricelist(self.usd, {}, self.pricelist_eur, 2.0).item_ids

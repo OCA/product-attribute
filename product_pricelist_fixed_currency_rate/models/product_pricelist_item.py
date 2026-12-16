@@ -73,7 +73,8 @@ class ProductPricelistItem(models.Model):
             and self.is_fixed_currency_rate_applicable
             and self.fixed_currency_rate
             and src_currency == self.base_pricelist_id.currency_id
-            and src_currency != (currency or self.currency_id)
+            and src_currency != self.currency_id
+            and (currency or self.currency_id) == self.currency_id
         ):
             return price * self.fixed_currency_rate
         return super()._convert_price(price, src_currency, currency=currency, **kwargs)
