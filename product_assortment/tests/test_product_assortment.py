@@ -1,178 +1,95 @@
 # Copyright 2021 ACSONE SA/NV
+# Copyright 2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-from psycopg2 import IntegrityError
+from odoo import Command
 
-from odoo.tests.common import TransactionCase
-from odoo.tools.misc import mute_logger
+from odoo.addons.base.tests.common import BaseCommon
 
 
-class TestProductAssortment(TransactionCase):
-    def setUp(self):
-        super().setUp()
-        self.filter_obj = self.env["ir.filters"]
-        self.product_obj = self.env["product.product"]
-        self.assortment = self.filter_obj.create(
-            {
-                "name": "Test Assortment",
-                "model_id": "product.product",
-                "is_assortment": True,
-                "domain": [],
-            }
-        )
-        self.partner = self.env["res.partner"].create({"name": "Test partner"})
-        self.partner2 = self.env["res.partner"].create({"name": "Test partner 2"})
+class TestProductAssortment(BaseCommon):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.filter_obj = cls.env["ir.filters"].with_context(product_assortment=True)
+        cls.product_obj = cls.env["product.product"]
+        cls.partner = cls.env["res.partner"].create({"name": "Test partner"})
+        cls.partner2 = cls.env["res.partner"].create({"name": "Test partner 2"})
+        # Without partners nor partner domain: never applied to any partner
+        cls.assortment = cls.filter_obj.create({"name": "Test Assortment"})
 
-    def test_assortment(self):
-        products = self.product_obj.search([])
-        domain = self.assortment._get_eval_domain()
-        products_filtered = self.product_obj.search(domain)
-        self.assertEqual(products.ids, products_filtered.ids)
-
-        # reduce assortment to services products
-        domain = [("type", "=", "service")]
-        self.assortment.domain = domain
-
-        products = self.product_obj.search(domain)
-        domain = self.assortment._get_eval_domain()
-        products_filtered = self.product_obj.search(domain)
-        self.assertEqual(products.ids, products_filtered.ids)
-
-        # include one product not in initial filter
-        included_product = self.env.ref("product.product_product_7")
-        self.assortment.write({"whitelist_product_ids": [(4, included_product.id)]})
-        domain = self.assortment._get_eval_domain()
-        products_filtered = self.product_obj.search(domain)
-        self.assertIn(included_product.id, products_filtered.ids)
-
-        # exclude one product not in initial filter
-        excluded_product = self.env.ref("product.product_product_2")
-        domain = self.assortment._get_eval_domain()
-        products_filtered = self.product_obj.search(domain)
-        self.assertIn(excluded_product.id, products_filtered.ids)
-        self.assortment.write({"blacklist_product_ids": [(4, excluded_product.id)]})
-        domain = self.assortment._get_eval_domain()
-        products_filtered = self.product_obj.search(domain)
-        self.assertNotIn(excluded_product.id, products_filtered.ids)
-
-    def test_assortment_not_available_search_view(self):
-        model = self.env.ref("product.model_product_product")
-        filters = self.filter_obj.get_filters(model.id)
-        self.assertFalse(filters)
-
-    def test_create_assortment_with_context(self):
-        assortment = self.filter_obj.with_context(product_assortment=True).create(
-            {"name": "Test Assortment Context", "domain": []}
-        )
-        self.assertTrue(assortment.is_assortment)
-        self.assertEqual(assortment.model_id, "product.product")
-
-    @mute_logger("odoo.sql_db")
-    def test_create_assortment_without_context(self):
-        with self.assertRaises(IntegrityError), self.env.cr.savepoint():
-            self.filter_obj.with_context(product_assortment=False).create(
-                {"name": "Test Assortment No Context", "domain": []}
-            )
-
-    def test_search_assortment_with_partner(self):
-        self.filter_obj.with_context(product_assortment=True).create(
-            {
-                "name": "Test Assortment Partner",
-                "domain": [],
-                "partner_ids": [(4, self.partner.id)],
-            }
-        )
-        search_domain = self.partner.action_define_product_assortment()["domain"]
-        self.assertEqual(
-            search_domain,
-            [("partner_ids", "in", [self.partner.id]), ("is_assortment", "=", True)],
-        )
-
-    def test_product_assortment_view(self):
-        included_product = self.env.ref("product.product_product_7")
-        self.assortment.write({"whitelist_product_ids": [(4, included_product.id)]})
-        res = self.assortment.show_products()
-        self.assertEqual(res["domain"], [(1, "=", 1)])
-
-    def test_product_assortment_view_with_black_list(self):
-        excluded_product = self.env.ref("product.product_product_7")
+    def test_assortment_products(self):
+        services = self.product_obj.search([("type", "=", "service")])
+        whitelisted = self.env.ref("product.product_product_7")
+        blacklisted = self.env.ref("product.product_product_2")
+        excluded_by_domain = self.env.ref("product.product_product_1")
         self.assortment.write(
             {
-                "blacklist_product_ids": [(4, excluded_product.id)],
-            }
-        )
-        res = self.assortment.show_products()
-        self.assertEqual(res["domain"], [("id", "not in", excluded_product.ids)])
-
-    def test_product_assortment_mixed_view(self):
-        included_product = self.env.ref("product.product_product_7")
-        excluded_product = self.env.ref("product.product_product_2")
-        self.assortment.write(
-            {
-                "whitelist_product_ids": [(4, included_product.id)],
-                "blacklist_product_ids": [(4, excluded_product.id)],
-            }
-        )
-        res = self.assortment.show_products()
-        self.assertEqual(res["domain"], [("id", "not in", excluded_product.ids)])
-
-    def test_record_count(self):
-        products = self.product_obj.search([])
-        self.assertEqual(self.assortment.record_count, len(products))
-
-        # reduce assortment to services products
-        domain = [("type", "=", "service")]
-        self.assortment.domain = domain
-
-        products = self.product_obj.search(domain)
-        domain = self.assortment._get_eval_domain()
-        products_filtered = self.product_obj.search(domain)
-        self.assortment.invalidate_recordset()
-        self.assertEqual(self.assortment.record_count, len(products_filtered))
-
-    def test_assortment_with_partner_domain(self):
-        assortment = self.filter_obj.with_context(product_assortment=True).create(
-            {
-                "name": "Test Assortment Partner domain",
-                "partner_domain": f"[('id', '=', '{self.partner.id}')]",
-                "partner_ids": [(4, self.partner2.id)],
-            }
-        )
-        self.assertEqual(assortment.all_partner_ids, self.partner + self.partner2)
-
-    def test_assortment_update_with_multiple_partner(self):
-        assortment = self.filter_obj.with_context(product_assortment=True).create(
-            {
-                "name": "Test Assortment multiple partner",
-                "partner_domain": "[('name', '=', 'Test partner updated')]",
-                "partner_ids": [(4, self.partner.id), (4, self.partner2.id)],
-            }
-        )
-        self.partner.name = "Test partner updated"
-        self.assertIn(assortment.id, self.partner.applied_assortment_ids.ids)
-        self.assertEqual(assortment.all_partner_ids, self.partner + self.partner2)
-
-    def test_assortment_applied_on_partner_create(self):
-        assortment = self.filter_obj.with_context(product_assortment=True).create(
-            {
-                "name": "Test Assortment partner create",
-                "partner_domain": "[('name', '=', 'Created partner')]",
-            }
-        )
-        partner = self.env["res.partner"].create({"name": "Created partner"})
-        self.assertIn(assortment, partner.applied_assortment_ids)
-
-    def test_assortment_with_black_list_product_domain(self):
-        excluded_product = self.env.ref("product.product_product_7")
-        assortment = self.filter_obj.with_context(product_assortment=True).create(
-            {
-                "name": "Test Assortment black product domain",
-                "domain": [],
-                "partner_ids": [(4, self.partner2.id)],
+                "domain": "[('type', '=', 'service')]",
+                "whitelist_product_ids": [Command.link(whitelisted.id)],
+                "blacklist_product_ids": [Command.link(blacklisted.id)],
                 "apply_black_list_product_domain": True,
-                "black_list_product_domain": [("id", "=", excluded_product.id)],
+                "black_list_product_domain": f"[('id', '=', {excluded_by_domain.id})]",
             }
         )
-        allowed_products = self.env["product.product"].search(
-            assortment._get_eval_domain()
+        expected = services - blacklisted - excluded_by_domain + whitelisted
+        action = self.assortment.show_products()
+        self.assertEqual(self.product_obj.search(action["domain"]), expected)
+        self.assertEqual(self.assortment.record_count, len(expected))
+
+    def test_regular_filters_unaffected(self):
+        regular_filter = self.env["ir.filters"].create(
+            {
+                "name": "Regular filter",
+                "model_id": "product.product",
+                "partner_ids": [Command.link(self.partner.id)],
+            }
         )
-        self.assertNotIn(excluded_product, allowed_products)
+        filter_ids = [f["id"] for f in self.filter_obj.get_filters("product.product")]
+        self.assertIn(regular_filter.id, filter_ids)
+        self.assertNotIn(self.assortment.id, filter_ids)
+        self.assertFalse(regular_filter.all_partner_ids)
+        self.assertFalse(regular_filter.record_count)
+
+    def test_partner_assortments(self):
+        action = self.partner2.action_define_product_assortment()
+        by_ref = (
+            self.env["ir.filters"]
+            .with_context(**action["context"])
+            .create(
+                {
+                    "name": "By reference",
+                    "partner_domain": "[('ref', '=', 'ASSORTMENT-REF')]",
+                }
+            )
+        )
+        by_function = self.filter_obj.create(
+            {
+                "name": "By job position",
+                "partner_domain": "[('function', '=', 'Buyer')]",
+                "active": False,
+            }
+        )
+        self.assertEqual(by_ref.model_id, "product.product")
+        self.assertEqual(self.env["ir.filters"].search(action["domain"]), by_ref)
+        self.assertEqual(by_ref.all_partner_ids, self.partner2)
+        # Assortments are saved before the partners are created, as in the UI
+        self.env.flush_all()
+        new_partner, address = self.env["res.partner"].create(
+            [
+                {"name": "New partner", "ref": "ASSORTMENT-REF"},
+                {"name": "Address", "parent_id": self.partner2.id, "type": "delivery"},
+            ]
+        )
+        self.assertEqual(new_partner.applied_assortment_ids, by_ref)
+        self.assertFalse(address.applied_assortment_ids)
+        self.partner.ref = "ASSORTMENT-REF"
+        self.assertEqual(self.partner.applied_assortment_ids, by_ref)
+        self.partner.ref = "OTHER-REF"
+        self.assertFalse(self.partner.applied_assortment_ids)
+        self.assertEqual(by_ref.all_partner_ids, self.partner2 + new_partner)
+        # Fields used only by an unarchived assortment are taken into account
+        by_function.active = True
+        self.partner.function = "Buyer"
+        self.assertEqual(self.partner.applied_assortment_ids, by_function)
+        by_function.unlink()
+        self.assertNotIn("function", self.filter_obj.get_partner_domain_fields())
