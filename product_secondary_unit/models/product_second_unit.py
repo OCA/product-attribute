@@ -47,6 +47,7 @@ class ProductSecondaryUnit(models.Model):
         string="Secondary Unit Factor",
         default=1.0,
         required=True,
+        min_display_digits=2,
     )
     active = fields.Boolean(
         default=True,
