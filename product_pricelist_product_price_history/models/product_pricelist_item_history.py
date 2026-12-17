@@ -9,17 +9,13 @@ class ProductPricelistItemHistory(models.Model):
     _description = "Pricelist Item Price History"
     _order = "change_date desc"
 
-    product_id = fields.Many2one(
-        "product.product", string="Product", readonly=True, required=True
-    )
-    pricelist_id = fields.Many2one(
-        "product.pricelist", string="Pricelist", readonly=True, required=True
-    )
+    product_id = fields.Many2one("product.product", readonly=True, required=True)
+    pricelist_id = fields.Many2one("product.pricelist", readonly=True, required=True)
     old_price = fields.Float(readonly=True)
     new_price = fields.Float(readonly=True)
     change_date = fields.Datetime(default=fields.Datetime.now, readonly=True)
     user_id = fields.Many2one(
-        "res.users", string="User", default=lambda self: self.env.user, readonly=True
+        "res.users", default=lambda self: self.env.user, readonly=True
     )
     active = fields.Boolean(default=True)
 

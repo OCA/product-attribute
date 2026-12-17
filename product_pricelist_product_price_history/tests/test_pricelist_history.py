@@ -1,6 +1,7 @@
 # Copyright 2026 APSL-Nagarro Antoni Marroig
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from odoo import Command
 from odoo.tests.common import TransactionCase
 
 
@@ -14,32 +15,24 @@ class TestPricelistHistorySimple(TransactionCase):
         cls.product_simple = cls.env["product.product"].create(
             {"name": "Simple Product", "lst_price": 10.0}
         )
+        cls.attribute = cls.env["product.attribute"].create(
+            {
+                "name": "Size",
+                "value_ids": [
+                    Command.create({"name": "S"}),
+                    Command.create({"name": "M"}),
+                ],
+            }
+        )
         cls.template_variants = cls.env["product.template"].create(
             {
                 "name": "Configurable Product",
                 "attribute_line_ids": [
-                    (
-                        0,
-                        0,
+                    Command.create(
                         {
-                            "attribute_id": cls.env.ref(
-                                "product.product_attribute_1"
-                            ).id,
-                            "value_ids": [
-                                (
-                                    6,
-                                    0,
-                                    [
-                                        cls.env.ref(
-                                            "product.product_attribute_value_1"
-                                        ).id,
-                                        cls.env.ref(
-                                            "product.product_attribute_value_2"
-                                        ).id,
-                                    ],
-                                )
-                            ],
-                        },
+                            "attribute_id": cls.attribute.id,
+                            "value_ids": [Command.set(cls.attribute.value_ids.ids)],
+                        }
                     )
                 ],
             }

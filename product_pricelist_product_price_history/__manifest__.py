@@ -3,7 +3,7 @@
 {
     "name": "Product Pricelist Product Price History",
     "summary": "Track product price history within pricelists",
-    "version": "18.0.1.1.0",
+    "version": "20.0.1.0.0",
     "category": "Product",
     "website": "https://github.com/OCA/product-attribute",
     "author": "APSL-Nagarro, Odoo Community Association (OCA)",
@@ -13,7 +13,7 @@
     "installable": True,
     "depends": ["sale", "product"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/product_pricelist_item_history_views.xml",
     ],
 }
