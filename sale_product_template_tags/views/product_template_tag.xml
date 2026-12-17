@@ -8,8 +8,8 @@
     <menuitem
         id="menu_product_template_tag"
         name="Tags"
-        parent="sale.prod_config_main"
+        parent="sale.product_menu_catalog"
         action="product.product_tag_action"
-        sequence="10"
+        sequence="35"
     />
 </odoo>
