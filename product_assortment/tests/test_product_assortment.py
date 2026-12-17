@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from psycopg2 import IntegrityError
 
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user
 from odoo.tools.misc import mute_logger
 
 
@@ -212,7 +212,7 @@ class TestProductAssortment(TransactionCase):
             {"is_assortment": True, "partner_ids": [(4, self.partner.id)]}
         )
         field = assortment._fields["partner_domain"]
-        assortment.env.cache.set(assortment, field, [])
+        field._update_cache(assortment, [])
         assortment._compute_all_partner_ids()
         self.assertEqual(assortment.all_partner_ids, assortment.partner_ids)
 
@@ -240,49 +240,26 @@ class TestProductAssortment(TransactionCase):
         self.assortment.write({"partner_ids": [(4, self.partner.id)]})
         self.assertTrue(True)
 
-    def test_ir_rule_compute_domain(self):
-        user_no_group = self.env["res.users"].create(
-            {
-                "name": "User No Group",
-                "login": "user_no_group",
-                "group_ids": [(6, 0, [self.env.ref("base.group_user").id])],
-            }
+    def test_assortment_access(self):
+        user_no_group = new_test_user(
+            self.env, login="user_no_group", groups="base.group_user"
         )
-        user_with_group = self.env["res.users"].create(
-            {
-                "name": "User With Group",
-                "login": "user_with_group",
-                "group_ids": [
-                    (
-                        6,
-                        0,
-                        [
-                            self.env.ref(
-                                "product_assortment.group_product_assortment_manager"
-                            ).id,
-                            self.env.ref("base.group_user").id,
-                        ],
-                    )
-                ],
-            }
+        user_with_group = new_test_user(
+            self.env,
+            login="user_with_group",
+            groups="base.group_user,"
+            "product_assortment.group_product_assortment_manager",
         )
-
-        # User without group
-        domain_no_group = (
-            self.env["ir.rule"].with_user(user_no_group)._compute_domain("ir.filters")
+        regular_filter = self.filter_obj.create(
+            {"name": "Regular filter", "model_id": "product.product", "domain": "[]"}
         )
-        has_extra_domain = any(
-            isinstance(leaf, tuple) and leaf[0] == "is_assortment" and leaf[2] is False
-            for leaf in domain_no_group
-        )
-        self.assertTrue(has_extra_domain)
-
-        # User with group
-        domain_with_group = (
-            self.env["ir.rule"].with_user(user_with_group)._compute_domain("ir.filters")
-        )
-        has_extra_domain = any(
-            isinstance(leaf, tuple) and leaf[0] == "is_assortment" and leaf[2] is False
-            for leaf in domain_with_group
-        )
-        self.assertFalse(has_extra_domain)
+        # User without group: assortments are hidden, other filters are not
+        filters = self.filter_obj.with_user(user_no_group).search([])
+        self.assertNotIn(self.assortment, filters)
+        self.assertIn(regular_filter, filters)
+        self.assertFalse(self.assortment.with_user(user_no_group).has_access("read"))
+        # User with group: assortments and other filters are visible
+        filters = self.filter_obj.with_user(user_with_group).search([])
+        self.assertIn(self.assortment, filters)
+        self.assertIn(regular_filter, filters)
+        self.assertTrue(self.assortment.with_user(user_with_group).has_access("write"))

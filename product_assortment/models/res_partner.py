@@ -36,9 +36,9 @@ class ResPartner(models.Model):
 
     def _update_partner_assortments(self):
         # Using sudo to contemplate evaluation of domains with restricted fields
-        self = self.sudo()
-        assortments = self.env["ir.filters"].search([("is_assortment", "=", True)])
-        for partner in self:
+        partners = self.sudo()
+        assortments = partners.env["ir.filters"].search([("is_assortment", "=", True)])
+        for partner in partners:
             # Use ids instead of record to improve performance (Remove in next versions)
             partner_assortment_ids = []
             for assortment in assortments:

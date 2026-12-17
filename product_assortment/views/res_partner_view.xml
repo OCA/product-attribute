@@ -9,7 +9,8 @@
                 <button
                     class="oe_stat_button"
                     name="action_define_product_assortment"
-                    icon="fa-pencil"
+                    icon="edit"
+                    icon_class="oi-filled"
                     type="object"
                     groups="product_assortment.group_product_assortment_manager"
                 >

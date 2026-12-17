@@ -4,9 +4,8 @@
 
 {
     "name": "Product Assortment",
-    "summary": """
-        Adds the ability to manage products assortment""",
-    "version": "19.0.1.0.0",
+    "summary": "Adds the ability to manage products assortment",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "development_status": "Production/Stable",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
@@ -15,6 +14,7 @@
     "data": [
         "data/ir_cron.xml",
         "security/product_assortment_security.xml",
+        "security/ir.access.csv",
         "views/product_assortment.xml",
         "views/res_partner_view.xml",
     ],

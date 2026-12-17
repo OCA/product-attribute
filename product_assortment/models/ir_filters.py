@@ -4,7 +4,6 @@
 
 from odoo import api, fields, models
 from odoo.fields import Domain
-from odoo.tools import ormcache
 from odoo.tools.safe_eval import datetime, safe_eval
 
 
@@ -75,7 +74,7 @@ class IrFilters(models.Model):
         return super().create(vals_list)
 
     @api.model
-    @ormcache()
+    @api.ormcache()
     def get_partner_domain_fields(self):
         field_set = set()
         for ir_filter in self.sudo().search([("is_assortment", "=", True)]):
@@ -157,12 +156,12 @@ class IrFilters(models.Model):
     def write(self, vals):
         res = super().write(vals)
         if "partner_ids" in vals or "partner_domain" in vals:
-            self.env.registry.clear_cache()
+            self.env.transaction.invalidate_ormcache()
         return res
 
     def show_products(self):
         self.ensure_one()
-        xmlid = "product.product_normal_action_sell"
+        xmlid = "product.product_variant_action"
         action = self.env["ir.actions.act_window"]._for_xml_id(xmlid)
         action.update(
             {
