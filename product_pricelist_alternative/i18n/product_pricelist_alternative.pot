@@ -104,9 +104,3 @@ msgstr ""
 #: model:ir.model.fields.selection,name:product_pricelist_alternative.selection__product_pricelist_item__alternative_pricelist_policy__use_lower_price
 msgid "Use lower price"
 msgstr ""
-
-#. module: product_pricelist_alternative
-#. odoo-python
-#: code:addons/product_pricelist_alternative/models/product_pricelist.py:0
-msgid "id"
-msgstr ""
