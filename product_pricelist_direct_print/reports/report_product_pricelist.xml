@@ -5,6 +5,10 @@
     <template id="report_product_pricelist_document">
         <t t-call="web.html_container">
             <t t-set="o" t-value="o.with_context(lang=o.lang)" />
+            <t
+                t-set="o"
+                t-value="o.with_context(product_prices=o._get_product_prices(o.get_products_to_print()))"
+            />
             <t t-set="pricelist" t-value="o.get_pricelist_to_print()" />
             <t t-set="company" t-value="pricelist.company_id or env.company" />
             <t t-call="web.external_layout">
@@ -53,8 +57,14 @@
                                 <th t-if="o.show_sale_price" class="text-end">
                                     <strong>Sale Price</strong>
                                 </th>
+                                <th t-if="o._show_untaxed_price()" class="text-end">
+                                    <strong>Untaxed Price</strong>
+                                </th>
                                 <th t-if="pricelist" class="text-end">
                                     <strong>List Price</strong>
+                                </th>
+                                <th t-if="o._show_taxed_price()" class="text-end">
+                                    <strong>Taxed Price</strong>
                                 </th>
                                 <th t-if="o.show_product_uom" class="text-end">
                                     <strong>UoM</strong>
@@ -98,9 +108,21 @@
                                             t-options="{'decimal_precision': 'Product Price'}"
                                         />
                                     </td>
+                                    <td t-if="o._show_untaxed_price()" class="text-end">
+                                        <strong
+                                            t-field="o.with_context(product=product).product_alternative_price"
+                                            t-options="{'decimal_precision': 'Product Price'}"
+                                        />
+                                    </td>
                                     <td t-if="pricelist" class="text-end">
                                         <strong
                                             t-field="o.with_context(product=product).product_price"
+                                            t-options="{'decimal_precision': 'Product Price'}"
+                                        />
+                                    </td>
+                                    <td t-if="o._show_taxed_price()" class="text-right">
+                                        <strong
+                                            t-field="o.with_context(product=product).product_alternative_price"
                                             t-options="{'decimal_precision': 'Product Price'}"
                                         />
                                     </td>
