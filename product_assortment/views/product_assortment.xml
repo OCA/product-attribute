@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <!-- Copyright 2021 ACSONE SA/NV
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
@@ -141,8 +141,8 @@
         />
     </record>
     <menuitem
-        name="Product Assortment"
         id="menu_product_assortments"
+        name="Product Assortment"
         action="actions_product_assortment_view"
         groups="product_assortment.group_product_assortment_manager"
         sequence="5"

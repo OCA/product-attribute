@@ -19,7 +19,7 @@
             name="ir_actions_server_id"
             ref="action_product_assortment_recompute_all_partners"
         />
-        <field name="interval_number">1</field>
+        <field name="interval_number" eval="1" />
         <field name="interval_type">days</field>
         <field name="active" eval="False" />
         <field
