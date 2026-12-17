@@ -20,7 +20,7 @@
                             name="%(product_state.action_open_state_products)d"
                             type="action"
                             class="oe_stat_button"
-                            icon="fa-cubes"
+                            icon="inventory_2"
                         >
                             <field
                                 name="products_count"
