@@ -172,3 +172,22 @@ class TestPricelistHistorySimple(TransactionCase):
         )
         self.assertEqual(len(history2), 1)
         self.assertEqual(history2.new_price, 50.0)
+
+    def test_07_print_labels_action(self):
+        """The Print Labels button opens the label wizard on the products"""
+        item = self.env["product.pricelist.item"].create(
+            {
+                "pricelist_id": self.pricelist.id,
+                "product_id": self.product_simple.id,
+                "fixed_price": 10.0,
+            }
+        )
+        item.write({"fixed_price": 15.0})
+        history = self.env["product.pricelist.item.history"].search(
+            [("product_id", "=", self.product_simple.id)]
+        )
+        action = history.action_open_label_layout()
+        self.assertEqual(action["res_model"], "product.label.layout")
+        self.assertEqual(
+            action["context"]["default_product_ids"], self.product_simple.ids
+        )
