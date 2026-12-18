@@ -101,7 +101,12 @@ class TestProductSecondaryUnit(TransactionCase):
         )
 
     def test_product_secondary_unit_name(self):
-        self.assertEqual(self.secondary_unit.sudo().display_name, "unit-700-0.7")
+        unit = self.secondary_unit.sudo()
+        self.assertEqual(unit.display_name, "unit-700-0.7")
+        unit.factor = 1.0
+        self.assertEqual(unit.display_name, "unit-700-1")
+        unit.factor = 1 / 2.25
+        self.assertEqual(unit.display_name, "unit-700-0.444444")
 
     def test_product_secondary_unit_search(self):
         args = [
