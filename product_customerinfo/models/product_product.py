@@ -79,10 +79,20 @@ class ProductProduct(models.Model):
                     prices[product.id] = product.uom_id._compute_price(
                         prices[product.id], uom
                     )
-                if currency:
-                    date = self.env.context.get("date", datetime.datetime.now())
-                    prices[product.id] = product.currency_id._convert(
-                        prices[product.id], currency, company, date
+                customerinfo = product._select_customerinfo(
+                    partner=self.env["res.partner"].browse(partner_id)
+                )
+                target_currency = currency or product.currency_id
+                conversion_date = (
+                    date or self.env.context.get("date") or datetime.datetime.now()
+                )
+                if currency or customerinfo.currency_id != target_currency:
+                    prices[product.id] = customerinfo.currency_id._convert(
+                        prices[product.id],
+                        target_currency,
+                        company or self.env.company,
+                        conversion_date,
+                        round=bool(currency),
                     )
             return prices
         return super()._price_compute(price_type, uom, currency, company, date=date)

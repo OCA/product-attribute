@@ -239,3 +239,34 @@ class TestProductSupplierinfoForCustomer(BaseCommon):
             self.product, 1, partner=child_customer
         )
         self.assertEqual(price, 100.0, "Error: Price not found for child customer")
+
+    def test_customerinfo_currency_conversion(self):
+        currency = self.env.ref("base.EUR")
+        currency.active = True
+        self.product.company_id = self.company
+
+        self.env["res.currency.rate"].create(
+            {
+                "currency_id": currency.id,
+                "company_id": self.company.id,
+                "name": "2099-01-01",
+                "rate": 1.25,
+            }
+        )
+        self.customerinfo.write(
+            {
+                "price": 5.0,
+                "currency_id": currency.id,
+                "discount": 0.0,
+            }
+        )
+        self.pricelist_item.write({"base": "partner", "compute_price": "formula"})
+        product = self.product.with_context(partner_id=self.customer.id)
+        price = self.pricelist_item._compute_base_price(
+            product,
+            1,
+            product.uom_id,
+            Datetime.to_datetime("2099-01-01"),
+            currency,
+        )
+        self.assertAlmostEqual(price, 5.0, places=2)
