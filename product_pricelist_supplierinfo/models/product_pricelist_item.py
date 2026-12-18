@@ -32,12 +32,14 @@ class ProductPricelistItem(models.Model):
         help="Based on supplierinfo price without sale margin applied"
     )
 
-    def _compute_price(self, product, quantity, uom, date, currency=None, **kwargs):
+    def _compute_price(
+        self, product, quantity, uom, date=None, currency=None, **kwargs
+    ):
         result = super()._compute_price(
-            product, quantity, uom, date, currency, **kwargs
+            product, quantity, uom, date=date, currency=currency, **kwargs
         )
         context = self.env.context
-        if self.compute_price == "formula" and self.base == "supplierinfo":
+        if self.compute_price == "markup" and self.base == "supplierinfo":
             result = product.sudo()._get_supplierinfo_pricelist_price(
                 self,
                 date=date or context.get("date", fields.Date.context_today(self)),
@@ -50,7 +52,7 @@ class ProductPricelistItem(models.Model):
             if result and self.no_supplierinfo_discount:
                 if not product.is_product_variant:
                     product = product.product_variant_id
-                seller = (
+                seller_info = (
                     product.sudo()
                     .with_context(override_min_qty=self.no_supplierinfo_min_quantity)
                     ._select_seller(
@@ -63,8 +65,8 @@ class ProductPricelistItem(models.Model):
                         ),
                     )
                 )
-                if seller and seller.product_uom_id != product.uom_id:
-                    result = seller.product_uom_id._compute_price(
+                if seller_info and seller_info["uom_id"] != product.uom_id:
+                    result = seller_info["uom_id"]._compute_price(
                         result, product.uom_id
                     )
         return result

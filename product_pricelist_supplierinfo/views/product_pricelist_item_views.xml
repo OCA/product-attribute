@@ -8,17 +8,20 @@
             <xpath expr="//field[@name='price_max_margin']/.." position="after">
                 <field
                     name="no_supplierinfo_min_quantity"
-                    invisible="base != 'supplierinfo'"
+                    invisible="compute_price != 'markup' or base != 'supplierinfo'"
                 />
                 <field
                     name="no_supplierinfo_discount"
-                    invisible="base != 'supplierinfo'"
+                    invisible="compute_price != 'markup' or base != 'supplierinfo'"
                 />
                 <field
                     name="ignore_supplierinfo_margin"
-                    invisible="base != 'supplierinfo'"
+                    invisible="compute_price != 'markup' or base != 'supplierinfo'"
                 />
-                <field name="filter_supplier_id" invisible="base != 'supplierinfo'" />
+                <field
+                    name="filter_supplier_id"
+                    invisible="compute_price != 'markup' or base != 'supplierinfo'"
+                />
             </xpath>
         </field>
     </record>
