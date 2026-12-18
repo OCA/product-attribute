@@ -104,6 +104,7 @@ Contributors
 
   - Carlos Roca
   - Sergio Teruel
+  - Carlos Dauden
 
 Maintainers
 -----------
