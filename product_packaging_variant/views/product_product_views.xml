@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright 2026 Camptocamp SA (https://www.camptocamp.com).
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="product_normal_form_view" model="ir.ui.view">
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product_packaging.product_normal_form_view" />
+        <field name="arch" type="xml">
+            <!-- Show the product's packagings and the variant's own, as in Odoo 19.3+ -->
+            <field name="uom_ids" position="after">
+                <field
+                    name="shared_uom_ids"
+                    widget="many2many_uom_tags"
+                    options="{'on_tag_click': 'open_form'}"
+                    groups="uom.group_uom"
+                    invisible="product_variant_count == 1"
+                    context="{'product_id': id}"
+                />
+                <field
+                    name="extra_uom_ids"
+                    widget="many2many_uom_tags"
+                    options="{'on_tag_click': 'open_form'}"
+                    groups="uom.group_uom"
+                    readonly="1"
+                    invisible="product_variant_count == 1"
+                    context="{'product_id': id}"
+                />
+            </field>
+        </field>
+    </record>
+
+    <record id="product_variant_easy_edit_view" model="ir.ui.view">
+        <field name="model">product.product</field>
+        <field
+            name="inherit_id"
+            ref="product_packaging.product_variant_easy_edit_view"
+        />
+        <field name="arch" type="xml">
+            <!-- Show the product's packagings and the variant's own, as in Odoo 19.3+ -->
+            <field name="uom_ids" position="after">
+                <field
+                    name="shared_uom_ids"
+                    widget="many2many_uom_tags"
+                    options="{'on_tag_click': 'open_form'}"
+                    groups="uom.group_uom"
+                    invisible="product_variant_count == 1"
+                    context="{'product_id': id}"
+                />
+                <field
+                    name="extra_uom_ids"
+                    widget="many2many_uom_tags"
+                    options="{'on_tag_click': 'open_form'}"
+                    groups="uom.group_uom"
+                    readonly="1"
+                    invisible="product_variant_count == 1"
+                    context="{'product_id': id}"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
