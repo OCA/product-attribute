@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 ACSONE SA/NV
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="product_variant_easy_edit_view" model="ir.ui.view">
+        <field name="name">product.product.view.form.easy</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view" />
+        <field name="arch" type="xml">
+            <group name="codes" position="after">
+                <group name="catalog_state" string="Catalog State">
+                    <field name="catalog_state" widget="radio" />
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_product_search_view">
+        <field name="name">product.product.view.search</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_search_form_view" />
+        <field name="arch" type="xml">
+            <field name="all_product_tag_ids" position="after">
+                <field name="catalog_state" />
+            </field>
+            <filter name="categ_id" position="after">
+                <filter
+                    string="Product Catalog State"
+                    name="catalog_state"
+                    context="{'group_by':'catalog_state'}"
+                />
+            </filter>
+        </field>
+    </record>
+
+    <record id="product_product_tree_view" model="ir.ui.view">
+        <field name="name">product.product.list</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view" />
+        <field name="arch" type="xml">
+            <field name="active" position="after">
+                <field name="catalog_state" readonly="1" />
+            </field>
+        </field>
+    </record>
+</odoo>
