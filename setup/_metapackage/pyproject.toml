@@ -1,10 +1,11 @@
 [project]
 name = "odoo-addons-oca-product-attribute"
-version = "19.0.20261210.1"
+version = "19.0.20261218.0"
 dependencies = [
     "odoo-addon-product_assortment==19.0.*",
     "odoo-addon-product_attribute_archive==19.0.*",
     "odoo-addon-product_attribute_value_avoid_auto_fill==19.0.*",
+    "odoo-addon-product_catalog_stock==19.0.*",
     "odoo-addon-product_category_active==19.0.*",
     "odoo-addon-product_category_code==19.0.*",
     "odoo-addon-product_category_product_link==19.0.*",
