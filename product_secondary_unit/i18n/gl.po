@@ -6,14 +6,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
+"Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"Language: gl\n"
-"PO-Revision-Date: 2026-12-15 20:47+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: product_secondary_unit
@@ -82,8 +82,8 @@ msgid ""
 "want to put the real time (e.g. 4 hours) to allow employee scheduling. If "
 "'secondary unit priority', the factor is only used to estimate the primary "
 "unit from the secondary one (like 'dependent'), but the secondary unit is "
-"never itself recomputed back from the primary one (like 'independent') - for"
-" example counting pieces of a product sold by weight, where the real weight "
+"never itself recomputed back from the primary one (like 'independent') - for "
+"example counting pieces of a product sold by weight, where the real weight "
 "of each piece varies but the piece count must stay exact."
 msgstr ""
 "Se o tipo de dependencia é 'dependente', o factor utilízase para calcular a "
@@ -153,6 +153,15 @@ msgid "Product Variant"
 msgstr "Variante de produto"
 
 #. module: product_secondary_unit
+#. odoo-python
+#: code:addons/product_secondary_unit/models/product_template.py:0
+msgid ""
+"Product variants have distinct secondary units:\n"
+"{secondary_uom}\n"
+"All variants will be written with the new secondary unit."
+msgstr ""
+
+#. module: product_secondary_unit
 #: model:ir.model.fields,field_description:product_secondary_unit.field_product_secondary_unit_mixin__secondary_uom_id
 #, fuzzy
 msgid "Second unit"
@@ -184,3 +193,9 @@ msgstr "Segunda unidade de medida"
 #, fuzzy
 msgid "Secondary unit priority"
 msgstr "Prioridade da unidade secundaria"
+
+#. module: product_secondary_unit
+#. odoo-python
+#: code:addons/product_secondary_unit/models/product_template.py:0
+msgid "Warning"
+msgstr ""

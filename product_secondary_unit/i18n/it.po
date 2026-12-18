@@ -135,6 +135,15 @@ msgid "Product Variant"
 msgstr "Variante prodotto"
 
 #. module: product_secondary_unit
+#. odoo-python
+#: code:addons/product_secondary_unit/models/product_template.py:0
+msgid ""
+"Product variants have distinct secondary units:\n"
+"{secondary_uom}\n"
+"All variants will be written with the new secondary unit."
+msgstr ""
+
+#. module: product_secondary_unit
 #: model:ir.model.fields,field_description:product_secondary_unit.field_product_secondary_unit_mixin__secondary_uom_id
 msgid "Second unit"
 msgstr "Seconda unità"
@@ -161,6 +170,12 @@ msgstr "Unità di misura secondaria"
 #: model:ir.model.fields.selection,name:product_secondary_unit.selection__product_secondary_unit__dependency_type__secondary_priority
 msgid "Secondary unit priority"
 msgstr "Priorità unità secondaria"
+
+#. module: product_secondary_unit
+#. odoo-python
+#: code:addons/product_secondary_unit/models/product_template.py:0
+msgid "Warning"
+msgstr ""
 
 #~ msgid ""
 #~ "If dependency type is 'dependent' the factor is used to compute quantity "

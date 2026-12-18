@@ -80,8 +80,8 @@ msgstr ""
 "Če je vrsta odvisnosti ‘dependent’, se faktor uporabi za izračun količine v "
 "osnovni enoti in obratno. Če je ‘independent’, osnovna in sekundarna enota "
 "nista povezani – na primer, če storitev prodajate po paketu (1 enota) in "
-"želite določiti dejanski čas (npr. 4 ure) za načrtovanje zaposlenih. Če je ‘"
-"secondary unit priority’, se faktor uporabi le za oceno osnovne enote iz "
+"želite določiti dejanski čas (npr. 4 ure) za načrtovanje zaposlenih. Če je "
+"‘secondary unit priority’, se faktor uporabi le za oceno osnovne enote iz "
 "sekundarne (kot pri ‘dependent’), sekundarna enota pa se nikoli ne izračuna "
 "nazaj iz osnovne (kot pri ‘independent’) – na primer štetje kosov izdelka, "
 "prodanega po teži, kjer se dejanska teža vsakega kosa razlikuje, število "
@@ -134,6 +134,15 @@ msgid "Product Variant"
 msgstr "Različica proizvoda"
 
 #. module: product_secondary_unit
+#. odoo-python
+#: code:addons/product_secondary_unit/models/product_template.py:0
+msgid ""
+"Product variants have distinct secondary units:\n"
+"{secondary_uom}\n"
+"All variants will be written with the new secondary unit."
+msgstr ""
+
+#. module: product_secondary_unit
 #: model:ir.model.fields,field_description:product_secondary_unit.field_product_secondary_unit_mixin__secondary_uom_id
 msgid "Second unit"
 msgstr "Druga enota"
@@ -160,6 +169,12 @@ msgstr "Sekundarna enota mere"
 #: model:ir.model.fields.selection,name:product_secondary_unit.selection__product_secondary_unit__dependency_type__secondary_priority
 msgid "Secondary unit priority"
 msgstr "Prioriteta sekundarne enote"
+
+#. module: product_secondary_unit
+#. odoo-python
+#: code:addons/product_secondary_unit/models/product_template.py:0
+msgid "Warning"
+msgstr ""
 
 #~ msgid ""
 #~ "If dependency type is 'dependent' the factor is used to compute quantity "
