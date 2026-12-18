@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
 
 
+from contextlib import nullcontext
 from unittest.mock import patch
 
 from odoo.addons.base.tests.common import BaseCommon
@@ -30,6 +31,17 @@ class TestProductLogisticsUom(BaseCommon):
         cls.product_template = cls.env["product.template"].create(
             {"name": "Test Product Template"}
         )
+
+    def _patch_calc_volume(self, value):
+        """Pin product_dimension's computed volume, when it is installed.
+
+        product_dimension recomputes the volume from the dimensions; without
+        it there is nothing to pin.
+        """
+        template_cls = type(self.env["product.template"])
+        if not hasattr(template_cls, "_calc_volume"):
+            return nullcontext()
+        return patch.object(template_cls, "_calc_volume", return_value=value)
 
     def test_product_volume(self):
         self.product.volume_uom_id = self.volume_uom_l
@@ -67,17 +79,11 @@ class TestProductLogisticsUom(BaseCommon):
         template = self.product.product_tmpl_id
         template.volume_uom_id = self.volume_uom_l
         # Volume calculation from product_dimension module has compatibility issue.
-        with patch(
-            "odoo.addons.product_dimension.models.product_template.ProductTemplate._calc_volume",
-            return_value=1,
-        ):
+        with self._patch_calc_volume(1):
             template.volume = 1
             self.assertEqual(template.product_volume, 1000)
 
-        with patch(
-            "odoo.addons.product_dimension.models.product_template.ProductTemplate._calc_volume",
-            return_value=0.01,
-        ):
+        with self._patch_calc_volume(0.01):
             template.product_volume = 10
             self.assertEqual(template.volume, 0.01)
         template.volume_uom_id = self.volume_uom_m3
@@ -126,10 +132,7 @@ class TestProductLogisticsUom(BaseCommon):
         self.assertFalse(template.show_weight_uom_warning)  # for coverage
         variant.unlink()
         # Volume calculation from product_dimension module has compatibility issue.
-        with patch(
-            "odoo.addons.product_dimension.models.product_template.ProductTemplate._calc_volume",
-            return_value=10.0,
-        ):
+        with self._patch_calc_volume(10.0):
             self.assertEqual(template.volume, 10.0)
         self.assertEqual(template.weight, 10.0)
         self.assertEqual(template.product_volume, 10.0)
@@ -159,3 +162,19 @@ class TestProductLogisticsUom(BaseCommon):
         )
         product_template.write({"weight": 12.0, "volume_uom_id": self.weigh_uom_kg.id})
         self.assertEqual(product_template.product_variant_ids.product_weight, 12.0)
+
+    def test_template_create(self):
+        """Volume and weight given when creating a template reach its variant."""
+        template = self.env["product.template"].create(
+            {
+                "name": "Template",
+                "volume_uom_id": self.volume_uom_l.id,
+                "product_volume": 10,
+                "weight_uom_id": self.weigh_uom_g.id,
+                "product_weight": 10,
+            }
+        )
+        self.assertEqual(template.product_volume, 10)
+        self.assertEqual(template.product_weight, 10)
+        self.assertAlmostEqual(template.product_variant_ids.volume, 0.01)
+        self.assertAlmostEqual(template.product_variant_ids.weight, 0.01)

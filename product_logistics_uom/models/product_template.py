@@ -65,6 +65,15 @@ class ProductTemplate(models.Model):
         compute="_compute_show_weight_uom_warning",
     )
 
+    def _get_related_fields_variant_template(self):
+        # Core's create() writes these again once the first variant exists,
+        # so that a volume or weight given in the product's own unit at
+        # creation reaches the variant through the inverse.
+        return super()._get_related_fields_variant_template() + [
+            "product_volume",
+            "product_weight",
+        ]
+
     @api.model
     def _get_volume_uom_id_from_ir_config_parameter(self):
         get_param = self.env["ir.config_parameter"].sudo().get_param
