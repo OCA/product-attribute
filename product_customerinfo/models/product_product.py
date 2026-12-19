@@ -4,7 +4,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 import datetime
 
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.fields import Domain
 
 
@@ -50,7 +50,14 @@ class ProductProduct(models.Model):
         price = customerinfo.price
         if self.env.context.get("include_customerinfo_discount") and price:
             price = price - (price * (customerinfo.discount / 100))
-        return price
+        # callers treat the result like list_price, in the product currency
+        return customerinfo.currency_id._convert(
+            price,
+            self.currency_id,
+            self.env.company,
+            self.env.context.get("date") or fields.Date.context_today(self),
+            round=False,
+        )
 
     def _price_compute(
         self, price_type, uom=False, currency=False, company=None, date=False
