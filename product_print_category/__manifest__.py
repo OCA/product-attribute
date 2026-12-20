@@ -18,10 +18,7 @@
     "La Louve, "
     "Coop IT Easy SC, "
     "Odoo Community Association (OCA)",
-    "depends": [
-        "sale_management",
-        "product",
-    ],
+    "depends": ["product_usability"],
     "demo": [
         "demo/qweb_template.xml",
         "demo/product_print_category.xml",
