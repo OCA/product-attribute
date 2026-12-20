@@ -18,28 +18,37 @@ msgstr ""
 
 #. module: product_supplierinfo_standard_price
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "Diff"
-msgstr "Differenza"
+msgid "Apply"
+msgstr ""
 
 #. module: product_supplierinfo_standard_price
-#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__diff_supplierinfo_product_standard_price
-#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__diff_supplierinfo_product_standard_price
-msgid "Diff Supplierinfo Product Standard Price"
-msgstr "Differenza prezzo standard prodotto informazioni fornitore"
+#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+msgid "Apply this cost to the product"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_customerinfo__diff_supplierinfo_product_standard_price
+#: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_supplierinfo__diff_supplierinfo_product_standard_price
+msgid ""
+"Difference between the cost of this supplierinfo and the cost of the product"
+msgstr ""
 
 #. module: product_supplierinfo_standard_price
 #: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_customerinfo__product_standard_price
 #: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_supplierinfo__product_standard_price
 msgid ""
-"In Standard Price & AVCO: value of the product (automatically computed in AVCO).\n"
-"        In FIFO: value of the next unit that will leave the stock (automatically computed).\n"
-"        Used to value the product when the purchase cost is not known (e.g. inventory adjustment).\n"
+"In Standard Price & AVCO: value of the product (automatically computed in "
+"AVCO).\n"
+"        In FIFO: value of the next unit that will leave the stock "
+"(automatically computed).\n"
+"        Used to value the product when the purchase cost is not known (e.g. "
+"inventory adjustment).\n"
 "        Used to compute margins on sale orders."
 msgstr ""
 "Nei prezzi standard & costi medi: valore del prodotto (calcolato "
 "automaticamente nei costi medi).\n"
-"        In FIFO: valore dell'unità successiva che lascerà il magazzino ("
-"calcolato automaticamente).\n"
+"        In FIFO: valore dell'unità successiva che lascerà il magazzino "
+"(calcolato automaticamente).\n"
 "        Utilizzato per valutare il prodotto quando il costo di acquisto non "
 "è noto (es. rettifiche di inventario).\n"
 "        Utilizzato per calcolare i margini negli ordini di vendita."
@@ -50,11 +59,6 @@ msgstr ""
 #, python-format
 msgid "New standard price for %s"
 msgstr "Nuovo prezzo standard per %s"
-
-#. module: product_supplierinfo_standard_price
-#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "New Price"
-msgstr "Nuovo prezzo"
 
 #. module: product_supplierinfo_standard_price
 #. odoo-python
@@ -70,11 +74,6 @@ msgid "Product actual standard price"
 msgstr "Prezzo attuale standard prodotto"
 
 #. module: product_supplierinfo_standard_price
-#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "Product price"
-msgstr "Prezzo prodotto"
-
-#. module: product_supplierinfo_standard_price
 #: model:ir.model,name:product_supplierinfo_standard_price.model_product_supplierinfo
 msgid "Supplier Pricelist"
 msgstr "Listino prezzi fornitore"
@@ -82,15 +81,32 @@ msgstr "Listino prezzi fornitore"
 #. module: product_supplierinfo_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__theoritical_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__theoritical_standard_price
-msgid "Supplier info price with discount"
-msgstr "Informazioni prezzo fornitore con sconto"
+msgid "Theoritical Cost"
+msgstr ""
 
 #. module: product_supplierinfo_standard_price
-#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "Use this price for product standard price"
-msgstr "Utilizzare questo prezzo per il prezzo standard prodotto"
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__diff_supplierinfo_product_standard_price
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__diff_supplierinfo_product_standard_price
+msgid "current cost difference"
+msgstr ""
 
-#. module: product_supplierinfo_standard_price
-#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "Use this price 🎯"
-msgstr "Usa questo prezzo 🎯"
+#~ msgid "Diff"
+#~ msgstr "Differenza"
+
+#~ msgid "Diff Supplierinfo Product Standard Price"
+#~ msgstr "Differenza prezzo standard prodotto informazioni fornitore"
+
+#~ msgid "New Price"
+#~ msgstr "Nuovo prezzo"
+
+#~ msgid "Product price"
+#~ msgstr "Prezzo prodotto"
+
+#~ msgid "Supplier info price with discount"
+#~ msgstr "Informazioni prezzo fornitore con sconto"
+
+#~ msgid "Use this price for product standard price"
+#~ msgstr "Utilizzare questo prezzo per il prezzo standard prodotto"
+
+#~ msgid "Use this price 🎯"
+#~ msgstr "Usa questo prezzo 🎯"

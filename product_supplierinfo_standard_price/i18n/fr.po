@@ -18,13 +18,19 @@ msgstr ""
 
 #. module: product_supplierinfo_standard_price
 #: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "Diff"
+msgid "Apply"
 msgstr ""
 
 #. module: product_supplierinfo_standard_price
-#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__diff_supplierinfo_product_standard_price
-#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__diff_supplierinfo_product_standard_price
-msgid "Diff Supplierinfo Product Standard Price"
+#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
+msgid "Apply this cost to the product"
+msgstr ""
+
+#. module: product_supplierinfo_standard_price
+#: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_customerinfo__diff_supplierinfo_product_standard_price
+#: model:ir.model.fields,help:product_supplierinfo_standard_price.field_product_supplierinfo__diff_supplierinfo_product_standard_price
+msgid ""
+"Difference between the cost of this supplierinfo and the cost of the product"
 msgstr ""
 
 #. module: product_supplierinfo_standard_price
@@ -48,11 +54,6 @@ msgid "New standard price for %s"
 msgstr "Nouveau coût pour %s"
 
 #. module: product_supplierinfo_standard_price
-#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "New Price"
-msgstr "Nouveau Prix"
-
-#. module: product_supplierinfo_standard_price
 #. odoo-python
 #: code:addons/product_supplierinfo_standard_price/models/product_supplierinfo.py:0
 #, python-format
@@ -66,11 +67,6 @@ msgid "Product actual standard price"
 msgstr "Actuel coût"
 
 #. module: product_supplierinfo_standard_price
-#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "Product price"
-msgstr "Prix de l'article"
-
-#. module: product_supplierinfo_standard_price
 #: model:ir.model,name:product_supplierinfo_standard_price.model_product_supplierinfo
 msgid "Supplier Pricelist"
 msgstr "Liste de prix du fournisseur"
@@ -78,15 +74,23 @@ msgstr "Liste de prix du fournisseur"
 #. module: product_supplierinfo_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__theoritical_standard_price
 #: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__theoritical_standard_price
-msgid "Supplier info price with discount"
+msgid "Theoritical Cost"
 msgstr ""
 
 #. module: product_supplierinfo_standard_price
-#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "Use this price for product standard price"
-msgstr "Utiliser ce montant pour le coût de l'article"
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_customerinfo__diff_supplierinfo_product_standard_price
+#: model:ir.model.fields,field_description:product_supplierinfo_standard_price.field_product_supplierinfo__diff_supplierinfo_product_standard_price
+msgid "current cost difference"
+msgstr ""
 
-#. module: product_supplierinfo_standard_price
-#: model_terms:ir.ui.view,arch_db:product_supplierinfo_standard_price.view_product_supplierinfo_tree
-msgid "Use this price 🎯"
-msgstr "Utiliser ce prix 🎯"
+#~ msgid "New Price"
+#~ msgstr "Nouveau Prix"
+
+#~ msgid "Product price"
+#~ msgstr "Prix de l'article"
+
+#~ msgid "Use this price for product standard price"
+#~ msgstr "Utiliser ce montant pour le coût de l'article"
+
+#~ msgid "Use this price 🎯"
+#~ msgstr "Utiliser ce prix 🎯"
