@@ -116,7 +116,7 @@ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
     <menuitem
         id="menu_product_print_category"
-        parent="sale.product_menu_catalog"
+        parent="product_usability.menu_configuration"
         sequence="110"
         action="action_product_print_category"
     />

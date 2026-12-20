@@ -1,4 +1,4 @@
-* Go to "Sales" > "Products" > "Print Categories"
+* Go to "Product > Configuration > Print Categories"
 * Choose between "Print Obsolete Products" or "Print All Products"
 
 .. figure:: ../static/description/product_print_wizard_form.png
