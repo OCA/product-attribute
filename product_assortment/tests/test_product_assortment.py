@@ -84,7 +84,10 @@ class TestProductAssortment(TransactionCase):
         search_domain = self.partner.action_define_product_assortment()["domain"]
         self.assertEqual(
             search_domain,
-            [("partner_ids", "in", [self.partner.id]), ("is_assortment", "=", True)],
+            [
+                ("all_partner_ids", "in", [self.partner.id]),
+                ("is_assortment", "=", True),
+            ],
         )
 
     def test_product_assortment_view(self):
@@ -115,6 +118,21 @@ class TestProductAssortment(TransactionCase):
         res = self.assortment.show_products()
         self.assertEqual(res["domain"], [("id", "not in", excluded_product.ids)])
 
+    def test_product_assortment_filter_combination(self):
+        """Combine a whitelisted and a blacklisted product in order
+        to validate the combination of both filters. The result should be a
+        simple domain with the excluded product.
+        """
+        # Add a default no product filter to the assortment
+        self.assortment.write({"domain": [("id", "=", 0)]})
+        included_product = self.env.ref("product.product_product_7")
+        self.assortment.write({"whitelist_product_ids": [(4, included_product.id)]})
+        excluded_product = self.env.ref("product.product_product_2")
+        self.assortment.write({"blacklist_product_ids": [(4, excluded_product.id)]})
+        res = self.assortment.show_products()
+        self.assertIn(("id", "not in", [excluded_product.id]), res["domain"])
+        self.assertIn(("id", "in", [included_product.id]), res["domain"])
+
     def test_record_count(self):
         products = self.product_obj.search([])
         self.assertEqual(self.assortment.record_count, len(products))
@@ -139,6 +157,17 @@ class TestProductAssortment(TransactionCase):
         )
         self.assertEqual(assortment.all_partner_ids, self.partner + self.partner2)
 
+    def test_assortment_without_partner_domain(self):
+        """An empty partner domain does not apply the assortment to all partners."""
+        assortment = self.filter_obj.with_context(product_assortment=True).create(
+            {
+                "name": "Test Assortment without partner domain",
+                "partner_ids": [(4, self.partner2.id)],
+            }
+        )
+        self.assertEqual(assortment.partner_domain, "[]")
+        self.assertEqual(assortment.all_partner_ids, self.partner2)
+
     def test_assortment_update_with_multiple_partner(self):
         assortment = self.filter_obj.with_context(product_assortment=True).create(
             {
@@ -158,6 +187,8 @@ class TestProductAssortment(TransactionCase):
                 "partner_domain": "[('name', '=', 'Created partner')]",
             }
         )
+        # In the UI, the assortment is saved in an earlier request.
+        self.env.flush_all()
         partner = self.env["res.partner"].create({"name": "Created partner"})
         self.assertIn(assortment, partner.applied_assortment_ids)
 
