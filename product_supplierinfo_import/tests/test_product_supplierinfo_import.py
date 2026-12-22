@@ -316,3 +316,13 @@ class TestProductSupplierinfoImportByBarcode(TestProductSupplierinfoImportCommon
             }
         )
         self.assertEqual(len(product_gazpacho.seller_ids), 1)
+
+    def test_skip_template_with_missing_sheet(self):
+        self.import_template_1.sheet_number = 2
+        wizard = self._import_supplierinfo_file(
+            "data/test_supplier_drinks_complex_sheet.xlsx",
+            self.supplier_2,
+        )
+        self.assertEqual(wizard.template_id, self.import_template_2)
+        wizard.action_import_file()
+        self.assertAlmostEqual(self.prod_horchata.seller_ids.price, 11.09)
