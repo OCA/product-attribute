@@ -73,12 +73,7 @@ class ProductSupplierInfoImport(models.TransientModel):
         header_values = []
         for template, header in template_headers:
             if template.sheet_number - 1 >= workbook.nsheets:
-                raise UserError(
-                    self.env._(
-                        f"Sheet number {template.sheet_number} is out of range. "
-                        f"The workbook only has {workbook.nsheets} sheets."
-                    )
-                )
+                continue
             sheet = workbook.sheet_by_index(template.sheet_number - 1)
             header_values = self._parse_header(sheet.row_values(template.header_offset))
             if set(header_values) == header:
