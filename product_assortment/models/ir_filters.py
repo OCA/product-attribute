@@ -1,5 +1,5 @@
 # Copyright 2021 ACSONE SA/NV
-# Copyright 2023 Tecnativa - Carlos Dauden
+# Copyright 2023-2026 Tecnativa - Carlos Dauden
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
@@ -161,7 +161,19 @@ class IrFilters(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
-        if "partner_ids" in vals or "partner_domain" in vals:
+        if (
+            "partner_ids" in vals
+            or "partner_domain" in vals
+            or "is_assortment" in vals
+            or ("active" in vals and self.filtered("is_assortment"))
+        ):
+            self.env.registry.clear_cache()
+        return res
+
+    def unlink(self):
+        has_assortments = bool(self.filtered("is_assortment"))
+        res = super().unlink()
+        if has_assortments:
             self.env.registry.clear_cache()
         return res
 
