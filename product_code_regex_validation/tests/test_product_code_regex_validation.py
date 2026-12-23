@@ -64,3 +64,18 @@ class TestProductCodeRegExValidation(TransactionCase):
         """A clear error is raised when the regular expression is not valid"""
         with self.assertRaisesRegex(ValidationError, "is not valid"):
             self.category.product_code_regex_validation = "A[0-9"
+
+    def test_07_no_regex_and_products_without_code(self):
+        """Products without code are ignored, and clearing the regex disables the
+        check"""
+        self.product_obj.create(
+            {
+                "name": "Test Product 3",
+                "categ_id": self.category.id,
+                "default_code": False,
+            }
+        )
+        self.category.product_code_regex_validation = "B[0-9]"
+        self.category.product_code_regex_validation = False
+        self.product.default_code = "Z99"
+        self.assertEqual(self.product.default_code, "Z99")
