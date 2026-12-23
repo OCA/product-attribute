@@ -185,3 +185,33 @@ class TestProductTemplateAttributeValue(TransactionCase):
             variant_names,
             "Variant name extension not correct",
         )
+
+    def test_display_no_variant_attribute(self):
+        warranty = self.product_attr_obj.create(
+            {
+                "name": "Warranty",
+                "create_variant": "no_variant",
+                "display_attribute_name": True,
+            }
+        )
+        warranty_1 = self.product_attr_value_obj.create(
+            {"name": "1 year", "attribute_id": warranty.id, "sequence": 1}
+        )
+        warranty_2 = self.product_attr_value_obj.create(
+            {"name": "2 years", "attribute_id": warranty.id, "sequence": 2}
+        )
+        warranty_line = self.env["product.template.attribute.line"].create(
+            {
+                "product_tmpl_id": self.computer.id,
+                "attribute_id": warranty.id,
+                "value_ids": [(6, 0, [warranty_1.id, warranty_2.id])],
+                "sequence": 5,
+            }
+        )
+        ptavs = (
+            self.computer_hdd_attribute_lines.product_template_value_ids[0]
+            | warranty_line.product_template_value_ids[0]
+        )
+        self.assertEqual(ptavs._get_combination_name(), "1 To")
+        warranty.display_no_variant_attribute = True
+        self.assertEqual(ptavs._get_combination_name(), "1 To, Warranty: 1 year")
