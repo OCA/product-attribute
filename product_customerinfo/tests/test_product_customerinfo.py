@@ -239,3 +239,32 @@ class TestProductSupplierinfoForCustomer(BaseCommon):
             self.product, 1, partner=child_customer
         )
         self.assertEqual(price, 100.0, "Error: Price not found for child customer")
+
+    def test_customerinfo_price_in_pricelist_currency(self):
+        eur = self.env.ref("base.EUR")
+        eur.active = True
+        self.env["res.currency.rate"].create(
+            {"currency_id": eur.id, "rate": 2.0, "company_id": self.company.id}
+        )
+        self.customerinfo.write({"price": 5.0, "currency_id": eur.id})
+        pricelist = self.pricelist_model.create(
+            {
+                "name": "EUR Pricelist",
+                "currency_id": eur.id,
+                "item_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "applied_on": "0_product_variant",
+                            "product_id": self.product.id,
+                            "base": "partner",
+                            "compute_price": "formula",
+                        },
+                    )
+                ],
+            }
+        )
+        # sale passes the customer in the context (product_customerinfo_sale)
+        product = self.product.with_context(partner_id=self.customer.id)
+        self.assertEqual(pricelist._get_product_price(product, 1), 5.0)
