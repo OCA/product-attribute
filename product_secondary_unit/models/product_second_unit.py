@@ -1,7 +1,7 @@
 # Copyright 2018 Tecnativa - Sergio Teruel
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import api, fields, models
-from odoo.tools.float_utils import float_round
+from odoo.tools.float_utils import float_repr, float_round
 
 
 class ProductSecondaryUnit(models.Model):
@@ -58,7 +58,10 @@ class ProductSecondaryUnit(models.Model):
     @api.depends("name", "factor")
     def _compute_display_name(self):
         for unit in self:
-            unit.display_name = f"{unit.name}-{unit.factor}"
+            # Up to 6 decimals without trailing zeros, as the web client
+            # shows a float: 1.0 -> "1", 1 / 2.25 -> "0.444444"
+            factor = float_repr(unit.factor, 6).rstrip("0").rstrip(".")
+            unit.display_name = f"{unit.name}-{factor}"
 
     def _get_secondary_qty(self, qty, uom, product_uom_field="uom_id"):
         """Helper method to obtain the secondary uom quantity from a given main unit"""
