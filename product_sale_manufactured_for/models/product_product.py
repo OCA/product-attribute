@@ -12,5 +12,9 @@ class ProductProduct(models.Model):
         column1="product_id",
         column2="partner_id",
         domain=["|", ("customer_rank", ">", 0), ("is_company", "=", True)],
+        # Show archived partners:
+        # They restrict the product (sale order line domain, sale exception)
+        # -> Users must see them to remove them if needed
+        context={"active_test": False},
         string="Manufactured for",
     )
