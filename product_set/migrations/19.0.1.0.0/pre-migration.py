@@ -13,7 +13,7 @@ def migrate(env, version):
         [
             (
                 "product.set.line",
-                env["product.set.line"]._table,
+                "product_set_line",
                 "product_packaging_id",
                 "product_uom_id",
             ),
