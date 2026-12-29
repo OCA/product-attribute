@@ -9,10 +9,9 @@ class ProductTemplate(models.Model):
 
     def _prepare_variant_values(self, combination):
         res = super()._prepare_variant_values(combination)
-        # Only a template with a single variant passes its code on. With
-        # attributes, each variant gets its own unique code.
-        if self.default_code and not self.attribute_line_ids:
-            res.update({"default_code": self.default_code})
+        # Do not use the variant sequence for a product without attributes.
+        if not self.attribute_line_ids:
+            res["default_code"] = self.default_code or False
         return res
 
 
