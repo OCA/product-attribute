@@ -9,9 +9,10 @@ from .common import Common
 class TestPackagingLevelCanBePurchased(Common):
     @classmethod
     def setUpClassPurchaseOrder(cls):
-        super().setUpClassPurchaseOrder()
+        res = super().setUpClassPurchaseOrder()
         cls.order_line.product_uom_qty = 3.0
         # Needed for W8110 of pylint-odoo.
+        return res
 
     def test_packaging_level_can_be_purchased(self):
         self.order_line.write({"product_packaging_id": self.packaging_tu.id})
@@ -23,10 +24,14 @@ class TestPackagingLevelCanBePurchased(Common):
             self.assertIn("warning", onchange_res)
 
     def test_product_packaging_can_be_purchased(self):
-        """Check that a product.packaging can be independently set as can be purchased."""
+        """
+        Check that a product.packaging can be independently set as
+        can be purchased
+        """
         exception_msg = (
-            f"Packaging Test packaging cannot be purchased on product {self.product.name} must be set "
-            "as 'Can be purchased' in order to be used on a purchase order."
+            f"Packaging Test packaging cannot be purchased on "
+            f"product {self.product.name} must be set as "
+            f"'Can be purchased' in order to be used on a purchase order."
         )
         with self.assertRaisesRegex(ValidationError, exception_msg):
             self.order_line.write(
@@ -44,6 +49,7 @@ class TestPackagingLevelCanBePurchased(Common):
             self.packaging_level_cannot_be_purchased
         )
         self.assertEqual(self.packaging_cannot_be_purchased.can_be_purchased, False)
-        # Changing the can_be_purchased on the packaging_level does not update the packaging
+        # Changing the can_be_purchased on the packaging_level
+        # does not update the packaging
         self.packaging_level_cannot_be_purchased.can_be_purchased = True
         self.assertEqual(self.packaging_cannot_be_purchased.can_be_purchased, False)
