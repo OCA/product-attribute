@@ -56,7 +56,7 @@ Configuration
 
 **Create Print Categories**
 
-* Go to 'Sales' > 'Products' > 'Print Categories'
+* Go to "Products > Configuration > Print Categories"
 
 * Find or create new print categories of products
     * Set the fields that will trigger to print again the product label (e.g : name, sale price etc.)
@@ -69,8 +69,7 @@ Alternatively, you can create product print categories and qweb in a custom modu
 
 **Affect products to the categories**
 
-* Go to "Sales" > "Products" > "Product variants" (or "Products" if
-  variants are not activated).
+* Go to "Products > Products > Product variants or Products"
 * Go to your product in General Information tab
 * Set a print category
 
@@ -79,7 +78,7 @@ Alternatively, you can create product print categories and qweb in a custom modu
 
 **Create Print Category Rules**
 
-* Go to 'Sales' > 'Products' > 'Print Category Rules'
+* Go to "Products > Configuration > Print Category Rules"
 
 Create various ordered rules depending on product category and company.
 
@@ -91,7 +90,7 @@ when changing its company or its category.
 Usage
 =====
 
-* Go to "Sales" > "Products" > "Print Categories"
+* Go to "Product > Configuration > Print Categories"
 * Choose between "Print Obsolete Products" or "Print All Products"
 
 .. figure:: https://raw.githubusercontent.com/OCA/product-attribute/16.0/product_print_category/static/description/product_print_wizard_form.png
