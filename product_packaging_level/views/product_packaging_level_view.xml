@@ -55,7 +55,7 @@
             </search>
         </field>
     </record>
-    <record model="ir.actions.act_window" id="act_open_product_packaging_level_view">
+    <record id="act_open_product_packaging_level_view" model="ir.actions.act_window">
         <field name="name">Product Packaging Level</field>
         <field name="type">ir.actions.act_window</field>
         <field name="res_model">product.packaging.level</field>
