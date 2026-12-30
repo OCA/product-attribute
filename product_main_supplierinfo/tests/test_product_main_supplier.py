@@ -1,6 +1,8 @@
 # Copyright 2021 Camptocamp SA
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
+from freezegun import freeze_time
+
 from odoo import fields
 
 from odoo.addons.base.tests.common import BaseCommon
@@ -102,14 +104,18 @@ class TestProductMainSupplierInfo(BaseCommon):
             self.seller_1,
         )
 
+    @freeze_time("2024-07-01 22:30:00")
     def test_main_seller_3(self):
         """ "Case 3: the sellers have different start/end dates."""
-        today = fields.Date.today()
+        # Sellers are filtered on the date in the user's timezone: here it is
+        # already 2024-07-02 in Brussels while it is still 2024-07-01 in UTC.
+        product = self.product.with_context(tz="Europe/Brussels")
+        today = fields.Date.context_today(product)
         tomorrow = fields.Date.add(today, days=1)
         yesterday = fields.Date.subtract(today, days=1)
         self.seller_1.date_start = tomorrow
         self.seller_2.date_end = yesterday
-        self.assertEqual(self.product.main_seller_id, self.seller_2bis)
+        self.assertEqual(product.main_seller_id, self.seller_2bis)
 
     def test_main_seller_4(self):
         """Case 4: No valid supplier so select one related to the variant."""
