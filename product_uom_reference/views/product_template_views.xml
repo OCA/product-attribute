@@ -11,8 +11,8 @@
                 expr="//group[@name='group_standard_price']//div[@name='list_price_uom']"
                 position="after"
             >
-                <label for="uom_reference_id" />
-                <div name="uom_reference_ratio">
+                <label for="uom_reference_id" groups="uom.group_uom" />
+                <div name="uom_reference_ratio" groups="uom.group_uom">
                     <field
                         name="uom_reference_id"
                         class="oe_inline"
